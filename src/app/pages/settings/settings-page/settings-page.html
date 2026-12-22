@@ -1,0 +1,23 @@
+<div class="page-content">
+  <section class="page-heading"><div><p class="eyebrow">PREFERENCES</p><h1>Store settings</h1><p class="welcome-subtitle">Manage basic store details and admin notifications.</p></div></section>
+  <form class="settings-layout" (ngSubmit)="saveSettings()">
+    <section class="panel page-panel settings-section">
+      <div><h2>Store profile</h2><p>Details shown to your customers.</p></div>
+      <label class="form-field">Store name<input name="storeName" [(ngModel)]="storeName" required></label>
+      <label class="form-field">Contact email<input name="contactEmail" [(ngModel)]="contactEmail" type="email" required></label>
+      <label class="form-field">Store currency<select name="currency" [(ngModel)]="currency"><option value="USD">USD — US Dollar</option><option value="EUR">EUR — Euro</option><option value="GBP">GBP — Pound Sterling</option></select></label>
+    </section>
+    <section class="panel page-panel settings-section">
+      <div><h2>Notifications</h2><p>Choose which reminders appear in your admin.</p></div>
+      <label class="toggle-row"><span><strong>Order updates</strong><small>Email me when new orders arrive.</small></span><input name="emailNotifications" type="checkbox" [(ngModel)]="emailNotifications"></label>
+      <label class="toggle-row"><span><strong>Low-stock alerts</strong><small>Notify me when products need restocking.</small></span><input name="lowStockAlerts" type="checkbox" [(ngModel)]="lowStockAlerts"></label>
+    </section>
+    <div class="settings-footer">
+      <p class="data-note">Settings are stored in this page only. Connect a backend to save them permanently.</p>
+      <button class="primary-button" type="submit">Save settings</button>
+    </div>
+    @if (saved) {
+      <p class="inline-notice" role="status">Settings updated for this session.</p>
+    }
+  </form>
+</div>

@@ -1,0 +1,21 @@
+<div class="page-content">
+  <section class="page-heading">
+    <div><p class="eyebrow">STORE OPERATIONS</p><h1>Orders</h1><p class="welcome-subtitle">Review orders and follow their fulfillment status.</p></div>
+  </section>
+  <section class="page-stats">
+    <article class="stat-card"><span>Needs attention</span><strong>8</strong></article>
+    <article class="stat-card"><span>Processing</span><strong>14</strong></article>
+    <article class="stat-card"><span>Completed this month</span><strong>126</strong></article>
+  </section>
+  <section class="panel page-panel">
+    <div class="list-toolbar">
+      <div><h2>All orders</h2><p>Sample orders · connect the store API for live records.</p></div>
+      <div class="filters">
+        <label class="filter-field"><span class="sr-only">Search orders</span><input type="search" [(ngModel)]="searchTerm" placeholder="Search order or customer"></label>
+        <label class="filter-field"><span class="sr-only">Filter order status</span><select [(ngModel)]="statusFilter"><option>All statuses</option><option>Pending</option><option>Processing</option><option>Shipped</option><option>Delivered</option></select></label>
+      </div>
+    </div>
+    <app-data-table [columns]="columns" [rows]="rows" emptyTitle="No matching orders" />
+    <div class="table-footer"><span>Showing {{ rows.length }} sample orders</span><a class="text-link" routerLink="/orders/detail">Open sample order <span aria-hidden="true">→</span></a></div>
+  </section>
+</div>

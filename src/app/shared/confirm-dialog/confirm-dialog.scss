@@ -1,0 +1,38 @@
+.dialog-backdrop {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  padding: 20px;
+  place-items: center;
+  background: rgb(20 37 29 / 45%);
+}
+
+.confirm-dialog {
+  width: min(100%, 410px);
+  padding: 24px;
+  border: 1px solid #e8e9e1;
+  border-radius: 10px;
+  background: #fffefa;
+  box-shadow: 0 18px 50px rgb(22 46 35 / 18%);
+}
+
+h2 {
+  margin: 0 0 8px;
+  color: #26362e;
+  font-size: 18px;
+}
+
+p {
+  margin: 0;
+  color: #788279;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 24px;
+}

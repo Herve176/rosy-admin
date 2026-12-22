@@ -1,0 +1,19 @@
+<div class="page-content">
+  <section class="page-heading">
+    <div><p class="eyebrow">CATALOG</p><h1>Products</h1><p class="welcome-subtitle">Keep your catalog accurate and ready to sell.</p></div>
+    <a class="primary-button" routerLink="/products/new">＋ Add product</a>
+  </section>
+  <section class="page-stats">
+    <article class="stat-card"><span>Products</span><strong>{{ catalog.products().length }}</strong></article>
+    <article class="stat-card"><span>Low stock</span><strong>{{ catalog.products().filter(product => product.status === 'Low stock').length }}</strong></article>
+    <article class="stat-card"><span>Out of stock</span><strong>{{ catalog.products().filter(product => product.status === 'Out of stock').length }}</strong></article>
+  </section>
+  <section class="panel page-panel">
+    <div class="list-toolbar">
+      <div><h2>All products</h2><p>Search your store catalog.</p></div>
+      <label class="filter-field"><span class="sr-only">Search products</span><input type="search" [(ngModel)]="searchTerm" placeholder="Search products..."></label>
+    </div>
+    <app-data-table [columns]="columns" [rows]="rows" emptyTitle="No products found" emptyDescription="Add a product or adjust your search." />
+  </section>
+  <p class="data-note">Catalog changes are held in this browser session only. Connect a store API to persist them.</p>
+</div>

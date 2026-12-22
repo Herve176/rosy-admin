@@ -1,0 +1,23 @@
+<div class="table-wrap">
+  <table class="admin-table">
+    <thead>
+      <tr>
+        @for (column of columns; track column.key) {
+          <th scope="col">{{ column.label }}</th>
+        }
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of rows; track $index) {
+        <tr>
+          @for (column of columns; track column.key) {
+            <td>{{ row[column.key] }}</td>
+          }
+        </tr>
+      }
+    </tbody>
+  </table>
+  @if (rows.length === 0) {
+    <app-empty-state [title]="emptyTitle" [description]="emptyDescription" />
+  }
+</div>

@@ -1,0 +1,30 @@
+:host {
+  display: block;
+}
+
+.empty-state {
+  padding: 28px 16px;
+  text-align: center;
+}
+
+.empty-state-mark {
+  display: inline-grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border-radius: 50%;
+  color: #536258;
+  background: #f1f2eb;
+}
+
+h3 {
+  margin: 11px 0 4px;
+  color: #334138;
+  font-size: 13px;
+}
+
+p {
+  margin: 0;
+  color: #89938a;
+  font-size: 11px;
+}

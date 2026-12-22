@@ -1,0 +1,17 @@
+<div class="page-content">
+  <section class="page-heading"><div><p class="eyebrow">INSIGHTS</p><h1>Reports</h1><p class="welcome-subtitle">Understand your sales and store performance.</p></div><span class="range-label">Last 6 months</span></section>
+  <section class="page-stats">
+    <article class="stat-card"><span>Gross sales</span><strong>$84,290</strong><small class="trend-up">↑ 14.2% vs. prior period</small></article>
+    <article class="stat-card"><span>Orders</span><strong>3,482</strong><small class="trend-up">↑ 9.8% vs. prior period</small></article>
+    <article class="stat-card"><span>Average order value</span><strong>$42.16</strong><small class="trend-up">↑ 3.1% vs. prior period</small></article>
+  </section>
+  <section class="panel page-panel">
+    <div class="panel-header"><div><h2>Monthly sales</h2><p>Example revenue trend · USD</p></div></div>
+    <div class="bar-chart" role="img" aria-label="Sample monthly sales from May to October">
+      @for (item of monthlySales; track item.month) {
+        <div class="bar-column"><span class="bar-value">${{ item.value }}k</span><div class="bar-track"><span class="bar-fill" [style.height.%]="item.value"></span></div><span class="bar-label">{{ item.month }}</span></div>
+      }
+    </div>
+  </section>
+  <p class="data-note">Report figures are sample data. Connect analytics and store APIs for live reporting and exports.</p>
+</div>

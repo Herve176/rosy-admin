@@ -1,0 +1,17 @@
+<div class="page-content">
+  <section class="page-heading"><div><p class="eyebrow">RELATIONSHIPS</p><h1>Customers</h1><p class="welcome-subtitle">Get to know the people behind your orders.</p></div></section>
+  <section class="page-stats">
+    <article class="stat-card"><span>Total customers</span><strong>892</strong></article>
+    <article class="stat-card"><span>Returning customers</span><strong>36%</strong></article>
+    <article class="stat-card"><span>Average lifetime value</span><strong>$186</strong></article>
+  </section>
+  <section class="panel page-panel">
+    <div class="list-toolbar">
+      <div><h2>Customer directory</h2><p>Sample customer records.</p></div>
+      <label class="filter-field"><span class="sr-only">Search customers</span><input type="search" [(ngModel)]="searchTerm" placeholder="Search name or email"></label>
+    </div>
+    <app-data-table [columns]="columns" [rows]="rows" emptyTitle="No customers found" />
+    <div class="table-footer"><span>{{ rows.length }} sample customers</span><a class="text-link" routerLink="/customers/detail">Open sample profile <span aria-hidden="true">→</span></a></div>
+  </section>
+  <p class="data-note">Customer records are examples. Connect a store API to display customer data.</p>
+</div>
