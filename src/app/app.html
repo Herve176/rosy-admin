@@ -1,3 +1,6 @@
+@if (isAuthPage) {
+  <router-outlet />
+} @else {
 <div class="dashboard-shell">
   <aside class="sidebar" aria-label="Main navigation">
     <a class="brand" routerLink="/" aria-label="Rosy home">
@@ -55,10 +58,10 @@
       <p>Upgrade your plan for more shop tools.</p>
       <a routerLink="/settings">Explore settings <span aria-hidden="true">→</span></a>
     </div>
-    <button class="profile-button" type="button" aria-label="Store owner profile">
+    <button class="profile-button" type="button" aria-label="Sign out" (click)="signOut()">
       <span class="avatar">AM</span>
       <span class="profile-copy"><strong>Amara Mensah</strong><small>Store owner</small></span>
-      <svg class="profile-more" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+      <svg class="profile-more" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H5v14h5M13 8l4 4-4 4m4-4H9"/></svg>
     </button>
   </aside>
 
@@ -75,9 +78,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
           <span class="notification-dot"></span>
         </button>
-        <button class="mobile-profile" type="button" aria-label="Store owner profile">AM</button>
+        <button class="mobile-profile" type="button" aria-label="Sign out" (click)="signOut()">AM</button>
       </div>
     </header>
     <router-outlet />
   </main>
 </div>
+}

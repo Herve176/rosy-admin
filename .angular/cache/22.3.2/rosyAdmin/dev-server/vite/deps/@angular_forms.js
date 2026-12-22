@@ -1,37 +1,6 @@
-import { $c as Version, $n as Output, Bt as computed, Dn as Host, En as ElementRef, Gi as setClassMetadata, In as Input, Kl as Subject, Mc as InjectionToken, Mo as ɵɵgetInheritedFactory, Mr as afterNextRender, Nc as Injector, O as booleanAttribute, Ol as signal, Pl as ɵɵdefineInjector, Pn as Inject, Qn as Optional, Tc as EventEmitter, Wl as map, Yc as RuntimeError, Yl as Observable, ao as ɵɵdefineDirective, ba as ɵɵattribute, bc as DestroyRef, bi as isPromise, cl as formatRuntimeError, co as ɵɵdefineService, da as ɵɵProvidersFeature, dr as Service, es as ɵɵlistener, ir as Renderer2, la as ɵɵInheritDefinitionFeature, ll as forwardRef, lo as ɵɵdirectiveInject, ml as inject, oa as ɵɵControlFeature, oo as ɵɵdefineNgModule, pr as SkipSelf, ql as createOperatorSubscriber, qn as NgModule, qt as untracked, r as ChangeDetectorRef, sl as effect, tn as ApplicationRef, tu as Subscription, ua as ɵɵNgOnChangesFeature, ur as Self, wa as ɵɵclassProp, wn as Directive, xi as isSubscribable } from "./core-BPDB2tc5.js";
-import { _ as from, b as popResultSelector, h as getDOM, y as innerFrom } from "./common-DiGwi9FR.js";
-import { n as argsArgArrayOrObject, r as mapOneOrManyArgs, t as createObject } from "./createObject-B_G1XrZU.js";
-// node_modules/rxjs/dist/esm/internal/observable/forkJoin.js
-function forkJoin(...args) {
-	const resultSelector = popResultSelector(args);
-	const { args: sources, keys } = argsArgArrayOrObject(args);
-	const result = new Observable((subscriber) => {
-		const { length } = sources;
-		if (!length) {
-			subscriber.complete();
-			return;
-		}
-		const values = new Array(length);
-		let remainingCompletions = length;
-		let remainingEmissions = length;
-		for (let sourceIndex = 0; sourceIndex < length; sourceIndex++) {
-			let hasValue = false;
-			innerFrom(sources[sourceIndex]).subscribe(createOperatorSubscriber(subscriber, (value) => {
-				if (!hasValue) {
-					hasValue = true;
-					remainingEmissions--;
-				}
-				values[sourceIndex] = value;
-			}, () => remainingCompletions--, void 0, () => {
-				if (!remainingCompletions || !hasValue) {
-					if (!remainingEmissions) subscriber.next(keys ? createObject(keys, values) : values);
-					subscriber.complete();
-				}
-			}));
-		}
-	});
-	return resultSelector ? result.pipe(mapOneOrManyArgs(resultSelector)) : result;
-}
+import { $c as Version, $n as Output, Bt as computed, Dn as Host, En as ElementRef, Gi as setClassMetadata, In as Input, Mc as InjectionToken, Mo as ɵɵgetInheritedFactory, Mr as afterNextRender, Nc as Injector, O as booleanAttribute, Ol as signal, Pl as ɵɵdefineInjector, Pn as Inject, Qn as Optional, Tc as EventEmitter, Yc as RuntimeError, ao as ɵɵdefineDirective, ba as ɵɵattribute, bc as DestroyRef, bi as isPromise, cl as formatRuntimeError, co as ɵɵdefineService, da as ɵɵProvidersFeature, dr as Service, es as ɵɵlistener, ir as Renderer2, la as ɵɵInheritDefinitionFeature, ll as forwardRef, lo as ɵɵdirectiveInject, ml as inject, oa as ɵɵControlFeature, oo as ɵɵdefineNgModule, pr as SkipSelf, qn as NgModule, qt as untracked, r as ChangeDetectorRef, sl as effect, tn as ApplicationRef, ua as ɵɵNgOnChangesFeature, ur as Self, wa as ɵɵclassProp, wn as Directive, xi as isSubscribable } from "./core-GCi1AQoG.js";
+import { Mn as from, Qn as Subject, cn as forkJoin, ur as Subscription, vn as map } from "./esm-zygcGv8F.js";
+import { s as getDOM } from "./_xhr-chunk-BiMBfGGG.js";
 // node_modules/@angular/forms/fesm2022/forms.mjs
 /**
 * @license Angular v22.3.4
@@ -471,7 +440,8 @@ function composeAsync(validators) {
 	const presentValidators = validators.filter(isPresent);
 	if (presentValidators.length == 0) return null;
 	return function(control) {
-		return forkJoin(executeValidators(control, presentValidators).map(toObservable)).pipe(map(mergeErrors));
+		const observables = executeValidators(control, presentValidators).map(toObservable);
+		return forkJoin(observables).pipe(map(mergeErrors));
 	};
 }
 function composeAsyncValidators(validators) {

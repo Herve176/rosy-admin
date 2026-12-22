@@ -1,3 +1,5 @@
+import { t as __commonJSMin } from "./rolldown-runtime-DYf_mQCB.js";
+import { $ as require_flatMap, $t as require_concatAll, A as require_share, At as require_count, B as require_publishReplay, Bt as require_toArray, C as require_startWith, Ct as require_delayWhen, D as require_skip, Dt as require_defaultIfEmpty, E as require_skipLast, Et as require_take, F as require_retryWhen, Ft as require_concatMap, G as require_pairwise, Gt as require_bufferTime, H as require_publishBehavior, Ht as require_catchError, I as require_retry, It as require_combineLatestWith, J as require_min, Jt as require_auditTime, K as require_onErrorResumeNextWith, Kt as require_bufferCount, L as require_repeatWhen, Lt as require_combineLatest, M as require_scan, Mt as require_concatWith, N as require_sampleTime, Nt as require_concat, O as require_single, Ot as require_debounceTime, P as require_sample, Pt as require_concatMapTo, Q as require_mergeMapTo, Qt as require_argsOrArgArray, R as require_repeat, Rt as require_combineAll, S as require_switchMap, St as require_delay, T as require_skipUntil, Tt as require_ignoreElements, U as require_publish, Ut as require_bufferWhen, V as require_publishLast, Vt as require_reduce, W as require_pluck, Wt as require_bufferToggle, X as require_merge, Xt as require_filter, Y as require_mergeWith, Yt as require_audit, Z as require_mergeScan, Zt as require_not, _ as require_takeWhile, _t as require_throwIfEmpty, a as require_withLatestFrom, an as require_observeOn, at as require_groupBy, b as require_switchMapTo, bt as require_distinct, c as require_windowTime, ct as require_find, d as require_timestamp, dt as require_exhaust, en as require_mergeAll, et as require_max, f as require_timeoutWith, ft as require_exhaustAll, g as require_tap, gt as require_elementAt, h as require_throttle, ht as require_endWith, i as require_zipAll, in as require_subscribeOn, it as require_isEmpty, j as require_sequenceEqual, jt as require_connect, k as require_shareReplay, kt as require_debounce, l as require_windowCount, lt as require_finalize, m as require_throttleTime, mt as require_every, n as require_zipWith, nn as require_map, nt as require_last, o as require_windowWhen, on as require_refCount, ot as require_first, p as require_timeInterval, pt as require_exhaustMap, q as require_multicast, qt as require_buffer, r as require_zip, rn as require_timeout, rt as require_takeLast, s as require_windowToggle, st as require_findIndex, t as require_cjs, tn as require_mergeMap, tt as require_materialize, u as require_window, ut as require_expand, v as require_takeUntil, vt as require_distinctUntilKeyChanged, w as require_skipWhile, wt as require_mapTo, x as require_switchAll, xt as require_dematerialize, y as require_switchScan, yt as require_distinctUntilChanged, z as require_raceWith, zt as require_combineLatestAll } from "./cjs-fc-_TT56.js";
 // node_modules/@angular/core/fesm2022/_effect-chunk.mjs
 /**
 * @license Angular v22.3.4
@@ -556,629 +558,13 @@ function installDevToolsSignalFormatter() {
 	if (!globalThis.devtoolsFormatters.some((f) => f === formatter)) globalThis.devtoolsFormatters.push(formatter);
 }
 if (typeof ngDevMode === "undefined" || ngDevMode) installDevToolsSignalFormatter();
-// node_modules/rxjs/dist/esm/internal/util/isFunction.js
-function isFunction(value) {
-	return typeof value === "function";
-}
-// node_modules/rxjs/dist/esm/internal/util/createErrorClass.js
-function createErrorClass(createImpl) {
-	const _super = (instance) => {
-		Error.call(instance);
-		instance.stack = (/* @__PURE__ */ new Error()).stack;
-	};
-	const ctorFunc = createImpl(_super);
-	ctorFunc.prototype = Object.create(Error.prototype);
-	ctorFunc.prototype.constructor = ctorFunc;
-	return ctorFunc;
-}
-// node_modules/rxjs/dist/esm/internal/util/UnsubscriptionError.js
-var UnsubscriptionError = createErrorClass((_super) => function UnsubscriptionErrorImpl(errors) {
-	_super(this);
-	this.message = errors ? `${errors.length} errors occurred during unsubscription:
-${errors.map((err, i) => `${i + 1}) ${err.toString()}`).join("\n  ")}` : "";
-	this.name = "UnsubscriptionError";
-	this.errors = errors;
-});
-// node_modules/rxjs/dist/esm/internal/util/arrRemove.js
-function arrRemove(arr, item) {
-	if (arr) {
-		const index = arr.indexOf(item);
-		0 <= index && arr.splice(index, 1);
-	}
-}
-// node_modules/rxjs/dist/esm/internal/Subscription.js
-var Subscription = class Subscription {
-	constructor(initialTeardown) {
-		this.initialTeardown = initialTeardown;
-		this.closed = false;
-		this._parentage = null;
-		this._finalizers = null;
-	}
-	unsubscribe() {
-		let errors;
-		if (!this.closed) {
-			this.closed = true;
-			const { _parentage } = this;
-			if (_parentage) {
-				this._parentage = null;
-				if (Array.isArray(_parentage)) for (const parent of _parentage) parent.remove(this);
-				else _parentage.remove(this);
-			}
-			const { initialTeardown: initialFinalizer } = this;
-			if (isFunction(initialFinalizer)) try {
-				initialFinalizer();
-			} catch (e) {
-				errors = e instanceof UnsubscriptionError ? e.errors : [e];
-			}
-			const { _finalizers } = this;
-			if (_finalizers) {
-				this._finalizers = null;
-				for (const finalizer of _finalizers) try {
-					execFinalizer(finalizer);
-				} catch (err) {
-					errors = errors !== null && errors !== void 0 ? errors : [];
-					if (err instanceof UnsubscriptionError) errors = [...errors, ...err.errors];
-					else errors.push(err);
-				}
-			}
-			if (errors) throw new UnsubscriptionError(errors);
-		}
-	}
-	add(teardown) {
-		var _a;
-		if (teardown && teardown !== this) {
-			if (this.closed) execFinalizer(teardown);
-			else {
-				if (teardown instanceof Subscription) {
-					if (teardown.closed || teardown._hasParent(this)) return;
-					teardown._addParent(this);
-				}
-				(this._finalizers = (_a = this._finalizers) !== null && _a !== void 0 ? _a : []).push(teardown);
-			}
-		}
-	}
-	_hasParent(parent) {
-		const { _parentage } = this;
-		return _parentage === parent || Array.isArray(_parentage) && _parentage.includes(parent);
-	}
-	_addParent(parent) {
-		const { _parentage } = this;
-		this._parentage = Array.isArray(_parentage) ? (_parentage.push(parent), _parentage) : _parentage ? [_parentage, parent] : parent;
-	}
-	_removeParent(parent) {
-		const { _parentage } = this;
-		if (_parentage === parent) this._parentage = null;
-		else if (Array.isArray(_parentage)) arrRemove(_parentage, parent);
-	}
-	remove(teardown) {
-		const { _finalizers } = this;
-		_finalizers && arrRemove(_finalizers, teardown);
-		if (teardown instanceof Subscription) teardown._removeParent(this);
-	}
-};
-Subscription.EMPTY = (() => {
-	const empty = new Subscription();
-	empty.closed = true;
-	return empty;
-})();
-var EMPTY_SUBSCRIPTION = Subscription.EMPTY;
-function isSubscription(value) {
-	return value instanceof Subscription || value && "closed" in value && isFunction(value.remove) && isFunction(value.add) && isFunction(value.unsubscribe);
-}
-function execFinalizer(finalizer) {
-	if (isFunction(finalizer)) finalizer();
-	else finalizer.unsubscribe();
-}
-// node_modules/rxjs/dist/esm/internal/config.js
-var config = {
-	onUnhandledError: null,
-	onStoppedNotification: null,
-	Promise: void 0,
-	useDeprecatedSynchronousErrorHandling: false,
-	useDeprecatedNextContext: false
-};
-// node_modules/rxjs/dist/esm/internal/scheduler/timeoutProvider.js
-var timeoutProvider = {
-	setTimeout(handler, timeout, ...args) {
-		const { delegate } = timeoutProvider;
-		if (delegate === null || delegate === void 0 ? void 0 : delegate.setTimeout) return delegate.setTimeout(handler, timeout, ...args);
-		return setTimeout(handler, timeout, ...args);
-	},
-	clearTimeout(handle) {
-		const { delegate } = timeoutProvider;
-		return ((delegate === null || delegate === void 0 ? void 0 : delegate.clearTimeout) || clearTimeout)(handle);
-	},
-	delegate: void 0
-};
-// node_modules/rxjs/dist/esm/internal/util/reportUnhandledError.js
-function reportUnhandledError(err) {
-	timeoutProvider.setTimeout(() => {
-		const { onUnhandledError } = config;
-		if (onUnhandledError) onUnhandledError(err);
-		else throw err;
-	});
-}
-// node_modules/rxjs/dist/esm/internal/util/noop.js
-function noop$1() {}
-// node_modules/rxjs/dist/esm/internal/NotificationFactories.js
-var COMPLETE_NOTIFICATION = (() => createNotification("C", void 0, void 0))();
-function errorNotification(error) {
-	return createNotification("E", void 0, error);
-}
-function nextNotification(value) {
-	return createNotification("N", value, void 0);
-}
-function createNotification(kind, value, error) {
-	return {
-		kind,
-		value,
-		error
-	};
-}
-// node_modules/rxjs/dist/esm/internal/util/errorContext.js
-var context = null;
-function errorContext(cb) {
-	if (config.useDeprecatedSynchronousErrorHandling) {
-		const isRoot = !context;
-		if (isRoot) context = {
-			errorThrown: false,
-			error: null
-		};
-		cb();
-		if (isRoot) {
-			const { errorThrown, error } = context;
-			context = null;
-			if (errorThrown) throw error;
-		}
-	} else cb();
-}
-function captureError(err) {
-	if (config.useDeprecatedSynchronousErrorHandling && context) {
-		context.errorThrown = true;
-		context.error = err;
-	}
-}
-// node_modules/rxjs/dist/esm/internal/Subscriber.js
-var Subscriber = class extends Subscription {
-	constructor(destination) {
-		super();
-		this.isStopped = false;
-		if (destination) {
-			this.destination = destination;
-			if (isSubscription(destination)) destination.add(this);
-		} else this.destination = EMPTY_OBSERVER;
-	}
-	static create(next, error, complete) {
-		return new SafeSubscriber(next, error, complete);
-	}
-	next(value) {
-		if (this.isStopped) handleStoppedNotification(nextNotification(value), this);
-		else this._next(value);
-	}
-	error(err) {
-		if (this.isStopped) handleStoppedNotification(errorNotification(err), this);
-		else {
-			this.isStopped = true;
-			this._error(err);
-		}
-	}
-	complete() {
-		if (this.isStopped) handleStoppedNotification(COMPLETE_NOTIFICATION, this);
-		else {
-			this.isStopped = true;
-			this._complete();
-		}
-	}
-	unsubscribe() {
-		if (!this.closed) {
-			this.isStopped = true;
-			super.unsubscribe();
-			this.destination = null;
-		}
-	}
-	_next(value) {
-		this.destination.next(value);
-	}
-	_error(err) {
-		try {
-			this.destination.error(err);
-		} finally {
-			this.unsubscribe();
-		}
-	}
-	_complete() {
-		try {
-			this.destination.complete();
-		} finally {
-			this.unsubscribe();
-		}
-	}
-};
-var _bind = Function.prototype.bind;
-function bind(fn, thisArg) {
-	return _bind.call(fn, thisArg);
-}
-var ConsumerObserver = class {
-	constructor(partialObserver) {
-		this.partialObserver = partialObserver;
-	}
-	next(value) {
-		const { partialObserver } = this;
-		if (partialObserver.next) try {
-			partialObserver.next(value);
-		} catch (error) {
-			handleUnhandledError(error);
-		}
-	}
-	error(err) {
-		const { partialObserver } = this;
-		if (partialObserver.error) try {
-			partialObserver.error(err);
-		} catch (error) {
-			handleUnhandledError(error);
-		}
-		else handleUnhandledError(err);
-	}
-	complete() {
-		const { partialObserver } = this;
-		if (partialObserver.complete) try {
-			partialObserver.complete();
-		} catch (error) {
-			handleUnhandledError(error);
-		}
-	}
-};
-var SafeSubscriber = class extends Subscriber {
-	constructor(observerOrNext, error, complete) {
-		super();
-		let partialObserver;
-		if (isFunction(observerOrNext) || !observerOrNext) partialObserver = {
-			next: observerOrNext !== null && observerOrNext !== void 0 ? observerOrNext : void 0,
-			error: error !== null && error !== void 0 ? error : void 0,
-			complete: complete !== null && complete !== void 0 ? complete : void 0
-		};
-		else {
-			let context;
-			if (this && config.useDeprecatedNextContext) {
-				context = Object.create(observerOrNext);
-				context.unsubscribe = () => this.unsubscribe();
-				partialObserver = {
-					next: observerOrNext.next && bind(observerOrNext.next, context),
-					error: observerOrNext.error && bind(observerOrNext.error, context),
-					complete: observerOrNext.complete && bind(observerOrNext.complete, context)
-				};
-			} else partialObserver = observerOrNext;
-		}
-		this.destination = new ConsumerObserver(partialObserver);
-	}
-};
-function handleUnhandledError(error) {
-	if (config.useDeprecatedSynchronousErrorHandling) captureError(error);
-	else reportUnhandledError(error);
-}
-function defaultErrorHandler(err) {
-	throw err;
-}
-function handleStoppedNotification(notification, subscriber) {
-	const { onStoppedNotification } = config;
-	onStoppedNotification && timeoutProvider.setTimeout(() => onStoppedNotification(notification, subscriber));
-}
-var EMPTY_OBSERVER = {
-	closed: true,
-	next: noop$1,
-	error: defaultErrorHandler,
-	complete: noop$1
-};
-// node_modules/rxjs/dist/esm/internal/symbol/observable.js
-var observable = (() => typeof Symbol === "function" && Symbol.observable || "@@observable")();
-// node_modules/rxjs/dist/esm/internal/util/identity.js
-function identity(x) {
-	return x;
-}
-// node_modules/rxjs/dist/esm/internal/util/pipe.js
-function pipe(...fns) {
-	return pipeFromArray(fns);
-}
-function pipeFromArray(fns) {
-	if (fns.length === 0) return identity;
-	if (fns.length === 1) return fns[0];
-	return function piped(input) {
-		return fns.reduce((prev, fn) => fn(prev), input);
-	};
-}
-// node_modules/rxjs/dist/esm/internal/Observable.js
-var Observable = class Observable {
-	constructor(subscribe) {
-		if (subscribe) this._subscribe = subscribe;
-	}
-	lift(operator) {
-		const observable = new Observable();
-		observable.source = this;
-		observable.operator = operator;
-		return observable;
-	}
-	subscribe(observerOrNext, error, complete) {
-		const subscriber = isSubscriber(observerOrNext) ? observerOrNext : new SafeSubscriber(observerOrNext, error, complete);
-		errorContext(() => {
-			const { operator, source } = this;
-			subscriber.add(operator ? operator.call(subscriber, source) : source ? this._subscribe(subscriber) : this._trySubscribe(subscriber));
-		});
-		return subscriber;
-	}
-	_trySubscribe(sink) {
-		try {
-			return this._subscribe(sink);
-		} catch (err) {
-			sink.error(err);
-		}
-	}
-	forEach(next, promiseCtor) {
-		promiseCtor = getPromiseCtor(promiseCtor);
-		return new promiseCtor((resolve, reject) => {
-			const subscriber = new SafeSubscriber({
-				next: (value) => {
-					try {
-						next(value);
-					} catch (err) {
-						reject(err);
-						subscriber.unsubscribe();
-					}
-				},
-				error: reject,
-				complete: resolve
-			});
-			this.subscribe(subscriber);
-		});
-	}
-	_subscribe(subscriber) {
-		var _a;
-		return (_a = this.source) === null || _a === void 0 ? void 0 : _a.subscribe(subscriber);
-	}
-	[observable]() {
-		return this;
-	}
-	pipe(...operations) {
-		return pipeFromArray(operations)(this);
-	}
-	toPromise(promiseCtor) {
-		promiseCtor = getPromiseCtor(promiseCtor);
-		return new promiseCtor((resolve, reject) => {
-			let value;
-			this.subscribe((x) => value = x, (err) => reject(err), () => resolve(value));
-		});
-	}
-};
-Observable.create = (subscribe) => {
-	return new Observable(subscribe);
-};
-function getPromiseCtor(promiseCtor) {
-	var _a;
-	return (_a = promiseCtor !== null && promiseCtor !== void 0 ? promiseCtor : config.Promise) !== null && _a !== void 0 ? _a : Promise;
-}
-function isObserver(value) {
-	return value && isFunction(value.next) && isFunction(value.error) && isFunction(value.complete);
-}
-function isSubscriber(value) {
-	return value && value instanceof Subscriber || isObserver(value) && isSubscription(value);
-}
-// node_modules/rxjs/dist/esm/internal/util/lift.js
-function hasLift(source) {
-	return isFunction(source === null || source === void 0 ? void 0 : source.lift);
-}
-function operate(init) {
-	return (source) => {
-		if (hasLift(source)) return source.lift(function(liftedSource) {
-			try {
-				return init(liftedSource, this);
-			} catch (err) {
-				this.error(err);
-			}
-		});
-		throw new TypeError("Unable to lift unknown Observable type");
-	};
-}
-// node_modules/rxjs/dist/esm/internal/operators/OperatorSubscriber.js
-function createOperatorSubscriber(destination, onNext, onComplete, onError, onFinalize) {
-	return new OperatorSubscriber(destination, onNext, onComplete, onError, onFinalize);
-}
-var OperatorSubscriber = class extends Subscriber {
-	constructor(destination, onNext, onComplete, onError, onFinalize, shouldUnsubscribe) {
-		super(destination);
-		this.onFinalize = onFinalize;
-		this.shouldUnsubscribe = shouldUnsubscribe;
-		this._next = onNext ? function(value) {
-			try {
-				onNext(value);
-			} catch (err) {
-				destination.error(err);
-			}
-		} : super._next;
-		this._error = onError ? function(err) {
-			try {
-				onError(err);
-			} catch (err) {
-				destination.error(err);
-			} finally {
-				this.unsubscribe();
-			}
-		} : super._error;
-		this._complete = onComplete ? function() {
-			try {
-				onComplete();
-			} catch (err) {
-				destination.error(err);
-			} finally {
-				this.unsubscribe();
-			}
-		} : super._complete;
-	}
-	unsubscribe() {
-		var _a;
-		if (!this.shouldUnsubscribe || this.shouldUnsubscribe()) {
-			const { closed } = this;
-			super.unsubscribe();
-			!closed && ((_a = this.onFinalize) === null || _a === void 0 || _a.call(this));
-		}
-	}
-};
-// node_modules/rxjs/dist/esm/internal/util/ObjectUnsubscribedError.js
-var ObjectUnsubscribedError = createErrorClass((_super) => function ObjectUnsubscribedErrorImpl() {
-	_super(this);
-	this.name = "ObjectUnsubscribedError";
-	this.message = "object unsubscribed";
-});
-// node_modules/rxjs/dist/esm/internal/Subject.js
-var Subject = class extends Observable {
-	constructor() {
-		super();
-		this.closed = false;
-		this.currentObservers = null;
-		this.observers = [];
-		this.isStopped = false;
-		this.hasError = false;
-		this.thrownError = null;
-	}
-	lift(operator) {
-		const subject = new AnonymousSubject(this, this);
-		subject.operator = operator;
-		return subject;
-	}
-	_throwIfClosed() {
-		if (this.closed) throw new ObjectUnsubscribedError();
-	}
-	next(value) {
-		errorContext(() => {
-			this._throwIfClosed();
-			if (!this.isStopped) {
-				if (!this.currentObservers) this.currentObservers = Array.from(this.observers);
-				for (const observer of this.currentObservers) observer.next(value);
-			}
-		});
-	}
-	error(err) {
-		errorContext(() => {
-			this._throwIfClosed();
-			if (!this.isStopped) {
-				this.hasError = this.isStopped = true;
-				this.thrownError = err;
-				const { observers } = this;
-				while (observers.length) observers.shift().error(err);
-			}
-		});
-	}
-	complete() {
-		errorContext(() => {
-			this._throwIfClosed();
-			if (!this.isStopped) {
-				this.isStopped = true;
-				const { observers } = this;
-				while (observers.length) observers.shift().complete();
-			}
-		});
-	}
-	unsubscribe() {
-		this.isStopped = this.closed = true;
-		this.observers = this.currentObservers = null;
-	}
-	get observed() {
-		var _a;
-		return ((_a = this.observers) === null || _a === void 0 ? void 0 : _a.length) > 0;
-	}
-	_trySubscribe(subscriber) {
-		this._throwIfClosed();
-		return super._trySubscribe(subscriber);
-	}
-	_subscribe(subscriber) {
-		this._throwIfClosed();
-		this._checkFinalizedStatuses(subscriber);
-		return this._innerSubscribe(subscriber);
-	}
-	_innerSubscribe(subscriber) {
-		const { hasError, isStopped, observers } = this;
-		if (hasError || isStopped) return EMPTY_SUBSCRIPTION;
-		this.currentObservers = null;
-		observers.push(subscriber);
-		return new Subscription(() => {
-			this.currentObservers = null;
-			arrRemove(observers, subscriber);
-		});
-	}
-	_checkFinalizedStatuses(subscriber) {
-		const { hasError, thrownError, isStopped } = this;
-		if (hasError) subscriber.error(thrownError);
-		else if (isStopped) subscriber.complete();
-	}
-	asObservable() {
-		const observable = new Observable();
-		observable.source = this;
-		return observable;
-	}
-};
-Subject.create = (destination, source) => {
-	return new AnonymousSubject(destination, source);
-};
-var AnonymousSubject = class extends Subject {
-	constructor(destination, source) {
-		super();
-		this.destination = destination;
-		this.source = source;
-	}
-	next(value) {
-		var _a, _b;
-		(_b = (_a = this.destination) === null || _a === void 0 ? void 0 : _a.next) === null || _b === void 0 || _b.call(_a, value);
-	}
-	error(err) {
-		var _a, _b;
-		(_b = (_a = this.destination) === null || _a === void 0 ? void 0 : _a.error) === null || _b === void 0 || _b.call(_a, err);
-	}
-	complete() {
-		var _a, _b;
-		(_b = (_a = this.destination) === null || _a === void 0 ? void 0 : _a.complete) === null || _b === void 0 || _b.call(_a);
-	}
-	_subscribe(subscriber) {
-		var _a, _b;
-		return (_b = (_a = this.source) === null || _a === void 0 ? void 0 : _a.subscribe(subscriber)) !== null && _b !== void 0 ? _b : EMPTY_SUBSCRIPTION;
-	}
-};
-// node_modules/rxjs/dist/esm/internal/BehaviorSubject.js
-var BehaviorSubject = class extends Subject {
-	constructor(_value) {
-		super();
-		this._value = _value;
-	}
-	get value() {
-		return this.getValue();
-	}
-	_subscribe(subscriber) {
-		const subscription = super._subscribe(subscriber);
-		!subscription.closed && subscriber.next(this._value);
-		return subscription;
-	}
-	getValue() {
-		const { hasError, thrownError, _value } = this;
-		if (hasError) throw thrownError;
-		this._throwIfClosed();
-		return _value;
-	}
-	next(value) {
-		super.next(this._value = value);
-	}
-};
-// node_modules/rxjs/dist/esm/internal/operators/map.js
-function map(project, thisArg) {
-	return operate((source, subscriber) => {
-		let index = 0;
-		source.subscribe(createOperatorSubscriber(subscriber, (value) => {
-			subscriber.next(project.call(thisArg, value, index++));
-		}));
-	});
-}
 // node_modules/@angular/core/fesm2022/_pending_tasks-chunk.mjs
 /**
 * @license Angular v22.3.4
 * (c) 2010-2026 Google LLC. https://angular.dev/
 * License: MIT
 */
+var import_cjs = require_cjs();
 var Version = class {
 	full;
 	major;
@@ -1472,14 +858,6 @@ function emitEffectCreatedEvent(effect) {
 		type: 3,
 		context: getInjectorProfilerContext(),
 		effect
-	});
-}
-function emitAfterRenderEffectPhaseCreatedEvent(effectPhase) {
-	!ngDevMode && throwError("Injector profiler should never be called in production mode");
-	injectorProfiler({
-		type: 4,
-		context: getInjectorProfilerContext(),
-		effectPhase
 	});
 }
 function runInInjectorProfilerContext(injector, token, callback) {
@@ -2670,9 +2048,6 @@ function isSkipHydrationRootTNode(tNode) {
 function ɵɵenableBindings() {
 	instructionState.bindingsEnabled = true;
 }
-function enterSkipHydrationBlock(tNode) {
-	instructionState.skipHydrationRootTNode = tNode;
-}
 function ɵɵdisableBindings() {
 	instructionState.bindingsEnabled = false;
 }
@@ -3015,13 +2390,13 @@ var PendingTasksInternal = class PendingTasksInternal {
 	taskId = 0;
 	pendingTasks = /* @__PURE__ */ new Set();
 	destroyed = false;
-	pendingTask = new BehaviorSubject(false);
+	pendingTask = new import_cjs.BehaviorSubject(false);
 	debugTaskTracker = inject(DEBUG_TASK_TRACKER, { optional: true });
 	get hasPendingTasks() {
 		return this.destroyed ? false : this.pendingTask.value;
 	}
 	get hasPendingTasksObservable() {
-		if (this.destroyed) return new Observable((subscriber) => {
+		if (this.destroyed) return new import_cjs.Observable((subscriber) => {
 			subscriber.next(false);
 			subscriber.complete();
 		});
@@ -3054,7 +2429,7 @@ var PendingTasksInternal = class PendingTasksInternal {
 		factory: () => new PendingTasksInternal()
 	});
 };
-var EventEmitter_ = class extends Subject {
+var EventEmitter_ = class extends import_cjs.Subject {
 	__isAsync;
 	destroyRef = void 0;
 	pendingTasks = void 0;
@@ -3094,7 +2469,7 @@ var EventEmitter_ = class extends Subject {
 			error: errorFn,
 			complete: completeFn
 		});
-		if (observerOrNext instanceof Subscription) observerOrNext.add(sink);
+		if (observerOrNext instanceof import_cjs.Subscription) observerOrNext.add(sink);
 		return sink;
 	}
 	wrapInTimeout(fn) {
@@ -3358,9 +2733,7 @@ var INTERNAL_APPLICATION_ERROR_HANDLER = new InjectionToken(typeof ngDevMode ===
 	let userErrorHandler;
 	return (e) => {
 		zone.runOutsideAngular(() => {
-			if (injector.destroyed && !userErrorHandler) setTimeout(() => {
-				throw e;
-			});
+			if (injector.destroyed && !userErrorHandler) console.error("ERROR", e);
 			else {
 				userErrorHandler ??= injector.get(ErrorHandler);
 				userErrorHandler.handleError(e);
@@ -3376,30 +2749,7 @@ var errorHandlerEnvironmentInitializer = {
 	},
 	multi: true
 };
-var globalErrorListeners = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "GlobalErrorListeners" : "", { factory: () => {
-	const window = inject(DOCUMENT$1).defaultView;
-	if (!window) return;
-	const errorHandler = inject(INTERNAL_APPLICATION_ERROR_HANDLER);
-	const rejectionListener = (e) => {
-		errorHandler(e.reason);
-		e.preventDefault();
-	};
-	const errorListener = (e) => {
-		if (e.error) errorHandler(e.error);
-		else errorHandler(new Error(ngDevMode ? `An ErrorEvent with no error occurred. See Error.cause for details: ${e.message}` : e.message, { cause: e }));
-		e.preventDefault();
-	};
-	const setupEventListeners = () => {
-		window.addEventListener("unhandledrejection", rejectionListener);
-		window.addEventListener("error", errorListener);
-	};
-	if (typeof Zone !== "undefined") Zone.root.run(setupEventListeners);
-	else setupEventListeners();
-	inject(DestroyRef).onDestroy(() => {
-		window.removeEventListener("error", errorListener);
-		window.removeEventListener("unhandledrejection", rejectionListener);
-	});
-} });
+var globalErrorListeners = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "GlobalErrorListeners" : "", { factory: () => {} });
 function provideBrowserGlobalErrorListeners() {
 	return makeEnvironmentProviders([provideEnvironmentInitializer(() => void inject(globalErrorListeners))]);
 }
@@ -3484,9 +2834,7 @@ var TransferState = class TransferState {
 		token: TransferState,
 		providedIn: "root",
 		factory: () => {
-			const transferState = new TransferState();
-			transferState.store = retrieveTransferredState(inject(DOCUMENT$1), inject(APP_ID));
-			return transferState;
+			return new TransferState();
 		}
 	});
 	store = createDictionary();
@@ -3753,7 +3101,853 @@ var PendingTasks = class PendingTasks {
 		factory: () => new PendingTasks()
 	});
 };
+// node_modules/rxjs/dist/cjs/internal/operators/partition.js
+var require_partition = /* @__PURE__ */ __commonJSMin(((exports) => {
+	Object.defineProperty(exports, "__esModule", { value: true });
+	exports.partition = void 0;
+	var not_1 = require_not();
+	var filter_1 = require_filter();
+	function partition(predicate, thisArg) {
+		return function(source) {
+			return [filter_1.filter(predicate, thisArg)(source), filter_1.filter(not_1.not(predicate, thisArg))(source)];
+		};
+	}
+	exports.partition = partition;
+}));
+// node_modules/rxjs/dist/cjs/internal/operators/race.js
+var require_race = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
+	var __read = this$1 && this$1.__read || function(o, n) {
+		var m = typeof Symbol === "function" && o[Symbol.iterator];
+		if (!m) return o;
+		var i = m.call(o), r, ar = [], e;
+		try {
+			while ((n === void 0 || n-- > 0) && !(r = i.next()).done) ar.push(r.value);
+		} catch (error) {
+			e = { error };
+		} finally {
+			try {
+				if (r && !r.done && (m = i["return"])) m.call(i);
+			} finally {
+				if (e) throw e.error;
+			}
+		}
+		return ar;
+	};
+	var __spreadArray = this$1 && this$1.__spreadArray || function(to, from) {
+		for (var i = 0, il = from.length, j = to.length; i < il; i++, j++) to[j] = from[i];
+		return to;
+	};
+	Object.defineProperty(exports, "__esModule", { value: true });
+	exports.race = void 0;
+	var argsOrArgArray_1 = require_argsOrArgArray();
+	var raceWith_1 = require_raceWith();
+	function race() {
+		var args = [];
+		for (var _i = 0; _i < arguments.length; _i++) args[_i] = arguments[_i];
+		return raceWith_1.raceWith.apply(void 0, __spreadArray([], __read(argsOrArgArray_1.argsOrArgArray(args))));
+	}
+	exports.race = race;
+}));
+// node_modules/rxjs/dist/cjs/operators/index.js
+var require_operators = /* @__PURE__ */ __commonJSMin(((exports) => {
+	Object.defineProperty(exports, "__esModule", { value: true });
+	exports.mergeAll = exports.merge = exports.max = exports.materialize = exports.mapTo = exports.map = exports.last = exports.isEmpty = exports.ignoreElements = exports.groupBy = exports.first = exports.findIndex = exports.find = exports.finalize = exports.filter = exports.expand = exports.exhaustMap = exports.exhaustAll = exports.exhaust = exports.every = exports.endWith = exports.elementAt = exports.distinctUntilKeyChanged = exports.distinctUntilChanged = exports.distinct = exports.dematerialize = exports.delayWhen = exports.delay = exports.defaultIfEmpty = exports.debounceTime = exports.debounce = exports.count = exports.connect = exports.concatWith = exports.concatMapTo = exports.concatMap = exports.concatAll = exports.concat = exports.combineLatestWith = exports.combineLatest = exports.combineLatestAll = exports.combineAll = exports.catchError = exports.bufferWhen = exports.bufferToggle = exports.bufferTime = exports.bufferCount = exports.buffer = exports.auditTime = exports.audit = void 0;
+	exports.timeInterval = exports.throwIfEmpty = exports.throttleTime = exports.throttle = exports.tap = exports.takeWhile = exports.takeUntil = exports.takeLast = exports.take = exports.switchScan = exports.switchMapTo = exports.switchMap = exports.switchAll = exports.subscribeOn = exports.startWith = exports.skipWhile = exports.skipUntil = exports.skipLast = exports.skip = exports.single = exports.shareReplay = exports.share = exports.sequenceEqual = exports.scan = exports.sampleTime = exports.sample = exports.refCount = exports.retryWhen = exports.retry = exports.repeatWhen = exports.repeat = exports.reduce = exports.raceWith = exports.race = exports.publishReplay = exports.publishLast = exports.publishBehavior = exports.publish = exports.pluck = exports.partition = exports.pairwise = exports.onErrorResumeNext = exports.observeOn = exports.multicast = exports.min = exports.mergeWith = exports.mergeScan = exports.mergeMapTo = exports.mergeMap = exports.flatMap = void 0;
+	exports.zipWith = exports.zipAll = exports.zip = exports.withLatestFrom = exports.windowWhen = exports.windowToggle = exports.windowTime = exports.windowCount = exports.window = exports.toArray = exports.timestamp = exports.timeoutWith = exports.timeout = void 0;
+	var audit_1 = require_audit();
+	Object.defineProperty(exports, "audit", {
+		enumerable: true,
+		get: function() {
+			return audit_1.audit;
+		}
+	});
+	var auditTime_1 = require_auditTime();
+	Object.defineProperty(exports, "auditTime", {
+		enumerable: true,
+		get: function() {
+			return auditTime_1.auditTime;
+		}
+	});
+	var buffer_1 = require_buffer();
+	Object.defineProperty(exports, "buffer", {
+		enumerable: true,
+		get: function() {
+			return buffer_1.buffer;
+		}
+	});
+	var bufferCount_1 = require_bufferCount();
+	Object.defineProperty(exports, "bufferCount", {
+		enumerable: true,
+		get: function() {
+			return bufferCount_1.bufferCount;
+		}
+	});
+	var bufferTime_1 = require_bufferTime();
+	Object.defineProperty(exports, "bufferTime", {
+		enumerable: true,
+		get: function() {
+			return bufferTime_1.bufferTime;
+		}
+	});
+	var bufferToggle_1 = require_bufferToggle();
+	Object.defineProperty(exports, "bufferToggle", {
+		enumerable: true,
+		get: function() {
+			return bufferToggle_1.bufferToggle;
+		}
+	});
+	var bufferWhen_1 = require_bufferWhen();
+	Object.defineProperty(exports, "bufferWhen", {
+		enumerable: true,
+		get: function() {
+			return bufferWhen_1.bufferWhen;
+		}
+	});
+	var catchError_1 = require_catchError();
+	Object.defineProperty(exports, "catchError", {
+		enumerable: true,
+		get: function() {
+			return catchError_1.catchError;
+		}
+	});
+	var combineAll_1 = require_combineAll();
+	Object.defineProperty(exports, "combineAll", {
+		enumerable: true,
+		get: function() {
+			return combineAll_1.combineAll;
+		}
+	});
+	var combineLatestAll_1 = require_combineLatestAll();
+	Object.defineProperty(exports, "combineLatestAll", {
+		enumerable: true,
+		get: function() {
+			return combineLatestAll_1.combineLatestAll;
+		}
+	});
+	var combineLatest_1 = require_combineLatest();
+	Object.defineProperty(exports, "combineLatest", {
+		enumerable: true,
+		get: function() {
+			return combineLatest_1.combineLatest;
+		}
+	});
+	var combineLatestWith_1 = require_combineLatestWith();
+	Object.defineProperty(exports, "combineLatestWith", {
+		enumerable: true,
+		get: function() {
+			return combineLatestWith_1.combineLatestWith;
+		}
+	});
+	var concat_1 = require_concat();
+	Object.defineProperty(exports, "concat", {
+		enumerable: true,
+		get: function() {
+			return concat_1.concat;
+		}
+	});
+	var concatAll_1 = require_concatAll();
+	Object.defineProperty(exports, "concatAll", {
+		enumerable: true,
+		get: function() {
+			return concatAll_1.concatAll;
+		}
+	});
+	var concatMap_1 = require_concatMap();
+	Object.defineProperty(exports, "concatMap", {
+		enumerable: true,
+		get: function() {
+			return concatMap_1.concatMap;
+		}
+	});
+	var concatMapTo_1 = require_concatMapTo();
+	Object.defineProperty(exports, "concatMapTo", {
+		enumerable: true,
+		get: function() {
+			return concatMapTo_1.concatMapTo;
+		}
+	});
+	var concatWith_1 = require_concatWith();
+	Object.defineProperty(exports, "concatWith", {
+		enumerable: true,
+		get: function() {
+			return concatWith_1.concatWith;
+		}
+	});
+	var connect_1 = require_connect();
+	Object.defineProperty(exports, "connect", {
+		enumerable: true,
+		get: function() {
+			return connect_1.connect;
+		}
+	});
+	var count_1 = require_count();
+	Object.defineProperty(exports, "count", {
+		enumerable: true,
+		get: function() {
+			return count_1.count;
+		}
+	});
+	var debounce_1 = require_debounce();
+	Object.defineProperty(exports, "debounce", {
+		enumerable: true,
+		get: function() {
+			return debounce_1.debounce;
+		}
+	});
+	var debounceTime_1 = require_debounceTime();
+	Object.defineProperty(exports, "debounceTime", {
+		enumerable: true,
+		get: function() {
+			return debounceTime_1.debounceTime;
+		}
+	});
+	var defaultIfEmpty_1 = require_defaultIfEmpty();
+	Object.defineProperty(exports, "defaultIfEmpty", {
+		enumerable: true,
+		get: function() {
+			return defaultIfEmpty_1.defaultIfEmpty;
+		}
+	});
+	var delay_1 = require_delay();
+	Object.defineProperty(exports, "delay", {
+		enumerable: true,
+		get: function() {
+			return delay_1.delay;
+		}
+	});
+	var delayWhen_1 = require_delayWhen();
+	Object.defineProperty(exports, "delayWhen", {
+		enumerable: true,
+		get: function() {
+			return delayWhen_1.delayWhen;
+		}
+	});
+	var dematerialize_1 = require_dematerialize();
+	Object.defineProperty(exports, "dematerialize", {
+		enumerable: true,
+		get: function() {
+			return dematerialize_1.dematerialize;
+		}
+	});
+	var distinct_1 = require_distinct();
+	Object.defineProperty(exports, "distinct", {
+		enumerable: true,
+		get: function() {
+			return distinct_1.distinct;
+		}
+	});
+	var distinctUntilChanged_1 = require_distinctUntilChanged();
+	Object.defineProperty(exports, "distinctUntilChanged", {
+		enumerable: true,
+		get: function() {
+			return distinctUntilChanged_1.distinctUntilChanged;
+		}
+	});
+	var distinctUntilKeyChanged_1 = require_distinctUntilKeyChanged();
+	Object.defineProperty(exports, "distinctUntilKeyChanged", {
+		enumerable: true,
+		get: function() {
+			return distinctUntilKeyChanged_1.distinctUntilKeyChanged;
+		}
+	});
+	var elementAt_1 = require_elementAt();
+	Object.defineProperty(exports, "elementAt", {
+		enumerable: true,
+		get: function() {
+			return elementAt_1.elementAt;
+		}
+	});
+	var endWith_1 = require_endWith();
+	Object.defineProperty(exports, "endWith", {
+		enumerable: true,
+		get: function() {
+			return endWith_1.endWith;
+		}
+	});
+	var every_1 = require_every();
+	Object.defineProperty(exports, "every", {
+		enumerable: true,
+		get: function() {
+			return every_1.every;
+		}
+	});
+	var exhaust_1 = require_exhaust();
+	Object.defineProperty(exports, "exhaust", {
+		enumerable: true,
+		get: function() {
+			return exhaust_1.exhaust;
+		}
+	});
+	var exhaustAll_1 = require_exhaustAll();
+	Object.defineProperty(exports, "exhaustAll", {
+		enumerable: true,
+		get: function() {
+			return exhaustAll_1.exhaustAll;
+		}
+	});
+	var exhaustMap_1 = require_exhaustMap();
+	Object.defineProperty(exports, "exhaustMap", {
+		enumerable: true,
+		get: function() {
+			return exhaustMap_1.exhaustMap;
+		}
+	});
+	var expand_1 = require_expand();
+	Object.defineProperty(exports, "expand", {
+		enumerable: true,
+		get: function() {
+			return expand_1.expand;
+		}
+	});
+	var filter_1 = require_filter();
+	Object.defineProperty(exports, "filter", {
+		enumerable: true,
+		get: function() {
+			return filter_1.filter;
+		}
+	});
+	var finalize_1 = require_finalize();
+	Object.defineProperty(exports, "finalize", {
+		enumerable: true,
+		get: function() {
+			return finalize_1.finalize;
+		}
+	});
+	var find_1 = require_find();
+	Object.defineProperty(exports, "find", {
+		enumerable: true,
+		get: function() {
+			return find_1.find;
+		}
+	});
+	var findIndex_1 = require_findIndex();
+	Object.defineProperty(exports, "findIndex", {
+		enumerable: true,
+		get: function() {
+			return findIndex_1.findIndex;
+		}
+	});
+	var first_1 = require_first();
+	Object.defineProperty(exports, "first", {
+		enumerable: true,
+		get: function() {
+			return first_1.first;
+		}
+	});
+	var groupBy_1 = require_groupBy();
+	Object.defineProperty(exports, "groupBy", {
+		enumerable: true,
+		get: function() {
+			return groupBy_1.groupBy;
+		}
+	});
+	var ignoreElements_1 = require_ignoreElements();
+	Object.defineProperty(exports, "ignoreElements", {
+		enumerable: true,
+		get: function() {
+			return ignoreElements_1.ignoreElements;
+		}
+	});
+	var isEmpty_1 = require_isEmpty();
+	Object.defineProperty(exports, "isEmpty", {
+		enumerable: true,
+		get: function() {
+			return isEmpty_1.isEmpty;
+		}
+	});
+	var last_1 = require_last();
+	Object.defineProperty(exports, "last", {
+		enumerable: true,
+		get: function() {
+			return last_1.last;
+		}
+	});
+	var map_1 = require_map();
+	Object.defineProperty(exports, "map", {
+		enumerable: true,
+		get: function() {
+			return map_1.map;
+		}
+	});
+	var mapTo_1 = require_mapTo();
+	Object.defineProperty(exports, "mapTo", {
+		enumerable: true,
+		get: function() {
+			return mapTo_1.mapTo;
+		}
+	});
+	var materialize_1 = require_materialize();
+	Object.defineProperty(exports, "materialize", {
+		enumerable: true,
+		get: function() {
+			return materialize_1.materialize;
+		}
+	});
+	var max_1 = require_max();
+	Object.defineProperty(exports, "max", {
+		enumerable: true,
+		get: function() {
+			return max_1.max;
+		}
+	});
+	var merge_1 = require_merge();
+	Object.defineProperty(exports, "merge", {
+		enumerable: true,
+		get: function() {
+			return merge_1.merge;
+		}
+	});
+	var mergeAll_1 = require_mergeAll();
+	Object.defineProperty(exports, "mergeAll", {
+		enumerable: true,
+		get: function() {
+			return mergeAll_1.mergeAll;
+		}
+	});
+	var flatMap_1 = require_flatMap();
+	Object.defineProperty(exports, "flatMap", {
+		enumerable: true,
+		get: function() {
+			return flatMap_1.flatMap;
+		}
+	});
+	var mergeMap_1 = require_mergeMap();
+	Object.defineProperty(exports, "mergeMap", {
+		enumerable: true,
+		get: function() {
+			return mergeMap_1.mergeMap;
+		}
+	});
+	var mergeMapTo_1 = require_mergeMapTo();
+	Object.defineProperty(exports, "mergeMapTo", {
+		enumerable: true,
+		get: function() {
+			return mergeMapTo_1.mergeMapTo;
+		}
+	});
+	var mergeScan_1 = require_mergeScan();
+	Object.defineProperty(exports, "mergeScan", {
+		enumerable: true,
+		get: function() {
+			return mergeScan_1.mergeScan;
+		}
+	});
+	var mergeWith_1 = require_mergeWith();
+	Object.defineProperty(exports, "mergeWith", {
+		enumerable: true,
+		get: function() {
+			return mergeWith_1.mergeWith;
+		}
+	});
+	var min_1 = require_min();
+	Object.defineProperty(exports, "min", {
+		enumerable: true,
+		get: function() {
+			return min_1.min;
+		}
+	});
+	var multicast_1 = require_multicast();
+	Object.defineProperty(exports, "multicast", {
+		enumerable: true,
+		get: function() {
+			return multicast_1.multicast;
+		}
+	});
+	var observeOn_1 = require_observeOn();
+	Object.defineProperty(exports, "observeOn", {
+		enumerable: true,
+		get: function() {
+			return observeOn_1.observeOn;
+		}
+	});
+	var onErrorResumeNextWith_1 = require_onErrorResumeNextWith();
+	Object.defineProperty(exports, "onErrorResumeNext", {
+		enumerable: true,
+		get: function() {
+			return onErrorResumeNextWith_1.onErrorResumeNext;
+		}
+	});
+	var pairwise_1 = require_pairwise();
+	Object.defineProperty(exports, "pairwise", {
+		enumerable: true,
+		get: function() {
+			return pairwise_1.pairwise;
+		}
+	});
+	var partition_1 = require_partition();
+	Object.defineProperty(exports, "partition", {
+		enumerable: true,
+		get: function() {
+			return partition_1.partition;
+		}
+	});
+	var pluck_1 = require_pluck();
+	Object.defineProperty(exports, "pluck", {
+		enumerable: true,
+		get: function() {
+			return pluck_1.pluck;
+		}
+	});
+	var publish_1 = require_publish();
+	Object.defineProperty(exports, "publish", {
+		enumerable: true,
+		get: function() {
+			return publish_1.publish;
+		}
+	});
+	var publishBehavior_1 = require_publishBehavior();
+	Object.defineProperty(exports, "publishBehavior", {
+		enumerable: true,
+		get: function() {
+			return publishBehavior_1.publishBehavior;
+		}
+	});
+	var publishLast_1 = require_publishLast();
+	Object.defineProperty(exports, "publishLast", {
+		enumerable: true,
+		get: function() {
+			return publishLast_1.publishLast;
+		}
+	});
+	var publishReplay_1 = require_publishReplay();
+	Object.defineProperty(exports, "publishReplay", {
+		enumerable: true,
+		get: function() {
+			return publishReplay_1.publishReplay;
+		}
+	});
+	var race_1 = require_race();
+	Object.defineProperty(exports, "race", {
+		enumerable: true,
+		get: function() {
+			return race_1.race;
+		}
+	});
+	var raceWith_1 = require_raceWith();
+	Object.defineProperty(exports, "raceWith", {
+		enumerable: true,
+		get: function() {
+			return raceWith_1.raceWith;
+		}
+	});
+	var reduce_1 = require_reduce();
+	Object.defineProperty(exports, "reduce", {
+		enumerable: true,
+		get: function() {
+			return reduce_1.reduce;
+		}
+	});
+	var repeat_1 = require_repeat();
+	Object.defineProperty(exports, "repeat", {
+		enumerable: true,
+		get: function() {
+			return repeat_1.repeat;
+		}
+	});
+	var repeatWhen_1 = require_repeatWhen();
+	Object.defineProperty(exports, "repeatWhen", {
+		enumerable: true,
+		get: function() {
+			return repeatWhen_1.repeatWhen;
+		}
+	});
+	var retry_1 = require_retry();
+	Object.defineProperty(exports, "retry", {
+		enumerable: true,
+		get: function() {
+			return retry_1.retry;
+		}
+	});
+	var retryWhen_1 = require_retryWhen();
+	Object.defineProperty(exports, "retryWhen", {
+		enumerable: true,
+		get: function() {
+			return retryWhen_1.retryWhen;
+		}
+	});
+	var refCount_1 = require_refCount();
+	Object.defineProperty(exports, "refCount", {
+		enumerable: true,
+		get: function() {
+			return refCount_1.refCount;
+		}
+	});
+	var sample_1 = require_sample();
+	Object.defineProperty(exports, "sample", {
+		enumerable: true,
+		get: function() {
+			return sample_1.sample;
+		}
+	});
+	var sampleTime_1 = require_sampleTime();
+	Object.defineProperty(exports, "sampleTime", {
+		enumerable: true,
+		get: function() {
+			return sampleTime_1.sampleTime;
+		}
+	});
+	var scan_1 = require_scan();
+	Object.defineProperty(exports, "scan", {
+		enumerable: true,
+		get: function() {
+			return scan_1.scan;
+		}
+	});
+	var sequenceEqual_1 = require_sequenceEqual();
+	Object.defineProperty(exports, "sequenceEqual", {
+		enumerable: true,
+		get: function() {
+			return sequenceEqual_1.sequenceEqual;
+		}
+	});
+	var share_1 = require_share();
+	Object.defineProperty(exports, "share", {
+		enumerable: true,
+		get: function() {
+			return share_1.share;
+		}
+	});
+	var shareReplay_1 = require_shareReplay();
+	Object.defineProperty(exports, "shareReplay", {
+		enumerable: true,
+		get: function() {
+			return shareReplay_1.shareReplay;
+		}
+	});
+	var single_1 = require_single();
+	Object.defineProperty(exports, "single", {
+		enumerable: true,
+		get: function() {
+			return single_1.single;
+		}
+	});
+	var skip_1 = require_skip();
+	Object.defineProperty(exports, "skip", {
+		enumerable: true,
+		get: function() {
+			return skip_1.skip;
+		}
+	});
+	var skipLast_1 = require_skipLast();
+	Object.defineProperty(exports, "skipLast", {
+		enumerable: true,
+		get: function() {
+			return skipLast_1.skipLast;
+		}
+	});
+	var skipUntil_1 = require_skipUntil();
+	Object.defineProperty(exports, "skipUntil", {
+		enumerable: true,
+		get: function() {
+			return skipUntil_1.skipUntil;
+		}
+	});
+	var skipWhile_1 = require_skipWhile();
+	Object.defineProperty(exports, "skipWhile", {
+		enumerable: true,
+		get: function() {
+			return skipWhile_1.skipWhile;
+		}
+	});
+	var startWith_1 = require_startWith();
+	Object.defineProperty(exports, "startWith", {
+		enumerable: true,
+		get: function() {
+			return startWith_1.startWith;
+		}
+	});
+	var subscribeOn_1 = require_subscribeOn();
+	Object.defineProperty(exports, "subscribeOn", {
+		enumerable: true,
+		get: function() {
+			return subscribeOn_1.subscribeOn;
+		}
+	});
+	var switchAll_1 = require_switchAll();
+	Object.defineProperty(exports, "switchAll", {
+		enumerable: true,
+		get: function() {
+			return switchAll_1.switchAll;
+		}
+	});
+	var switchMap_1 = require_switchMap();
+	Object.defineProperty(exports, "switchMap", {
+		enumerable: true,
+		get: function() {
+			return switchMap_1.switchMap;
+		}
+	});
+	var switchMapTo_1 = require_switchMapTo();
+	Object.defineProperty(exports, "switchMapTo", {
+		enumerable: true,
+		get: function() {
+			return switchMapTo_1.switchMapTo;
+		}
+	});
+	var switchScan_1 = require_switchScan();
+	Object.defineProperty(exports, "switchScan", {
+		enumerable: true,
+		get: function() {
+			return switchScan_1.switchScan;
+		}
+	});
+	var take_1 = require_take();
+	Object.defineProperty(exports, "take", {
+		enumerable: true,
+		get: function() {
+			return take_1.take;
+		}
+	});
+	var takeLast_1 = require_takeLast();
+	Object.defineProperty(exports, "takeLast", {
+		enumerable: true,
+		get: function() {
+			return takeLast_1.takeLast;
+		}
+	});
+	var takeUntil_1 = require_takeUntil();
+	Object.defineProperty(exports, "takeUntil", {
+		enumerable: true,
+		get: function() {
+			return takeUntil_1.takeUntil;
+		}
+	});
+	var takeWhile_1 = require_takeWhile();
+	Object.defineProperty(exports, "takeWhile", {
+		enumerable: true,
+		get: function() {
+			return takeWhile_1.takeWhile;
+		}
+	});
+	var tap_1 = require_tap();
+	Object.defineProperty(exports, "tap", {
+		enumerable: true,
+		get: function() {
+			return tap_1.tap;
+		}
+	});
+	var throttle_1 = require_throttle();
+	Object.defineProperty(exports, "throttle", {
+		enumerable: true,
+		get: function() {
+			return throttle_1.throttle;
+		}
+	});
+	var throttleTime_1 = require_throttleTime();
+	Object.defineProperty(exports, "throttleTime", {
+		enumerable: true,
+		get: function() {
+			return throttleTime_1.throttleTime;
+		}
+	});
+	var throwIfEmpty_1 = require_throwIfEmpty();
+	Object.defineProperty(exports, "throwIfEmpty", {
+		enumerable: true,
+		get: function() {
+			return throwIfEmpty_1.throwIfEmpty;
+		}
+	});
+	var timeInterval_1 = require_timeInterval();
+	Object.defineProperty(exports, "timeInterval", {
+		enumerable: true,
+		get: function() {
+			return timeInterval_1.timeInterval;
+		}
+	});
+	var timeout_1 = require_timeout();
+	Object.defineProperty(exports, "timeout", {
+		enumerable: true,
+		get: function() {
+			return timeout_1.timeout;
+		}
+	});
+	var timeoutWith_1 = require_timeoutWith();
+	Object.defineProperty(exports, "timeoutWith", {
+		enumerable: true,
+		get: function() {
+			return timeoutWith_1.timeoutWith;
+		}
+	});
+	var timestamp_1 = require_timestamp();
+	Object.defineProperty(exports, "timestamp", {
+		enumerable: true,
+		get: function() {
+			return timestamp_1.timestamp;
+		}
+	});
+	var toArray_1 = require_toArray();
+	Object.defineProperty(exports, "toArray", {
+		enumerable: true,
+		get: function() {
+			return toArray_1.toArray;
+		}
+	});
+	var window_1 = require_window();
+	Object.defineProperty(exports, "window", {
+		enumerable: true,
+		get: function() {
+			return window_1.window;
+		}
+	});
+	var windowCount_1 = require_windowCount();
+	Object.defineProperty(exports, "windowCount", {
+		enumerable: true,
+		get: function() {
+			return windowCount_1.windowCount;
+		}
+	});
+	var windowTime_1 = require_windowTime();
+	Object.defineProperty(exports, "windowTime", {
+		enumerable: true,
+		get: function() {
+			return windowTime_1.windowTime;
+		}
+	});
+	var windowToggle_1 = require_windowToggle();
+	Object.defineProperty(exports, "windowToggle", {
+		enumerable: true,
+		get: function() {
+			return windowToggle_1.windowToggle;
+		}
+	});
+	var windowWhen_1 = require_windowWhen();
+	Object.defineProperty(exports, "windowWhen", {
+		enumerable: true,
+		get: function() {
+			return windowWhen_1.windowWhen;
+		}
+	});
+	var withLatestFrom_1 = require_withLatestFrom();
+	Object.defineProperty(exports, "withLatestFrom", {
+		enumerable: true,
+		get: function() {
+			return withLatestFrom_1.withLatestFrom;
+		}
+	});
+	var zip_1 = require_zip();
+	Object.defineProperty(exports, "zip", {
+		enumerable: true,
+		get: function() {
+			return zip_1.zip;
+		}
+	});
+	var zipAll_1 = require_zipAll();
+	Object.defineProperty(exports, "zipAll", {
+		enumerable: true,
+		get: function() {
+			return zipAll_1.zipAll;
+		}
+	});
+	var zipWith_1 = require_zipWith();
+	Object.defineProperty(exports, "zipWith", {
+		enumerable: true,
+		get: function() {
+			return zipWith_1.zipWith;
+		}
+	});
+}));
 // node_modules/@angular/core/fesm2022/_attribute-chunk.mjs
+var import_operators = require_operators();
 /**
 * @license Angular v22.3.4
 * (c) 2010-2026 Google LLC. https://angular.dev/
@@ -4907,7 +5101,7 @@ var QueryList = class {
 	first = void 0;
 	last = void 0;
 	get changes() {
-		return this._changes ??= new Subject();
+		return this._changes ??= new import_cjs.Subject();
 	}
 	constructor(_emitDistinctChangesOnly = false) {
 		this._emitDistinctChangesOnly = _emitDistinctChangesOnly;
@@ -5001,10 +5195,6 @@ function hasSkipHydrationAttrOnTNode(tNode) {
 		if (typeof value === "string" && value.toLowerCase() === SKIP_HYDRATION_ATTR_NAME_LOWER_CASE) return true;
 	}
 	return false;
-}
-function hasSkipHydrationAttrOnRElement(rNode) {
-	if (typeof rNode.hasAttribute !== "function") throw clobberedElementError(rNode.hasAttribute);
-	return rNode.hasAttribute(SKIP_HYDRATION_ATTR_NAME);
 }
 function hasInSkipHydrationBlockFlag(tNode) {
 	return (tNode.flags & 128) === 128;
@@ -5574,21 +5764,6 @@ function setJSActionAttributes(nativeElement, eventTypes, parentDeferBlockId = n
 	const blockName = parentDeferBlockId ?? "";
 	if (blockName !== "" && parts.length > 0) nativeElement.setAttribute("ngb", blockName);
 }
-var sharedStashFunction = (rEl, eventType, listenerFn) => {
-	const el = rEl;
-	const eventListenerMap = el.__jsaction_fns ?? /* @__PURE__ */ new Map();
-	const eventListeners = eventListenerMap.get(eventType) ?? [];
-	eventListeners.push(listenerFn);
-	eventListenerMap.set(eventType, eventListeners);
-	el.__jsaction_fns = eventListenerMap;
-};
-var sharedMapFunction = (rEl, jsActionMap) => {
-	const el = rEl;
-	let blockName = el.getAttribute("ngb") ?? "";
-	const blockSet = jsActionMap.get(blockName) ?? /* @__PURE__ */ new Set();
-	if (!blockSet.has(el)) blockSet.add(el);
-	jsActionMap.set(blockName, blockSet);
-};
 function removeListenersFromBlocks(blockNames, jsActionMap) {
 	if (blockNames.length > 0) {
 		let blockList = [];
@@ -5611,31 +5786,6 @@ function markEventHandledForElement(event, element) {
 		handledEventElements.set(event, elements);
 	}
 	elements.add(element);
-}
-function invokeListeners(event, currentTarget) {
-	const handlerFns = currentTarget?.__jsaction_fns?.get(event.type);
-	if (!handlerFns || !currentTarget?.isConnected) return;
-	if (currentTarget && handledEventElements.get(event)?.has(currentTarget)) return;
-	for (const handler of handlerFns) handler(event);
-}
-var stashEventListeners = /* @__PURE__ */ new Map();
-function setStashFn(appId, fn) {
-	stashEventListeners.set(appId, fn);
-	return () => stashEventListeners.delete(appId);
-}
-var isStashEventListenerImplEnabled = false;
-var _stashEventListenerImpl = (lView, target, eventName, wrappedListener) => {};
-function stashEventListenerImpl(lView, target, eventName, wrappedListener) {
-	_stashEventListenerImpl(lView, target, eventName, wrappedListener);
-}
-function enableStashEventListenerImpl() {
-	if (!isStashEventListenerImplEnabled) {
-		_stashEventListenerImpl = (lView, target, eventName, wrappedListener) => {
-			const appId = lView[9].get(APP_ID);
-			stashEventListeners.get(appId)?.(target, eventName, wrappedListener);
-		};
-		isStashEventListenerImplEnabled = true;
-	}
 }
 var DEHYDRATED_BLOCK_REGISTRY = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "DEHYDRATED_BLOCK_REGISTRY" : "");
 var DehydratedBlockRegistry = class DehydratedBlockRegistry {
@@ -5706,39 +5856,6 @@ function isInternalHydrationTransferStateKey(key) {
 }
 var SSR_CONTENT_INTEGRITY_MARKER = "nghm";
 var _retrieveHydrationInfoImpl = () => null;
-function retrieveHydrationInfoImpl(rNode, injector, isRootView = false) {
-	let nghAttrValue = rNode.getAttribute("ngh");
-	if (nghAttrValue == null) return null;
-	const [componentViewNgh, rootViewNgh] = nghAttrValue.split("|");
-	nghAttrValue = isRootView ? rootViewNgh : componentViewNgh;
-	if (!nghAttrValue) return null;
-	const rootNgh = rootViewNgh ? `|${rootViewNgh}` : "";
-	const remainingNgh = isRootView ? componentViewNgh : rootNgh;
-	let data = {};
-	if (nghAttrValue !== "") {
-		const transferState = injector.get(TransferState, null, { optional: true });
-		if (transferState !== null) {
-			data = transferState.get(NGH_DATA_KEY, [])[Number(nghAttrValue)];
-			ngDevMode && assertDefined(data, "Unable to retrieve hydration info from the TransferState.");
-		}
-	}
-	const dehydratedView = {
-		data,
-		firstChild: getFirstChild(rNode)
-	};
-	if (isRootView) {
-		dehydratedView.firstChild = rNode;
-		setSegmentHead(dehydratedView, 0, getNextSibling(rNode));
-	}
-	if (remainingNgh) rNode.setAttribute("ngh", remainingNgh);
-	else rNode.removeAttribute("ngh");
-	ngDevMode && markRNodeAsClaimedByHydration(rNode, false);
-	ngDevMode && ngDevMode.hydratedComponents++;
-	return dehydratedView;
-}
-function enableRetrieveHydrationInfoImpl() {
-	_retrieveHydrationInfoImpl = retrieveHydrationInfoImpl;
-}
 function retrieveHydrationInfo(rNode, injector, isRootView = false) {
 	return _retrieveHydrationInfoImpl(rNode, injector, isRootView);
 }
@@ -5747,21 +5864,6 @@ function getLNodeForHydration(viewRef) {
 	if (lView[1].type === 2) return null;
 	if (isRootView(lView)) lView = lView[28];
 	return lView;
-}
-function getTextNodeContent(node) {
-	return node.textContent?.replace(/\s/gm, "");
-}
-function processTextNodeMarkersBeforeHydration(node) {
-	const doc = getDocument();
-	const commentNodesIterator = doc.createNodeIterator(node, NodeFilter.SHOW_COMMENT, { acceptNode(node) {
-		const content = getTextNodeContent(node);
-		return content === "ngetn" || content === "ngtns" ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-	} });
-	let currentNode;
-	const nodes = [];
-	while (currentNode = commentNodesIterator.nextNode()) nodes.push(currentNode);
-	for (const node of nodes) if (node.textContent === "ngetn") node.replaceWith(doc.createTextNode(""));
-	else node.remove();
 }
 var HydrationStatus;
 (function(HydrationStatus) {
@@ -5782,15 +5884,6 @@ function markRNodeAsClaimedByHydration(node, checkIfAlreadyClaimed = true) {
 	patchHydrationInfo(node, { status: HydrationStatus.Hydrated });
 	ngDevMode.hydratedNodes++;
 }
-function markRNodeAsSkippedByHydration(node) {
-	if (!ngDevMode) throw new Error("Calling `markRNodeAsSkippedByHydration` in prod mode is not supported and likely a mistake.");
-	patchHydrationInfo(node, { status: HydrationStatus.Skipped });
-	ngDevMode.componentsSkippedHydration++;
-}
-function countBlocksSkippedByHydration(injector) {
-	const nghDeferData = injector.get(TransferState).get(NGH_DEFER_BLOCKS_KEY, {});
-	if (ngDevMode) ngDevMode.deferBlocksWithIncrementalHydration = Object.keys(nghDeferData).length;
-}
 function markRNodeAsHavingHydrationMismatch(node, expectedNodeDetails = null, actualNodeDetails = null) {
 	if (!ngDevMode) throw new Error("Calling `markRNodeAsMismatchedByHydration` in prod mode is not supported and likely a mistake.");
 	while (node && !getComponent(node)) node = node?.parentNode;
@@ -5802,10 +5895,6 @@ function markRNodeAsHavingHydrationMismatch(node, expectedNodeDetails = null, ac
 }
 function isRNodeClaimedForHydration(node) {
 	return readHydrationInfo(node)?.status === HydrationStatus.Hydrated;
-}
-function setSegmentHead(hydrationInfo, index, node) {
-	hydrationInfo.segmentHeads ??= {};
-	hydrationInfo.segmentHeads[index] = node;
 }
 function getSegmentHead(hydrationInfo, index) {
 	return hydrationInfo.segmentHeads?.[index] ?? null;
@@ -5822,9 +5911,6 @@ function warnIncrementalHydrationNotConfigured() {
 		incrementalHydrationEnabledWarned = true;
 		console.warn(formatRuntimeError(508, "Angular has detected that some `@defer` blocks use `hydrate` triggers, but incremental hydration was not enabled. Incremental hydration is enabled by default with `provideClientHydration()`. Make sure `provideClientHydration()` is included in your application config and that you have not opted out using `withNoIncrementalHydration()`."));
 	}
-}
-function assertSsrIdDefined(ssrUniqueId) {
-	assertDefined(ssrUniqueId, "Internal error: expecting an SSR id for a defer block that should be hydrated, but the id is not present");
 }
 function getNgContainerSize(hydrationInfo, index) {
 	const data = hydrationInfo.data;
@@ -5858,10 +5944,6 @@ function isDisconnectedNode$1(hydrationInfo, index) {
 	}
 	return !!initDisconnectedNodes(hydrationInfo)?.has(index);
 }
-function canHydrateNode(lView, tNode) {
-	const hydrationInfo = lView[6];
-	return hydrationInfo !== null && !isInSkipHydrationBlock$1() && !isDetachedByI18n(tNode) && !isDisconnectedNode$1(hydrationInfo, tNode.index - 28);
-}
 function processTextNodeBeforeSerialization(context, node) {
 	const el = node;
 	const corruptedTextNodes = context.corruptedTextNodes;
@@ -5875,110 +5957,6 @@ function convertHydrateTriggersToJsAction(triggers) {
 		if (triggers.has(3)) actionList.push(...interactionEventNames);
 	}
 	return actionList;
-}
-function getParentBlockHydrationQueue(deferBlockId, injector) {
-	const dehydratedBlockRegistry = injector.get(DEHYDRATED_BLOCK_REGISTRY);
-	const deferBlockParents = injector.get(TransferState).get(NGH_DEFER_BLOCKS_KEY, {});
-	let isTopMostDeferBlock = false;
-	let currentBlockId = deferBlockId;
-	let parentBlockPromise = null;
-	const hydrationQueue = [];
-	while (!isTopMostDeferBlock && currentBlockId) {
-		ngDevMode && assertEqual(hydrationQueue.indexOf(currentBlockId), -1, "Internal error: defer block hierarchy has a cycle.");
-		isTopMostDeferBlock = dehydratedBlockRegistry.has(currentBlockId);
-		const hydratingParentBlock = dehydratedBlockRegistry.hydrating.get(currentBlockId);
-		if (parentBlockPromise === null && hydratingParentBlock != null) {
-			parentBlockPromise = hydratingParentBlock.promise;
-			break;
-		}
-		hydrationQueue.unshift(currentBlockId);
-		currentBlockId = deferBlockParents[currentBlockId]["p"];
-	}
-	return {
-		parentBlockPromise,
-		hydrationQueue
-	};
-}
-function gatherDeferBlocksByJSActionAttribute(doc) {
-	const jsactionNodes = doc.body.querySelectorAll("[jsaction]");
-	const blockMap = /* @__PURE__ */ new Set();
-	const eventTypes = [hoverEventNames.join(":;"), interactionEventNames.join(":;")].join("|");
-	for (let node of jsactionNodes) {
-		const attr = node.getAttribute("jsaction");
-		const blockId = node.getAttribute("ngb");
-		if (attr?.match(eventTypes) && blockId !== null) blockMap.add(node);
-	}
-	return blockMap;
-}
-function appendDeferBlocksToJSActionMap(doc, injector) {
-	const blockMap = gatherDeferBlocksByJSActionAttribute(doc);
-	const jsActionMap = injector.get(JSACTION_BLOCK_ELEMENT_MAP);
-	for (let rNode of blockMap) sharedMapFunction(rNode, jsActionMap);
-}
-var _retrieveDeferBlockDataImpl = () => {
-	return {};
-};
-function retrieveDeferBlockDataImpl(injector) {
-	const transferState = injector.get(TransferState, null, { optional: true });
-	if (transferState !== null) {
-		const nghDeferData = transferState.get(NGH_DEFER_BLOCKS_KEY, {});
-		ngDevMode && assertDefined(nghDeferData, "Unable to retrieve defer block info from the TransferState.");
-		return nghDeferData;
-	}
-	return {};
-}
-function enableRetrieveDeferBlockDataImpl() {
-	_retrieveDeferBlockDataImpl = retrieveDeferBlockDataImpl;
-}
-function retrieveDeferBlockData(injector) {
-	return _retrieveDeferBlockDataImpl(injector);
-}
-function isTimerTrigger(triggerInfo) {
-	return typeof triggerInfo === "object" && triggerInfo.trigger === 5;
-}
-function getHydrateTimerTrigger(blockData) {
-	return (blockData["t"]?.find((t) => isTimerTrigger(t)))?.delay ?? null;
-}
-function getHydrateViewportTrigger(blockData) {
-	const details = blockData["t"];
-	if (details) {
-		for (const current of details) if (current === 2) return true;
-		else if (typeof current === "object" && current.trigger === 2) return current.intersectionObserverOptions || true;
-	}
-	return null;
-}
-function hasHydrateTrigger(blockData, trigger) {
-	return blockData["t"]?.includes(trigger) ?? false;
-}
-function createBlockSummary(blockInfo) {
-	return {
-		data: blockInfo,
-		hydrate: {
-			idle: hasHydrateTrigger(blockInfo, 0),
-			immediate: hasHydrateTrigger(blockInfo, 1),
-			timer: getHydrateTimerTrigger(blockInfo),
-			viewport: getHydrateViewportTrigger(blockInfo)
-		}
-	};
-}
-function processBlockData(injector) {
-	const blockData = retrieveDeferBlockData(injector);
-	let blockDetails = /* @__PURE__ */ new Map();
-	for (let blockId in blockData) blockDetails.set(blockId, createBlockSummary(blockData[blockId]));
-	return blockDetails;
-}
-function isSsrContentsIntegrity(node) {
-	return !!node && node.nodeType === Node.COMMENT_NODE && node.textContent?.trim() === "nghm";
-}
-function skipTextNodes(node) {
-	while (node && node.nodeType === Node.TEXT_NODE) node = node.previousSibling;
-	return node;
-}
-function verifySsrContentsIntegrity(doc) {
-	for (const node of doc.body.childNodes) if (isSsrContentsIntegrity(node)) return;
-	if (isSsrContentsIntegrity(skipTextNodes(doc.body.previousSibling))) return;
-	if (isSsrContentsIntegrity(skipTextNodes(doc.head.lastChild))) return;
-	throw new RuntimeError(-507, typeof ngDevMode !== "undefined" && ngDevMode && "Angular hydration logic detected that HTML content of this page was modified after it was produced during server side rendering. Make sure that there are no optimizations that remove comment nodes from HTML enabled on your CDN. Angular hydration relies on HTML produced by the server, including whitespaces and comment nodes.");
 }
 function refreshContentQueries(tView, lView) {
 	const contentQueries = tView.contentQueries;
@@ -6463,9 +6441,6 @@ function nativeAppendOrInsertBefore(renderer, parent, child, beforeNode, isMove)
 function nativeRemoveNode(renderer, rNode, isHostElement, requireSynchronousElementRemoval) {
 	renderer.removeChild(null, rNode, isHostElement, requireSynchronousElementRemoval);
 }
-function clearElementContents(rElement) {
-	rElement.textContent = "";
-}
 function setElementAttribute(renderer, element, namespace, tagName, name, value, sanitizer) {
 	if (value == null) {
 		if (sanitizer != null) sanitizer(value, tagName || "", name);
@@ -6939,258 +6914,10 @@ function icuContainerIterate(tIcuContainerNode, lView) {
 function ensureIcuContainerVisitorLoaded(loader) {
 	if (_icuContainerIterate === void 0) _icuContainerIterate = loader();
 }
-function parseCssTimeUnitsToMs(value) {
-	if (!value) return 0;
-	const multiplier = value.toLowerCase().indexOf("ms") > -1 ? 1 : 1e3;
-	return parseFloat(value) * multiplier;
-}
-function parseCssPropertyValue(computedStyle, name) {
-	return computedStyle.getPropertyValue(name).split(",").map((part) => part.trim());
-}
-function getLongestComputedTransition(computedStyle) {
-	const transitionedProperties = parseCssPropertyValue(computedStyle, "transition-property");
-	const rawDurations = parseCssPropertyValue(computedStyle, "transition-duration");
-	const rawDelays = parseCssPropertyValue(computedStyle, "transition-delay");
-	const longest = {
-		propertyName: "",
-		duration: 0,
-		animationName: void 0
-	};
-	for (let i = 0; i < transitionedProperties.length; i++) {
-		const duration = parseCssTimeUnitsToMs(rawDelays[i]) + parseCssTimeUnitsToMs(rawDurations[i]);
-		if (duration > longest.duration) {
-			longest.propertyName = transitionedProperties[i];
-			longest.duration = duration;
-		}
-	}
-	return longest;
-}
-function getLongestComputedAnimation(computedStyle) {
-	const rawNames = parseCssPropertyValue(computedStyle, "animation-name");
-	const rawDelays = parseCssPropertyValue(computedStyle, "animation-delay");
-	const rawDurations = parseCssPropertyValue(computedStyle, "animation-duration");
-	const rawIterationCounts = parseCssPropertyValue(computedStyle, "animation-iteration-count");
-	const longest = {
-		animationName: "",
-		propertyName: void 0,
-		duration: 0
-	};
-	for (let i = 0; i < rawNames.length; i++) {
-		const duration = parseCssTimeUnitsToMs(rawDelays[i]) + parseCssTimeUnitsToMs(rawDurations[i]);
-		const iterationCount = rawIterationCounts[i];
-		if (duration > longest.duration && iterationCount !== "infinite") {
-			longest.animationName = rawNames[i];
-			longest.duration = duration;
-		}
-	}
-	return longest;
-}
-function isShorterThanExistingAnimation(existing, longest) {
-	return existing !== void 0 && existing.duration > longest.duration;
-}
-function longestExists(longest) {
-	return (longest.animationName != void 0 || longest.propertyName != void 0) && longest.duration > 0;
-}
-function getAnimationDuration(animation) {
-	const timing = animation.effect?.getTiming();
-	if (timing === void 0) return void 0;
-	const animationDuration = typeof timing.duration === "number" ? timing.duration : 0;
-	let duration = (timing.delay ?? 0) + animationDuration;
-	const playbackRate = animation.playbackRate;
-	if (playbackRate !== void 0 && playbackRate !== 0 && playbackRate !== 1) duration /= Math.abs(playbackRate);
-	return duration;
-}
-function determineLongestAnimationFromComputedStyles(el, animationsMap) {
-	const computedStyle = getComputedStyle(el);
-	const longestAnimation = getLongestComputedAnimation(computedStyle);
-	const longestTransition = getLongestComputedTransition(computedStyle);
-	const longest = longestAnimation.duration > longestTransition.duration ? longestAnimation : longestTransition;
-	if (isShorterThanExistingAnimation(animationsMap.get(el), longest)) return;
-	if (longestExists(longest)) animationsMap.set(el, longest);
-}
-function determineLongestAnimation(el, animationsMap, areAnimationSupported) {
-	if (!areAnimationSupported) return;
-	const animations = el.getAnimations();
-	return animations.length === 0 ? determineLongestAnimationFromComputedStyles(el, animationsMap) : determineLongestAnimationFromElementAnimations(el, animationsMap, animations);
-}
-function determineLongestAnimationFromElementAnimations(el, animationsMap, animations) {
-	let longest = {
-		animationName: void 0,
-		propertyName: void 0,
-		duration: 0
-	};
-	for (const animation of animations) {
-		if ((animation.effect?.getTiming())?.iterations === Infinity) continue;
-		const duration = getAnimationDuration(animation) ?? 0;
-		let propertyName;
-		let animationName;
-		if (animation.animationName) animationName = animation.animationName;
-		else propertyName = animation.transitionProperty;
-		if (duration >= longest.duration) longest = {
-			animationName,
-			propertyName,
-			duration
-		};
-	}
-	if (isShorterThanExistingAnimation(animationsMap.get(el), longest)) return;
-	if (longestExists(longest)) animationsMap.set(el, longest);
-}
 var allLeavingAnimations = /* @__PURE__ */ new Set();
 var ANIMATIONS_DISABLED = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "AnimationsDisabled" : "", { factory: () => false });
 var MAX_ANIMATION_TIMEOUT = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "MaxAnimationTimeout" : "", { factory: () => MAX_ANIMATION_TIMEOUT_DEFAULT });
 var MAX_ANIMATION_TIMEOUT_DEFAULT = 4e3;
-var DEFAULT_ANIMATIONS_DISABLED = false;
-var ANIMATION_DURATION_TOLERANCE_MS = 1;
-var areAnimationSupported = typeof document !== "undefined" && typeof document?.documentElement?.getAnimations === "function";
-function areAnimationsDisabled(lView) {
-	return lView[9].get(ANIMATIONS_DISABLED, DEFAULT_ANIMATIONS_DISABLED);
-}
-function assertAnimationTypes(value, instruction) {
-	if (value == null || typeof value !== "string" && typeof value !== "function") throw new RuntimeError(650, `'${instruction}' value must be a string of CSS classes or an animation function, got ${stringify(value)}`);
-}
-function assertElementNodes(nativeElement, instruction) {
-	if (nativeElement.nodeType !== Node.ELEMENT_NODE) throw new RuntimeError(650, `'${instruction}' can only be used on an element node, got ${stringify(nativeElement.nodeType)}`);
-}
-function trackEnterClasses(el, classList, cleanupFns) {
-	const elementData = enterClassMap.get(el);
-	if (elementData) {
-		for (const klass of classList) elementData.classList.push(klass);
-		for (const fn of cleanupFns) elementData.cleanupFns.push(fn);
-	} else enterClassMap.set(el, {
-		classList,
-		cleanupFns
-	});
-}
-function cleanupEnterClassData(element) {
-	const elementData = enterClassMap.get(element);
-	if (elementData) {
-		for (const fn of elementData.cleanupFns) fn();
-		enterClassMap.delete(element);
-	}
-	longestAnimations.delete(element);
-}
-var noOpAnimationComplete = () => {};
-var enterClassMap = /* @__PURE__ */ new WeakMap();
-var longestAnimations = /* @__PURE__ */ new WeakMap();
-var leavingNodes = /* @__PURE__ */ new WeakMap();
-function getDeclarationView(lView) {
-	if (!lView) return null;
-	return lView[14] ?? lView;
-}
-var reusedNodes = /* @__PURE__ */ new WeakSet();
-function clearLeavingNodes(tNode, el) {
-	const nodes = leavingNodes.get(tNode);
-	if (nodes && nodes.length > 0) {
-		const ix = nodes.findIndex((node) => node.el === el);
-		if (ix > -1) nodes.splice(ix, 1);
-	}
-	if (nodes?.length === 0) leavingNodes.delete(tNode);
-}
-function cancelLeavingNodes$1(tNode, newElement, newLView) {
-	const nodes = leavingNodes.get(tNode);
-	if (!nodes || nodes.length === 0) return;
-	const newParent = newElement.parentNode;
-	const prevSibling = newElement.previousSibling;
-	const newDeclarationView = getDeclarationView(newLView);
-	for (let i = nodes.length - 1; i >= 0; i--) {
-		const { el: leavingEl, declarationView: leavingDeclarationView } = nodes[i];
-		const leavingParent = leavingEl.parentNode;
-		if (leavingEl === newElement) {
-			nodes.splice(i, 1);
-			reusedNodes.add(leavingEl);
-			leavingEl.dispatchEvent(new CustomEvent("animationend", { detail: { cancel: true } }));
-		} else if (prevSibling && leavingEl === prevSibling) {
-			nodes.splice(i, 1);
-			leavingEl.dispatchEvent(new CustomEvent("animationend", { detail: { cancel: true } }));
-			leavingEl.parentNode?.removeChild(leavingEl);
-		} else if (leavingParent && newParent && leavingParent !== newParent) {
-			if (newDeclarationView === null || leavingDeclarationView === null || newDeclarationView === leavingDeclarationView) {
-				nodes.splice(i, 1);
-				leavingEl.dispatchEvent(new CustomEvent("animationend", { detail: { cancel: true } }));
-				leavingEl.parentNode?.removeChild(leavingEl);
-			}
-		}
-	}
-	if (nodes.length === 0) leavingNodes.delete(tNode);
-}
-function trackLeavingNodes$1(tNode, el, lView) {
-	const declarationView = getDeclarationView(lView);
-	const nodes = leavingNodes.get(tNode);
-	if (nodes) {
-		if (!nodes.some((node) => node.el === el)) nodes.push({
-			el,
-			declarationView
-		});
-	} else leavingNodes.set(tNode, [{
-		el,
-		declarationView
-	}]);
-}
-function getLViewEnterAnimations(lView) {
-	const animationData = lView[26] ??= {};
-	return animationData.enter ??= /* @__PURE__ */ new Map();
-}
-function getLViewLeaveAnimations(lView) {
-	const animationData = lView[26] ??= {};
-	return animationData.leave ??= /* @__PURE__ */ new Map();
-}
-function getClassListFromValue(value) {
-	let classes = typeof value === "function" ? value() : value;
-	while (typeof classes === "function") classes = classes();
-	let classList = Array.isArray(classes) ? classes : null;
-	if (typeof classes === "string") classList = classes.trim().split(/\s+/).filter((k) => k);
-	return classList;
-}
-function removeClasses(renderer, el, classList) {
-	for (const item of classList) renderer.removeClass(el, item);
-}
-function addClasses(renderer, el, classList) {
-	for (const item of classList) renderer.addClass(el, item);
-}
-function cancelAnimationsIfRunning(element, renderer) {
-	if (!areAnimationSupported) return;
-	const elementData = enterClassMap.get(element);
-	if (elementData && elementData.classList.length > 0 && elementHasClassList(element, elementData.classList)) removeClasses(renderer, element, elementData.classList);
-	cleanupEnterClassData(element);
-}
-function elementHasClassList(element, classList) {
-	for (const className of classList) if (element.classList.contains(className)) return true;
-	return false;
-}
-function getEventTarget(event) {
-	return event.composedPath ? event.composedPath()[0] : event.target;
-}
-function isLongestAnimation(event, nativeElement) {
-	const longestAnimation = longestAnimations.get(nativeElement);
-	if (longestAnimation === void 0) return true;
-	if (nativeElement !== getEventTarget(event)) return false;
-	const eventAnimation = event.animation;
-	if (eventAnimation) {
-		const eventAnimationDuration = getAnimationDuration(eventAnimation);
-		if (eventAnimationDuration !== void 0 && eventAnimationDuration + ANIMATION_DURATION_TOLERANCE_MS < longestAnimation.duration) return false;
-	}
-	if (longestAnimation.animationName !== void 0) return event.animationName === longestAnimation.animationName;
-	if (longestAnimation.propertyName !== void 0) return longestAnimation.propertyName === "all" || event.propertyName === longestAnimation.propertyName;
-	return false;
-}
-function addAnimationToLView(animations, tNode, fn) {
-	const nodeAnimations = animations.get(tNode.index) ?? { animateFns: [] };
-	nodeAnimations.animateFns.push(fn);
-	animations.set(tNode.index, nodeAnimations);
-}
-function cleanupAfterLeaveAnimations(resolvers, cleanupFns) {
-	if (resolvers) for (const fn of resolvers) fn();
-	for (const fn of cleanupFns) fn();
-}
-function clearLViewNodeAnimationResolvers(lView, tNode) {
-	const nodeAnimations = getLViewLeaveAnimations(lView).get(tNode.index);
-	if (nodeAnimations) nodeAnimations.resolvers = void 0;
-}
-function leaveAnimationFunctionCleanup(lView, tNode, nativeElement, resolvers, cleanupFns) {
-	clearLeavingNodes(tNode, nativeElement);
-	cleanupAfterLeaveAnimations(resolvers, cleanupFns);
-	clearLViewNodeAnimationResolvers(lView, tNode);
-}
 var TracingAction;
 (function(TracingAction) {
 	TracingAction[TracingAction["CHANGE_DETECTION"] = 0] = "CHANGE_DETECTION";
@@ -7214,151 +6941,19 @@ var AfterRenderManager = class AfterRenderManager {
 		factory: () => new AfterRenderManager()
 	});
 };
-var AFTER_RENDER_PHASES = /* @__PURE__ **/ (() => [
-	0,
-	1,
-	2,
-	3
-])();
-var AfterRenderImpl = class AfterRenderImpl {
-	ngZone = inject(NgZone);
-	scheduler = inject(ChangeDetectionScheduler);
-	errorHandler = inject(ErrorHandler, { optional: true });
-	sequences = /* @__PURE__ */ new Set();
-	deferredRegistrations = /* @__PURE__ */ new Set();
-	executing = false;
-	constructor() {
-		inject(TracingService, { optional: true });
-	}
-	execute() {
-		const hasSequencesToExecute = this.sequences.size > 0;
-		if (hasSequencesToExecute) profiler(ProfilerEvent.AfterRenderHooksStart);
-		this.executing = true;
-		for (const phase of AFTER_RENDER_PHASES) for (const sequence of this.sequences) {
-			if (sequence.erroredOrDestroyed || !sequence.hooks[phase]) continue;
-			try {
-				sequence.pipelinedValue = this.ngZone.runOutsideAngular(() => this.maybeTrace(() => {
-					const hookFn = sequence.hooks[phase];
-					return hookFn(sequence.pipelinedValue);
-				}, sequence.snapshot));
-			} catch (err) {
-				sequence.erroredOrDestroyed = true;
-				this.errorHandler?.handleError(err);
-			}
-		}
-		this.executing = false;
-		for (const sequence of this.sequences) {
-			sequence.afterRun();
-			if (sequence.once) {
-				this.sequences.delete(sequence);
-				sequence.destroy();
-			}
-		}
-		for (const sequence of this.deferredRegistrations) this.sequences.add(sequence);
-		if (this.deferredRegistrations.size > 0) this.scheduler.notify(7);
-		this.deferredRegistrations.clear();
-		if (hasSequencesToExecute) profiler(ProfilerEvent.AfterRenderHooksEnd);
-	}
-	register(sequence) {
-		const { view } = sequence;
-		if (view !== void 0) {
-			(view[25] ??= []).push(sequence);
-			markAncestorsForTraversal(view);
-			view[2] |= 4096;
-		} else this.addSequence(sequence);
-	}
-	addSequence(sequence) {
-		if (this.executing) this.deferredRegistrations.add(sequence);
-		else this.sequences.add(sequence);
-		this.scheduler.notify(7);
-	}
-	unregister(sequence) {
-		if (this.executing && this.sequences.has(sequence)) {
-			sequence.erroredOrDestroyed = true;
-			sequence.pipelinedValue = void 0;
-			sequence.once = true;
-		} else {
-			this.sequences.delete(sequence);
-			this.deferredRegistrations.delete(sequence);
-		}
-	}
-	maybeTrace(fn, snapshot) {
-		return snapshot ? snapshot.run(TracingAction.AFTER_NEXT_RENDER, fn) : fn();
-	}
-	static ɵprov = /* @__PURE__ */ ɵɵdefineInjectable({
-		token: AfterRenderImpl,
-		providedIn: "root",
-		factory: () => new AfterRenderImpl()
-	});
-};
-var AfterRenderSequence = class {
-	impl;
-	hooks;
-	view;
-	once;
-	snapshot;
-	erroredOrDestroyed = false;
-	pipelinedValue = void 0;
-	unregisterOnDestroy;
-	constructor(impl, hooks, view, once, destroyRef, snapshot = null) {
-		this.impl = impl;
-		this.hooks = hooks;
-		this.view = view;
-		this.once = once;
-		this.snapshot = snapshot;
-		this.unregisterOnDestroy = destroyRef?.onDestroy(() => this.destroy());
-	}
-	afterRun() {
-		this.erroredOrDestroyed = false;
-		this.pipelinedValue = void 0;
-		this.snapshot?.dispose();
-		this.snapshot = null;
-	}
-	destroy() {
-		this.impl.unregister(this);
-		this.unregisterOnDestroy?.();
-		const scheduled = this.view?.[25];
-		if (scheduled) this.view[25] = scheduled.filter((s) => s !== this);
-	}
-};
 function afterEveryRender(callbackOrSpec, options) {
 	ngDevMode && assertNotInReactiveContext(afterEveryRender, "Call `afterEveryRender` outside of a reactive context. For example, schedule the render callback inside the component constructor`.");
 	if (ngDevMode && !options?.injector) assertInInjectionContext(afterEveryRender);
-	const injector = options?.injector ?? inject(Injector);
-	performanceMarkFeature("NgAfterRender");
-	return afterEveryRenderImpl(callbackOrSpec, injector, options, false);
+	options?.injector ?? inject(Injector);
+	return NOOP_AFTER_RENDER_REF;
 }
 function afterNextRender(callbackOrSpec, options) {
 	if (ngDevMode && !options?.injector) assertInInjectionContext(afterNextRender);
-	const injector = options?.injector ?? inject(Injector);
-	performanceMarkFeature("NgAfterNextRender");
-	return afterEveryRenderImpl(callbackOrSpec, injector, options, true);
+	options?.injector ?? inject(Injector);
+	return NOOP_AFTER_RENDER_REF;
 }
-function getHooks(callbackOrSpec) {
-	if (callbackOrSpec instanceof Function) return [
-		void 0,
-		void 0,
-		callbackOrSpec,
-		void 0
-	];
-	else return [
-		callbackOrSpec.earlyRead,
-		callbackOrSpec.write,
-		callbackOrSpec.mixedReadWrite,
-		callbackOrSpec.read
-	];
-}
-function afterEveryRenderImpl(callbackOrSpec, injector, options, once) {
-	const manager = injector.get(AfterRenderManager);
-	manager.impl ??= injector.get(AfterRenderImpl);
-	const tracing = injector.get(TracingService, null, { optional: true });
-	const destroyRef = options?.manualCleanup !== true ? injector.get(DestroyRef) : null;
-	const viewContext = injector.get(ViewContext, null, { optional: true });
-	const sequence = new AfterRenderSequence(manager.impl, getHooks(callbackOrSpec), viewContext?.view, once, destroyRef, tracing?.snapshot(null));
-	manager.impl.register(sequence);
-	return sequence;
-}
-var ANIMATION_QUEUE = new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "AnimationQueue" : "", { factory: () => {
+var NOOP_AFTER_RENDER_REF = { destroy() {} };
+new InjectionToken(typeof ngDevMode !== "undefined" && ngDevMode ? "AnimationQueue" : "", { factory: () => {
 	const injector = inject(EnvironmentInjector);
 	const queue = /* @__PURE__ */ new Set();
 	injector.onDestroy(() => queue.clear());
@@ -7369,279 +6964,11 @@ var ANIMATION_QUEUE = new InjectionToken(typeof ngDevMode !== "undefined" && ngD
 		injector
 	};
 } });
-function addToAnimationQueue(animationQueue, injector, animationFns, animationData) {
-	if (Array.isArray(animationFns)) for (const animateFn of animationFns) {
-		animationQueue.queue.add(animateFn);
-		animationData?.detachedLeaveAnimationFns?.push(animateFn);
-	}
-	else {
-		animationQueue.queue.add(animationFns);
-		animationData?.detachedLeaveAnimationFns?.push(animationFns);
-	}
-	animationQueue.scheduler && animationQueue.scheduler(injector);
-}
-function removeAnimationsFromQueue(animationQueue, animationFns) {
-	if (Array.isArray(animationFns)) for (const animateFn of animationFns) animationQueue.queue.delete(animateFn);
-	else animationQueue.queue.delete(animationFns);
-}
-function removeFromAnimationQueue(injector, animationData) {
-	const animationQueue = injector.get(ANIMATION_QUEUE);
-	if (animationData.detachedLeaveAnimationFns) {
-		for (const animationFn of animationData.detachedLeaveAnimationFns) animationQueue.queue.delete(animationFn);
-		animationData.detachedLeaveAnimationFns = void 0;
-	}
-}
-function scheduleAnimationQueue(injector) {
-	const animationQueue = injector.get(ANIMATION_QUEUE);
-	if (!animationQueue.isScheduled) {
-		afterNextRender(() => {
-			animationQueue.isScheduled = false;
-			for (let animateFn of animationQueue.queue) animateFn();
-			animationQueue.queue.clear();
-		}, { injector: animationQueue.injector });
-		animationQueue.isScheduled = true;
-	}
-}
-function initializeAnimationQueueScheduler(injector) {
-	const animationQueue = injector.get(ANIMATION_QUEUE);
-	animationQueue.scheduler = scheduleAnimationQueue;
-	animationQueue.scheduler(injector);
-}
-function queueEnterAnimations(injector, enterAnimations) {
-	const queue = injector.get(ANIMATION_QUEUE);
-	for (const [_, nodeAnimations] of enterAnimations) addToAnimationQueue(queue, injector, nodeAnimations.animateFns);
-}
-var nodeAnimationRuntime = null;
-var viewDetachAnimationRuntime = null;
-function maybeQueueEnterAnimation(parentLView, parent, tNode, injector) {
-	nodeAnimationRuntime?.maybeQueueEnterAnimation(parentLView, parent, tNode, injector);
-}
 function runLeaveAnimationsWithCallback(lView, tNode, injector, callback) {
-	if (nodeAnimationRuntime === null) callback(false);
-	else nodeAnimationRuntime.runLeaveAnimationsWithCallback(lView, tNode, injector, callback);
-}
-function cancelLeavingNodes(tNode, el, lView) {
-	nodeAnimationRuntime?.cancelLeavingNodes(tNode, el, lView);
-}
-function trackLeavingNodes(tNode, el, lView) {
-	nodeAnimationRuntime?.trackLeavingNodes(tNode, el, lView);
+	callback(false);
 }
 function isReusedNode(el) {
-	return nodeAnimationRuntime !== null && nodeAnimationRuntime.reusedNodes.has(el);
-}
-function clearReusedNode(el) {
-	nodeAnimationRuntime?.reusedNodes.delete(el);
-}
-function initViewDetachAnimations(view) {
-	viewDetachAnimationRuntime?.initViewDetachAnimations(view);
-}
-function clearViewDetachAnimations(view) {
-	viewDetachAnimationRuntime?.clearViewDetachAnimations(view);
-}
-function enableAnimationRuntimeSupport() {
-	nodeAnimationRuntime ??= {
-		maybeQueueEnterAnimation: maybeQueueEnterAnimationImpl,
-		runLeaveAnimationsWithCallback: runLeaveAnimationsWithCallbackImpl,
-		cancelLeavingNodes: cancelLeavingNodes$1,
-		trackLeavingNodes: trackLeavingNodes$1,
-		reusedNodes
-	};
-}
-function enableViewDetachAnimationsSupport() {
-	viewDetachAnimationRuntime ??= {
-		initViewDetachAnimations: initViewDetachAnimationsImpl,
-		clearViewDetachAnimations: clearViewDetachAnimationsImpl
-	};
-}
-function maybeQueueEnterAnimationImpl(parentLView, parent, tNode, injector) {
-	const enterAnimations = parentLView?.[26]?.enter;
-	if (parent !== null && enterAnimations && enterAnimations.has(tNode.index)) queueEnterAnimations(injector, enterAnimations);
-}
-function runLeaveAnimationsWithCallbackImpl(lView, tNode, injector, callback) {
-	let animationQueue;
-	try {
-		animationQueue = injector.get(ANIMATION_QUEUE);
-	} catch {
-		clearTrackedLeavingNode(lView, tNode);
-		return callback(false);
-	}
-	const animations = lView ? lView[26] ??= {} : void 0;
-	if (animations?.enter?.has(tNode.index)) removeAnimationsFromQueue(animationQueue, animations.enter.get(tNode.index).animateFns);
-	const nodesWithExitAnimations = aggregateDescendantAnimations(lView, tNode, animations);
-	if (nodesWithExitAnimations.size === 0) {
-		if (!(lView ? hasNestedViewAnimations(lView, tNode) : false)) return callback(false);
-	}
-	if (lView) allLeavingAnimations.add(lView[19]);
-	addToAnimationQueue(animationQueue, injector, () => executeLeaveAnimations(lView, tNode, animations, nodesWithExitAnimations, callback), animations);
-}
-function aggregateDescendantAnimations(lView, tNode, animations) {
-	const nodesWithExitAnimations = /* @__PURE__ */ new Map();
-	const leaveAnimations = animations?.leave;
-	if (leaveAnimations && leaveAnimations.has(tNode.index)) nodesWithExitAnimations.set(tNode.index, leaveAnimations.get(tNode.index));
-	if (lView && leaveAnimations) for (const [index, animationData] of leaveAnimations) {
-		if (nodesWithExitAnimations.has(index)) continue;
-		let parent = lView[1].data[index].parent;
-		while (parent) {
-			if (parent === tNode) {
-				nodesWithExitAnimations.set(index, animationData);
-				break;
-			}
-			parent = parent.parent;
-		}
-	}
-	return nodesWithExitAnimations;
-}
-function executeLeaveAnimations(lView, tNode, animations, nodesWithExitAnimations, callback) {
-	const runningAnimations = [];
-	if (animations) {
-		if (animations.leave) for (const [index] of nodesWithExitAnimations) {
-			if (!animations.leave.has(index)) continue;
-			const currentAnimationData = animations.leave.get(index);
-			for (const animationFn of currentAnimationData.animateFns) {
-				const { promise } = animationFn();
-				runningAnimations.push(promise);
-			}
-		}
-		animations.detachedLeaveAnimationFns = void 0;
-	}
-	if (lView) collectNestedViewAnimations(lView, tNode, runningAnimations);
-	if (runningAnimations.length > 0) {
-		const currentAnimations = animations || lView?.[26];
-		if (currentAnimations) {
-			const prevRunning = currentAnimations.running;
-			if (prevRunning) runningAnimations.push(prevRunning);
-			currentAnimations.running = Promise.allSettled(runningAnimations);
-			runAfterLeaveAnimations(lView, tNode, currentAnimations.running, callback);
-		} else Promise.allSettled(runningAnimations).then(() => {
-			if (lView) allLeavingAnimations.delete(lView[19]);
-			clearTrackedLeavingNode(lView, tNode);
-			callback(true);
-		});
-	} else {
-		if (lView) allLeavingAnimations.delete(lView[19]);
-		clearTrackedLeavingNode(lView, tNode);
-		callback(false);
-	}
-}
-function hasNestedViewAnimations(lView, tNode) {
-	if (tNode.type & 12) {
-		const lContainer = lView[tNode.index];
-		if (isLContainer(lContainer)) for (let i = 10; i < lContainer.length; i++) {
-			const subView = lContainer[i];
-			if (subView[1].type === 2) {
-				if (hasViewLeaveAnimations(subView)) return true;
-			}
-		}
-	}
-	let child = tNode.child;
-	while (child) {
-		if (hasNestedViewAnimations(lView, child)) return true;
-		child = child.next;
-	}
 	return false;
-}
-function hasViewLeaveAnimations(view) {
-	const animations = view[26];
-	if (animations?.leave && animations.leave.size > 0) return true;
-	let child = view[1].firstChild;
-	while (child) {
-		if (hasNestedViewAnimations(view, child)) return true;
-		child = child.next;
-	}
-	return false;
-}
-function collectNestedViewAnimations(lView, tNode, collectedPromises) {
-	if (tNode.type & 12) {
-		const lContainer = lView[tNode.index];
-		if (isLContainer(lContainer)) for (let i = 10; i < lContainer.length; i++) {
-			const subView = lContainer[i];
-			if (subView[1].type === 2) collectAllViewLeaveAnimations(subView, collectedPromises);
-		}
-	}
-	let child = tNode.child;
-	while (child) {
-		collectNestedViewAnimations(lView, child, collectedPromises);
-		child = child.next;
-	}
-}
-function collectAllViewLeaveAnimations(view, collectedPromises) {
-	const animations = view[26];
-	if (animations && animations.leave) for (const animationData of animations.leave.values()) for (const animationFn of animationData.animateFns) {
-		const { promise } = animationFn();
-		collectedPromises.push(promise);
-	}
-	let child = view[1].firstChild;
-	while (child) {
-		collectNestedViewAnimations(view, child, collectedPromises);
-		child = child.next;
-	}
-}
-function clearTrackedLeavingNode(lView, tNode) {
-	if (lView) {
-		const rawSlot = lView[tNode.index];
-		if (rawSlot != null) clearLeavingNodes(tNode, unwrapRNode(rawSlot));
-	}
-}
-function runAfterLeaveAnimations(lView, tNode, runningAnimations, callback) {
-	runningAnimations.then(() => {
-		if (lView[26]?.running === runningAnimations) {
-			lView[26].running = void 0;
-			allLeavingAnimations.delete(lView[19]);
-		}
-		clearTrackedLeavingNode(lView, tNode);
-		callback(true);
-	});
-}
-function initViewDetachAnimationsImpl(view) {
-	const animations = view[26] ??= {};
-	animations.detachedLeaveAnimationFns = [];
-	let child = view[1].firstChild;
-	while (child) {
-		initNestedViewDetachAnimations(view, child);
-		child = child.next;
-	}
-}
-function initNestedViewDetachAnimations(lView, tNode) {
-	if (tNode.type & 12) {
-		const lContainer = lView[tNode.index];
-		if (isLContainer(lContainer)) for (let i = 10; i < lContainer.length; i++) {
-			const subView = lContainer[i];
-			if (subView[1].type === 2) initViewDetachAnimationsImpl(subView);
-		}
-	}
-	let child = tNode.child;
-	while (child) {
-		initNestedViewDetachAnimations(lView, child);
-		child = child.next;
-	}
-}
-function clearViewDetachAnimationsImpl(view) {
-	const animations = view[26];
-	if (animations && animations.detachedLeaveAnimationFns && animations.detachedLeaveAnimationFns.length > 0) {
-		const injector = view[9];
-		removeFromAnimationQueue(injector, animations);
-		allLeavingAnimations.delete(view[19]);
-		animations.detachedLeaveAnimationFns = void 0;
-	} else if (animations) animations.detachedLeaveAnimationFns = void 0;
-	let child = view[1].firstChild;
-	while (child) {
-		clearNestedViewDetachAnimations(view, child);
-		child = child.next;
-	}
-}
-function clearNestedViewDetachAnimations(lView, tNode) {
-	if (tNode.type & 12) {
-		const lContainer = lView[tNode.index];
-		if (isLContainer(lContainer)) for (let i = 10; i < lContainer.length; i++) {
-			const subView = lContainer[i];
-			if (subView[1].type === 2) clearViewDetachAnimationsImpl(subView);
-		}
-	}
-	let child = tNode.child;
-	while (child) {
-		clearNestedViewDetachAnimations(lView, child);
-		child = child.next;
-	}
 }
 function applyToElementOrContainer(action, renderer, injector, parent, lNodeToHandle, tNode, beforeNode, parentLView) {
 	if (lNodeToHandle != null) {
@@ -7655,29 +6982,20 @@ function applyToElementOrContainer(action, renderer, injector, parent, lNodeToHa
 		}
 		const rNode = unwrapRNode(lNodeToHandle);
 		if (action === 0 && parent !== null) {
-			maybeQueueEnterAnimation(parentLView, parent, tNode, injector);
 			if (beforeNode == null) nativeAppendChild(renderer, parent, rNode);
 			else nativeInsertBefore(renderer, parent, rNode, beforeNode || null, true);
 		} else if (action === 1 && parent !== null) {
 			nativeInsertBefore(renderer, parent, rNode, beforeNode || null, true);
-			cancelLeavingNodes(tNode, rNode, parentLView);
-			if (!isReusedNode(rNode)) maybeQueueEnterAnimation(parentLView, parent, tNode, injector);
+			if (!isReusedNode(rNode));
 		} else if (action === 2) {
-			if (parentLView?.[26]?.leave?.has(tNode.index)) trackLeavingNodes(tNode, rNode, parentLView);
-			clearReusedNode(rNode);
+			if (parentLView?.[26]?.leave?.has(tNode.index));
 			runLeaveAnimationsWithCallback(parentLView, tNode, injector, (nodeHasLeaveAnimations) => {
-				if (isReusedNode(rNode)) {
-					clearReusedNode(rNode);
-					return;
-				}
+				if (isReusedNode(rNode)) return;
 				nativeRemoveNode(renderer, rNode, isComponent, nodeHasLeaveAnimations);
 			});
-		} else if (action === 3) {
-			clearReusedNode(rNode);
-			runLeaveAnimationsWithCallback(parentLView, tNode, injector, () => {
-				renderer.destroyNode(rNode);
-			});
-		}
+		} else if (action === 3) runLeaveAnimationsWithCallback(parentLView, tNode, injector, () => {
+			renderer.destroyNode(rNode);
+		});
 		if (lContainer != null) applyContainer(renderer, action, injector, lContainer, tNode, parent, beforeNode);
 	}
 }
@@ -8194,20 +7512,7 @@ function saveResolvedLocalsInData(viewData, tNode, localRefExtractor = getNative
 }
 function locateHostElement(renderer, elementOrSelector, encapsulation, injector) {
 	const preserveContent = injector.get(PRESERVE_HOST_CONTENT, PRESERVE_HOST_CONTENT_DEFAULT) || encapsulation === ViewEncapsulation$1.ShadowDom || encapsulation === ViewEncapsulation$1.ExperimentalIsolatedShadowDom;
-	const rootElement = renderer.selectRootElement(elementOrSelector, preserveContent);
-	applyRootElementTransform(rootElement);
-	return rootElement;
-}
-function applyRootElementTransform(rootElement) {
-	_applyRootElementTransformImpl(rootElement);
-}
-var _applyRootElementTransformImpl = () => null;
-function applyRootElementTransformImpl(rootElement) {
-	if (hasSkipHydrationAttrOnRElement(rootElement)) clearElementContents(rootElement);
-	else processTextNodeMarkersBeforeHydration(rootElement);
-}
-function enableApplyRootElementTransformImpl() {
-	_applyRootElementTransformImpl = applyRootElementTransformImpl;
+	return renderer.selectRootElement(elementOrSelector, preserveContent);
 }
 function mapPropName(name) {
 	if (name === "class") return "className";
@@ -9225,13 +8530,6 @@ function unsupportedProjectionOfDomNodes(rNode) {
 
 ${describeDomFromNode(rNode)}\n\n` + getHydrationAttributeNote());
 }
-function invalidSkipHydrationHost(rNode) {
-	return new RuntimeError(-504, `The \`ngSkipHydration\` flag is applied on a node that doesn't act as a component host. Hydration can be skipped only on per-component basis.
-
-${describeDomFromNode(rNode)}\n\nPlease move the \`ngSkipHydration\` attribute to the component host element.
-
-`);
-}
 function stringifyTNodeAttrs(tNode) {
 	const results = [];
 	if (tNode.attrs) for (let i = 0; i < tNode.attrs.length;) {
@@ -9766,25 +9064,6 @@ function calcPathForNode(tNode, lView, excludedParentNodes) {
 	}
 	return path;
 }
-function gatherDeferBlocksCommentNodes(doc, node) {
-	const commentNodesIterator = doc.createNodeIterator(node, NodeFilter.SHOW_COMMENT, { acceptNode });
-	let currentNode;
-	const nodesByBlockId = /* @__PURE__ */ new Map();
-	while (currentNode = commentNodesIterator.nextNode()) {
-		const nghPattern = "ngh=";
-		const content = currentNode?.textContent;
-		const nghIdx = content?.indexOf(nghPattern) ?? -1;
-		if (nghIdx > -1) {
-			const nghValue = content.substring(nghIdx + 4).trim();
-			ngDevMode && assertEqual(nghValue.startsWith("d"), true, "Invalid defer block id found in a comment node.");
-			nodesByBlockId.set(nghValue, currentNode);
-		}
-	}
-	return nodesByBlockId;
-}
-function acceptNode(node) {
-	return node.textContent?.trimStart().startsWith("ngh=") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
-}
 var _isI18nHydrationSupportEnabled = false;
 var _prepareI18nBlockForHydrationImpl = () => {};
 function setIsI18nHydrationSupportEnabled(enabled) {
@@ -10056,16 +9335,6 @@ function removeDehydratedViews(lContainer) {
 	}
 	lContainer[6] = retainedViews;
 }
-function removeDehydratedViewList(deferBlock) {
-	const { lContainer } = deferBlock;
-	const dehydratedViews = lContainer[6];
-	if (dehydratedViews === null) return;
-	const renderer = lContainer[3][11];
-	for (const view of dehydratedViews) {
-		removeDehydratedView(view, renderer);
-		ngDevMode && ngDevMode.dehydratedViewsRemoved++;
-	}
-}
 function removeDehydratedView(dehydratedView, renderer) {
 	let nodesRemoved = 0;
 	let currentRNode = dehydratedView.firstChild;
@@ -10094,92 +9363,13 @@ function cleanupLView(lView) {
 		cleanupLContainer(lContainer);
 	} else if (isLView(lView[i])) cleanupLView(lView[i]);
 }
-function cleanupDehydratedViews(appRef) {
-	const viewRefs = appRef._views;
-	for (const viewRef of viewRefs) {
-		const lNode = getLNodeForHydration(viewRef);
-		if (lNode !== null && lNode[0] !== null) {
-			if (isLView(lNode)) cleanupLView(lNode);
-			else cleanupLContainer(lNode);
-			ngDevMode && ngDevMode.dehydratedViewsCleanupRuns++;
-		}
-	}
-}
-function cleanupHydratedDeferBlocks(deferBlock, hydratedBlocks, registry, appRef) {
-	if (deferBlock !== null) {
-		registry.cleanup(hydratedBlocks);
-		cleanupLContainer(deferBlock.lContainer);
-		cleanupDehydratedViews(appRef);
-	}
-}
-function locateDehydratedViewsInContainer(currentRNode, serializedViews) {
-	const dehydratedViews = [];
-	for (const serializedView of serializedViews) for (let i = 0; i < (serializedView["x"] ?? 1); i++) {
-		const view = {
-			data: serializedView,
-			firstChild: null
-		};
-		if (serializedView["r"] > 0) {
-			view.firstChild = currentRNode;
-			currentRNode = siblingAfter(serializedView["r"], currentRNode);
-		}
-		dehydratedViews.push(view);
-	}
-	return [currentRNode, dehydratedViews];
-}
 var _findMatchingDehydratedViewImpl = () => null;
 var _findAndReconcileMatchingDehydratedViewsImpl = () => null;
-function enableFindMatchingDehydratedViewImpl() {
-	_findMatchingDehydratedViewImpl = findMatchingDehydratedViewImpl;
-	_findAndReconcileMatchingDehydratedViewsImpl = findAndReconcileMatchingDehydratedViewsImpl;
-}
-function findMatchingDehydratedViewImpl(lContainer, template) {
-	if (hasMatchingDehydratedView(lContainer, template)) return lContainer[6].shift();
-	else {
-		removeDehydratedViews(lContainer);
-		return null;
-	}
-}
 function findMatchingDehydratedView(lContainer, template) {
 	return _findMatchingDehydratedViewImpl(lContainer, template);
 }
-function findAndReconcileMatchingDehydratedViewsImpl(lContainer, templateTNode, hostLView) {
-	if (templateTNode.tView.ssrId === null) return null;
-	const dehydratedView = findMatchingDehydratedView(lContainer, templateTNode.tView.ssrId);
-	if (hostLView[1].firstUpdatePass && dehydratedView === null) removeStaleDehydratedBranch(hostLView, templateTNode);
-	return dehydratedView;
-}
 function findAndReconcileMatchingDehydratedViews(lContainer, templateTNode, hostLView) {
 	return _findAndReconcileMatchingDehydratedViewsImpl(lContainer, templateTNode, hostLView);
-}
-function removeStaleDehydratedBranch(hostLView, tNode) {
-	let currentTNode = tNode;
-	while (currentTNode) {
-		if (cleanupMatchingDehydratedViews(hostLView, currentTNode)) return;
-		if ((currentTNode.flags & 256) === 256) break;
-		currentTNode = currentTNode.prev;
-	}
-	currentTNode = tNode.next;
-	while (currentTNode) {
-		if ((currentTNode.flags & 512) !== 512) break;
-		if (cleanupMatchingDehydratedViews(hostLView, currentTNode)) return;
-		currentTNode = currentTNode.next;
-	}
-}
-function hasMatchingDehydratedView(lContainer, template) {
-	const views = lContainer[6];
-	if (!template || views === null || views.length === 0) return false;
-	return views[0].data["i"] === template;
-}
-function cleanupMatchingDehydratedViews(hostLView, currentTNode) {
-	const ssrId = currentTNode.tView?.ssrId;
-	if (ssrId == null) return false;
-	const container = hostLView[currentTNode.index];
-	if (isLContainer(container) && hasMatchingDehydratedView(container, ssrId)) {
-		removeDehydratedViews(container);
-		return true;
-	}
-	return false;
 }
 var ComponentRef$1 = class ComponentRef {};
 var RendererFactory2 = class {};
@@ -10533,7 +9723,6 @@ function listenToDomEvent(tNode, tView, lView, eventTargetResolver, renderer, ev
 	} else {
 		const native = getNativeByTNode(tNode, lView);
 		const target = eventTargetResolver ? eventTargetResolver(native) : native;
-		stashEventListenerImpl(lView, target, eventName, wrappedListener);
 		if (!eventTargetResolver) wrappedListener.__ngNativeEl__ = native;
 		const cleanupFn = renderer.listen(target, eventName, wrappedListener);
 		if (!isAnimationEventType(eventName)) storeListenerCleanup(eventTargetResolver ? (_lView) => eventTargetResolver(unwrapRNode(_lView[tNode.index])) : tNode.index, tView, lView, eventName, wrappedListener, cleanupFn, false);
@@ -11846,33 +11035,6 @@ function createAnchorNode(lContainer, hostLView, hostTNode, slotValue) {
 	else commentNode = insertAnchorNode(hostLView, hostTNode);
 	lContainer[7] = commentNode;
 }
-function populateDehydratedViewsInLContainerImpl(lContainer, tNode, hostLView) {
-	if (lContainer[7] && lContainer[6]) return true;
-	const hydrationInfo = hostLView[6];
-	const noOffsetIndex = tNode.index - 28;
-	if (!hydrationInfo || isInSkipHydrationBlock(tNode) || isDisconnectedNode$1(hydrationInfo, noOffsetIndex)) return false;
-	const currentRNode = getSegmentHead(hydrationInfo, noOffsetIndex);
-	const serializedViews = hydrationInfo.data["c"]?.[noOffsetIndex];
-	if (serializedViews === void 0) {
-		ngDevMode && console.warn("Unexpected state: no hydration info available for a given TNode, which represents a view container.");
-		return false;
-	}
-	const [commentNode, dehydratedViews] = locateDehydratedViewsInContainer(currentRNode, serializedViews);
-	if (ngDevMode) {
-		validateMatchingNode(commentNode, Node.COMMENT_NODE, null, hostLView, tNode, true);
-		markRNodeAsClaimedByHydration(commentNode, false);
-	}
-	lContainer[7] = commentNode;
-	lContainer[6] = dehydratedViews;
-	return true;
-}
-function locateOrCreateAnchorNode(lContainer, hostLView, hostTNode, slotValue) {
-	if (!_populateDehydratedViewsInLContainer(lContainer, hostTNode, hostLView)) createAnchorNode(lContainer, hostLView, hostTNode, slotValue);
-}
-function enableLocateOrCreateContainerRefImpl() {
-	_locateOrCreateAnchorNode = locateOrCreateAnchorNode;
-	_populateDehydratedViewsInLContainer = populateDehydratedViewsInLContainerImpl;
-}
 var LQuery_ = class LQuery_ {
 	queryList;
 	matches = null;
@@ -12493,14 +11655,7 @@ function getComponentId(componentDef) {
 	if (typeof ngDevMode === "undefined" || ngDevMode) for (const item of hashSelectors) assertNotEqual(typeof item, "function", "Internal error: attempting to use a function in component id computation logic.");
 	for (const char of hashSelectors.join("|")) hash = Math.imul(31, hash) + char.charCodeAt(0) << 0;
 	hash += 2147483648;
-	const compId = "c" + hash;
-	if ((typeof ngDevMode === "undefined" || ngDevMode) && true) {
-		if (GENERATED_COMP_IDS.has(compId)) {
-			const previousCompDefType = GENERATED_COMP_IDS.get(compId);
-			if (previousCompDefType !== componentDef.type) console.warn(formatRuntimeError(-912, `Component ID generation collision detected. Components '${previousCompDefType.name}' and '${componentDef.type.name}' with selector '${stringifyCSSSelectorList(componentDef.selectors)}' generated the same component ID. To fix this, you can change the selector of one of those components or add an extra host attribute to force a different ID.`));
-		} else GENERATED_COMP_IDS.set(compId, componentDef.type);
-	}
-	return compId;
+	return "c" + hash;
 }
 var ASYNC_COMPONENT_METADATA_FN = "__ngAsyncComponentMetadataFn__";
 var ASYNC_METADATA_LOADED = "__ngAsyncMetadataLoaded__";
@@ -12997,30 +12152,6 @@ function createContainerAnchorImpl(tView, lView, tNode, index) {
 	lastNodeWasCreated(true);
 	return lView[11].createComment(ngDevMode ? "container" : "");
 }
-function locateOrCreateContainerAnchorImpl(tView, lView, tNode, index) {
-	const isNodeCreationMode = !canHydrateNode(lView, tNode);
-	lastNodeWasCreated(isNodeCreationMode);
-	const ssrId = lView[6]?.data["t"]?.[index] ?? null;
-	if (ssrId !== null && tNode.tView !== null) {
-		if (tNode.tView.ssrId === null) tNode.tView.ssrId = ssrId;
-		else ngDevMode && assertEqual(tNode.tView.ssrId, ssrId, "Unexpected value of the `ssrId` for this TView");
-	}
-	if (isNodeCreationMode) return createContainerAnchorImpl(tView, lView);
-	const hydrationInfo = lView[6];
-	const currentRNode = locateNextRNode(hydrationInfo, tView, lView, tNode);
-	ngDevMode && validateNodeExists(currentRNode, lView, tNode);
-	setSegmentHead(hydrationInfo, index, currentRNode);
-	const comment = siblingAfter(calcSerializedContainerSize(hydrationInfo, index), currentRNode);
-	if (ngDevMode) {
-		validateMatchingNode(comment, Node.COMMENT_NODE, null, lView, tNode);
-		markRNodeAsClaimedByHydration(comment);
-	}
-	if (comment == null) throw new RuntimeError(-502, ngDevMode && "During hydration Angular expected a comment node at this location, but no matching DOM node was found. This usually means the client-rendered DOM no longer matches the server-rendered HTML.");
-	return comment;
-}
-function enableLocateOrCreateContainerAnchorImpl() {
-	_locateOrCreateContainerAnchor = locateOrCreateContainerAnchorImpl;
-}
 var DeferDependenciesLoadingState;
 (function(DeferDependenciesLoadingState) {
 	DeferDependenciesLoadingState[DeferDependenciesLoadingState["NOT_STARTED"] = 0] = "NOT_STARTED";
@@ -13301,8 +12432,8 @@ function renderDeferBlockState(newState, tNode, lContainer, skipTimerScheduling 
 	const ssrState = lDetails[SSR_BLOCK_STATE];
 	if (ssrState !== null && newState < ssrState) return;
 	if (isValidStateChange(currentState, newState) && isValidStateChange(lDetails[NEXT_DEFER_BLOCK_STATE] ?? -1, newState)) {
-		const tDetails = getTDeferBlockDetails(hostTView, tNode);
-		const needsScheduling = !skipTimerScheduling && (getLoadingBlockAfter(tDetails) !== null || getMinimumDurationForState(tDetails, DeferBlockState.Loading) !== null || getMinimumDurationForState(tDetails, DeferBlockState.Placeholder));
+		getTDeferBlockDetails(hostTView, tNode);
+		const needsScheduling = !skipTimerScheduling && false;
 		if (ngDevMode && needsScheduling) assertDefined(applyDeferBlockStateWithSchedulingImpl, "Expected scheduling function to be defined");
 		const applyStateFn = needsScheduling ? applyDeferBlockStateWithSchedulingImpl : applyDeferBlockState;
 		try {
@@ -13414,6 +12545,7 @@ function ɵɵdeferEnableTimerScheduling(tView, tDetails, placeholderConfigIndex,
 	if (applyDeferBlockStateWithSchedulingImpl === null) applyDeferBlockStateWithSchedulingImpl = applyDeferBlockStateWithScheduling;
 }
 function shouldTriggerDeferBlock(triggerType, lView) {
+	if (triggerType === 0 && true) return false;
 	if (lView[9].get(DEFER_BLOCK_CONFIG, null, { optional: true })?.behavior === DeferBlockBehavior.Manual) return false;
 	return true;
 }
@@ -14630,7 +13762,7 @@ var ApplicationRef = class ApplicationRef {
 	allTestViews = /* @__PURE__ */ new Set();
 	autoDetectTestViews = /* @__PURE__ */ new Set();
 	includeAllTestViews = false;
-	afterTick = new Subject();
+	afterTick = new import_cjs.Subject();
 	get allViews() {
 		return [...(this.includeAllTestViews ? this.allTestViews : this.autoDetectTestViews).keys(), ...this._views];
 	}
@@ -14641,7 +13773,7 @@ var ApplicationRef = class ApplicationRef {
 	components = [];
 	internalPendingTask = inject(PendingTasksInternal);
 	get isStable() {
-		return this.internalPendingTask.hasPendingTasksObservable.pipe(map((pending) => !pending));
+		return this.internalPendingTask.hasPendingTasksObservable.pipe((0, import_operators.map)((pending) => !pending));
 	}
 	constructor() {
 		inject(TracingService, { optional: true });
@@ -14931,25 +14063,6 @@ function scheduleDelayedTrigger(scheduleFn) {
 	const injector = lView[9];
 	storeTriggerCleanupFn(0, getLDeferBlockDetails(lView, tNode), scheduleFn(() => triggerDeferBlock(0, lView, tNode), injector));
 }
-function scheduleDelayedPrefetching(scheduleFn) {
-	const lView = getLView();
-	const injector = lView[9];
-	const tNode = getCurrentTNode();
-	const tView = lView[1];
-	const tDetails = getTDeferBlockDetails(tView, tNode);
-	if (tDetails.loadingState === DeferDependenciesLoadingState.NOT_STARTED) {
-		const lDetails = getLDeferBlockDetails(lView, tNode);
-		const prefetch = () => triggerPrefetching(tDetails, lView, tNode);
-		storeTriggerCleanupFn(1, lDetails, scheduleFn(prefetch, injector));
-	}
-}
-function scheduleDelayedHydrating(scheduleFn, lView, tNode) {
-	const injector = lView[9];
-	const lDetails = getLDeferBlockDetails(lView, tNode);
-	const ssrUniqueId = lDetails[SSR_UNIQUE_ID];
-	ngDevMode && assertSsrIdDefined(ssrUniqueId);
-	storeTriggerCleanupFn(2, lDetails, scheduleFn(() => triggerHydrationFromBlockName(injector, ssrUniqueId), injector));
-}
 function triggerPrefetching(tDetails, lView, tNode) {
 	triggerResourceLoading(tDetails, lView, tNode);
 }
@@ -15053,90 +14166,10 @@ function triggerDeferBlock(triggerType, lView, tNode) {
 		default: if (ngDevMode) throwError("Unknown defer block state");
 	}
 }
-async function triggerHydrationFromBlockName(injector, blockName, replayQueuedEventsFn) {
-	const dehydratedBlockRegistry = injector.get(DEHYDRATED_BLOCK_REGISTRY);
-	if (dehydratedBlockRegistry.hydrating.has(blockName)) return;
-	const { parentBlockPromise, hydrationQueue } = getParentBlockHydrationQueue(blockName, injector);
-	if (hydrationQueue.length === 0) return;
-	populateHydratingStateForQueue(dehydratedBlockRegistry, hydrationQueue);
-	if (parentBlockPromise !== null) await parentBlockPromise;
-	const topmostParentBlock = hydrationQueue[0];
-	if (dehydratedBlockRegistry.has(topmostParentBlock)) await triggerHydrationForBlockQueue(injector, hydrationQueue, replayQueuedEventsFn);
-	else dehydratedBlockRegistry.awaitParentBlock(topmostParentBlock, async () => await triggerHydrationForBlockQueue(injector, hydrationQueue, replayQueuedEventsFn));
-}
-async function triggerHydrationForBlockQueue(injector, hydrationQueue, replayQueuedEventsFn) {
-	const dehydratedBlockRegistry = injector.get(DEHYDRATED_BLOCK_REGISTRY);
-	const blocksBeingHydrated = dehydratedBlockRegistry.hydrating;
-	const pendingTasks = injector.get(PendingTasksInternal);
-	const taskId = pendingTasks.add();
-	const lastBlockName = hydrationQueue[hydrationQueue.length - 1];
-	try {
-		for (let blockQueueIdx = 0; blockQueueIdx < hydrationQueue.length; blockQueueIdx++) {
-			const dehydratedBlockId = hydrationQueue[blockQueueIdx];
-			const dehydratedDeferBlock = dehydratedBlockRegistry.get(dehydratedBlockId);
-			if (dehydratedDeferBlock != null) {
-				await triggerResourceLoadingForHydration(dehydratedDeferBlock);
-				await nextRender(injector);
-				if (deferBlockHasErrored(dehydratedDeferBlock)) {
-					removeDehydratedViewList(dehydratedDeferBlock);
-					cleanupRemainingHydrationQueue(hydrationQueue.slice(blockQueueIdx), dehydratedBlockRegistry);
-					break;
-				}
-				blocksBeingHydrated.get(dehydratedBlockId)?.resolve();
-			} else {
-				cleanupParentContainer(blockQueueIdx, hydrationQueue, dehydratedBlockRegistry);
-				cleanupRemainingHydrationQueue(hydrationQueue.slice(blockQueueIdx), dehydratedBlockRegistry);
-				break;
-			}
-		}
-		await blocksBeingHydrated.get(lastBlockName)?.promise;
-	} finally {
-		pendingTasks.remove(taskId);
-	}
-	if (replayQueuedEventsFn) replayQueuedEventsFn(hydrationQueue);
-	const appRef = injector.get(ApplicationRef);
-	const lastDeferBlock = dehydratedBlockRegistry.get(lastBlockName);
-	if (pendingTasks.hasPendingTasks) {
-		await appRef.whenStable();
-		if (appRef.destroyed) return;
-	}
-	cleanupHydratedDeferBlocks(lastDeferBlock, hydrationQueue, dehydratedBlockRegistry, appRef);
-}
-function deferBlockHasErrored(deferBlock) {
-	return getLDeferBlockDetails(deferBlock.lView, deferBlock.tNode)[1] === DeferBlockState.Error;
-}
-function cleanupParentContainer(currentBlockIdx, hydrationQueue, dehydratedBlockRegistry) {
-	const parentDeferBlockIdx = currentBlockIdx - 1;
-	const parentDeferBlock = parentDeferBlockIdx > -1 ? dehydratedBlockRegistry.get(hydrationQueue[parentDeferBlockIdx]) : null;
-	if (parentDeferBlock) cleanupLContainer(parentDeferBlock.lContainer);
-}
-function cleanupRemainingHydrationQueue(hydrationQueue, dehydratedBlockRegistry) {
-	const blocksBeingHydrated = dehydratedBlockRegistry.hydrating;
-	for (const dehydratedBlockId of hydrationQueue) blocksBeingHydrated.get(dehydratedBlockId)?.reject();
-	dehydratedBlockRegistry.cleanup(hydrationQueue);
-}
-function populateHydratingStateForQueue(registry, queue) {
-	for (let blockId of queue) registry.hydrating.set(blockId, promiseWithResolvers());
-}
-function nextRender(injector) {
-	return new Promise((resolveFn) => afterNextRender(resolveFn, { injector }));
-}
-async function triggerResourceLoadingForHydration(dehydratedBlock) {
-	const { tNode, lView } = dehydratedBlock;
-	const lDetails = getLDeferBlockDetails(lView, tNode);
-	return new Promise((resolve) => {
-		onDeferBlockCompletion(lDetails, resolve);
-		triggerDeferBlock(2, lView, tNode);
-	});
-}
-function onDeferBlockCompletion(lDetails, callback) {
-	if (!Array.isArray(lDetails[ON_COMPLETE_FNS])) lDetails[ON_COMPLETE_FNS] = [];
-	lDetails[ON_COMPLETE_FNS].push(callback);
-}
 function shouldAttachTrigger(triggerType, lView, tNode) {
 	if (triggerType === 0) return shouldAttachRegularTrigger(lView, tNode);
 	else if (triggerType === 2) return !shouldAttachRegularTrigger(lView, tNode);
-	return true;
+	return false;
 }
 function hasHydrateTriggers(flags) {
 	return flags != null && (flags & 1) === 1;
@@ -15146,76 +14179,11 @@ function shouldAttachRegularTrigger(lView, tNode) {
 	const tDetails = getTDeferBlockDetails(lView[1], tNode);
 	const incrementalHydrationEnabled = isIncrementalHydrationEnabled(injector);
 	const _hasHydrateTriggers = hasHydrateTriggers(tDetails.flags);
-	const wasServerSideRendered = getLDeferBlockDetails(lView, tNode)[SSR_UNIQUE_ID] !== null;
-	if (_hasHydrateTriggers && wasServerSideRendered && incrementalHydrationEnabled) return false;
-	return true;
+	return !incrementalHydrationEnabled || !_hasHydrateTriggers;
 }
 function getHydrateTriggers(tView, tNode) {
 	const tDetails = getTDeferBlockDetails(tView, tNode);
 	return tDetails.hydrateTriggers ??= /* @__PURE__ */ new Map();
-}
-function processAndInitTriggers(injector, blockData, nodes) {
-	const idleElements = [];
-	const timerElements = [];
-	const viewportElements = [];
-	const immediateElements = [];
-	for (let [blockId, blockSummary] of blockData) {
-		const commentNode = nodes.get(blockId);
-		if (commentNode !== void 0) {
-			const numRootNodes = blockSummary.data["r"];
-			let currentNode = commentNode;
-			for (let i = 0; i < numRootNodes; i++) {
-				currentNode = currentNode.previousSibling;
-				if (currentNode.nodeType !== Node.ELEMENT_NODE) continue;
-				const elementTrigger = {
-					el: currentNode,
-					blockName: blockId
-				};
-				if (blockSummary.hydrate.idle) idleElements.push(elementTrigger);
-				if (blockSummary.hydrate.immediate) immediateElements.push(elementTrigger);
-				if (blockSummary.hydrate.timer !== null) {
-					elementTrigger.delay = blockSummary.hydrate.timer;
-					timerElements.push(elementTrigger);
-				}
-				if (blockSummary.hydrate.viewport) {
-					if (typeof blockSummary.hydrate.viewport !== "boolean") elementTrigger.intersectionObserverOptions = blockSummary.hydrate.viewport;
-					viewportElements.push(elementTrigger);
-				}
-			}
-		}
-	}
-	setIdleTriggers(injector, idleElements);
-	setImmediateTriggers(injector, immediateElements);
-	setViewportTriggers(injector, viewportElements);
-	setTimerTriggers(injector, timerElements);
-}
-function setIdleTriggers(injector, elementTriggers) {
-	for (const { blockName } of elementTriggers) {
-		const registry = injector.get(DEHYDRATED_BLOCK_REGISTRY);
-		const onInvoke = () => triggerHydrationFromBlockName(injector, blockName);
-		const cleanupFn = onIdle$1(onInvoke, injector);
-		registry.addCleanupFn(blockName, cleanupFn);
-	}
-}
-function setViewportTriggers(injector, elementTriggers) {
-	if (elementTriggers.length > 0) {
-		const registry = injector.get(DEHYDRATED_BLOCK_REGISTRY);
-		for (const { el, blockName, intersectionObserverOptions } of elementTriggers) {
-			const cleanupFn = onViewportWrapper(el, () => triggerHydrationFromBlockName(injector, blockName), injector, intersectionObserverOptions);
-			registry.addCleanupFn(blockName, cleanupFn);
-		}
-	}
-}
-function setTimerTriggers(injector, elementTriggers) {
-	for (const { blockName, delay } of elementTriggers) {
-		const registry = injector.get(DEHYDRATED_BLOCK_REGISTRY);
-		const onInvoke = () => triggerHydrationFromBlockName(injector, blockName);
-		const cleanupFn = onTimer(delay)(onInvoke, injector);
-		registry.addCleanupFn(blockName, cleanupFn);
-	}
-}
-function setImmediateTriggers(injector, elementTriggers) {
-	for (const elementTrigger of elementTriggers) triggerHydrationFromBlockName(injector, elementTrigger.blockName);
 }
 var _hmrWarningProduced = false;
 function logHmrWarning(injector) {
@@ -15334,19 +14302,7 @@ function ɵɵdeferHydrateWhen(rawValue) {
 	if (!shouldAttachTrigger(2, lView, tNode)) return;
 	if (bindingUpdated(lView, nextBindingIndex(), rawValue)) {
 		getHydrateTriggers(getTView(), tNode).set(6, null);
-		{
-			const injector = lView[9];
-			const prevConsumer = setActiveConsumer(null);
-			try {
-				if (Boolean(rawValue) === true) {
-					const ssrUniqueId = getLDeferBlockDetails(lView, tNode)[SSR_UNIQUE_ID];
-					ngDevMode && assertSsrIdDefined(ssrUniqueId);
-					triggerHydrationFromBlockName(injector, ssrUniqueId);
-				}
-			} finally {
-				setActiveConsumer(prevConsumer);
-			}
-		}
+		triggerDeferBlock(2, lView, tNode);
 	}
 }
 function ɵɵdeferHydrateNever() {
@@ -15355,6 +14311,7 @@ function ɵɵdeferHydrateNever() {
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, "hydrate never");
 	if (!shouldAttachTrigger(2, lView, tNode)) return;
 	getHydrateTriggers(getTView(), tNode).set(7, null);
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵdeferOnIdle(timeout) {
 	const lView = getLView();
@@ -15374,7 +14331,6 @@ function ɵɵdeferPrefetchOnIdle(timeout) {
 		trackTriggerForDebugging(lView[1], tNode, expression);
 	}
 	if (!shouldAttachTrigger(1, lView, tNode)) return;
-	scheduleDelayedPrefetching(onIdleWrapper({ timeout }));
 }
 function ɵɵdeferHydrateOnIdle(timeout) {
 	const lView = getLView();
@@ -15385,7 +14341,7 @@ function ɵɵdeferHydrateOnIdle(timeout) {
 	}
 	if (!shouldAttachTrigger(2, lView, tNode)) return;
 	getHydrateTriggers(getTView(), tNode).set(0, null);
-	scheduleDelayedHydrating(onIdleWrapper({ timeout }), lView, tNode);
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵdeferOnImmediate() {
 	const lView = getLView();
@@ -15410,12 +14366,7 @@ function ɵɵdeferHydrateOnImmediate() {
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, "hydrate on immediate");
 	if (!shouldAttachTrigger(2, lView, tNode)) return;
 	getHydrateTriggers(getTView(), tNode).set(1, null);
-	{
-		const injector = lView[9];
-		const ssrUniqueId = getLDeferBlockDetails(lView, tNode)[SSR_UNIQUE_ID];
-		ngDevMode && assertSsrIdDefined(ssrUniqueId);
-		triggerHydrationFromBlockName(injector, ssrUniqueId);
-	}
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵdeferOnTimer(delay) {
 	const lView = getLView();
@@ -15429,7 +14380,6 @@ function ɵɵdeferPrefetchOnTimer(delay) {
 	const tNode = getCurrentTNode();
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, `prefetch on timer(${delay}ms)`);
 	if (!shouldAttachTrigger(1, lView, tNode)) return;
-	scheduleDelayedPrefetching(onTimer(delay));
 }
 function ɵɵdeferHydrateOnTimer(delay) {
 	const lView = getLView();
@@ -15440,7 +14390,7 @@ function ɵɵdeferHydrateOnTimer(delay) {
 		type: 5,
 		delay
 	});
-	scheduleDelayedHydrating(onTimer(delay), lView, tNode);
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵdeferOnHover(triggerIndex, walkUpTimes) {
 	const lView = getLView();
@@ -15448,7 +14398,6 @@ function ɵɵdeferOnHover(triggerIndex, walkUpTimes) {
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, `on hover${walkUpTimes === -1 ? "" : "(<target>)"}`);
 	if (!shouldAttachTrigger(0, lView, tNode)) return;
 	renderPlaceholder(lView, tNode);
-	registerDomTrigger(lView, tNode, triggerIndex, walkUpTimes, onHover, () => triggerDeferBlock(0, lView, tNode), 0);
 }
 function ɵɵdeferPrefetchOnHover(triggerIndex, walkUpTimes) {
 	const lView = getLView();
@@ -15465,6 +14414,7 @@ function ɵɵdeferHydrateOnHover() {
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, "hydrate on hover");
 	if (!shouldAttachTrigger(2, lView, tNode)) return;
 	getHydrateTriggers(getTView(), tNode).set(4, null);
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵdeferOnInteraction(triggerIndex, walkUpTimes) {
 	const lView = getLView();
@@ -15472,7 +14422,6 @@ function ɵɵdeferOnInteraction(triggerIndex, walkUpTimes) {
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, `on interaction${walkUpTimes === -1 ? "" : "(<target>)"}`);
 	if (!shouldAttachTrigger(0, lView, tNode)) return;
 	renderPlaceholder(lView, tNode);
-	registerDomTrigger(lView, tNode, triggerIndex, walkUpTimes, onInteraction, () => triggerDeferBlock(0, lView, tNode), 0);
 }
 function ɵɵdeferPrefetchOnInteraction(triggerIndex, walkUpTimes) {
 	const lView = getLView();
@@ -15489,6 +14438,7 @@ function ɵɵdeferHydrateOnInteraction() {
 	if (ngDevMode) trackTriggerForDebugging(lView[1], tNode, "hydrate on interaction");
 	if (!shouldAttachTrigger(2, lView, tNode)) return;
 	getHydrateTriggers(getTView(), tNode).set(3, null);
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵdeferOnViewport(triggerIndex, walkUpTimes, options) {
 	const lView = getLView();
@@ -15501,7 +14451,6 @@ function ɵɵdeferOnViewport(triggerIndex, walkUpTimes, options) {
 	}
 	if (!shouldAttachTrigger(0, lView, tNode)) return;
 	renderPlaceholder(lView, tNode);
-	registerDomTrigger(lView, tNode, triggerIndex, walkUpTimes, onViewportWrapper, () => triggerDeferBlock(0, lView, tNode), 0, options);
 }
 function ɵɵdeferPrefetchOnViewport(triggerIndex, walkUpTimes, options) {
 	const lView = getLView();
@@ -15526,6 +14475,7 @@ function ɵɵdeferHydrateOnViewport(options) {
 		type: 2,
 		intersectionObserverOptions: options
 	} : null);
+	triggerDeferBlock(2, lView, tNode);
 }
 function ɵɵariaProperty(name, value) {
 	const lView = getLView();
@@ -15556,216 +14506,21 @@ function ɵɵattribute(name, value, sanitizer, namespace) {
 	}
 	return ɵɵattribute;
 }
-function isHydratingNode(lView, tNode) {
-	if (isRootView(lView)) return getComponentLViewByIndex(tNode.index, lView)[6] !== null;
-	const hydrationInfo = lView[6];
-	return hydrationInfo !== null && (!isInSkipHydrationBlock$1() || isSkipHydrationRootTNode(tNode)) && !hydrationInfo.disconnectedNodes?.has(tNode.index - 28);
-}
 function ɵɵanimateEnter(value) {
 	performanceMarkFeature("NgAnimateEnter");
-	if (!areAnimationSupported) return ɵɵanimateEnter;
-	ngDevMode && assertAnimationTypes(value, "animate.enter");
-	const lView = getLView();
-	if (areAnimationsDisabled(lView)) return ɵɵanimateEnter;
-	const tNode = getCurrentTNode();
-	if (isHydratingNode(lView, tNode)) return ɵɵanimateEnter;
-	const ngZone = lView[9].get(NgZone);
-	enableAnimationRuntimeSupport();
-	addAnimationToLView(getLViewEnterAnimations(lView), tNode, () => runEnterAnimation(lView, tNode, value, ngZone));
-	initializeAnimationQueueScheduler(lView[9]);
-	queueEnterAnimations(lView[9], getLViewEnterAnimations(lView));
 	return ɵɵanimateEnter;
-}
-function runEnterAnimation(lView, tNode, value, ngZone) {
-	const nativeElement = getNativeByTNode(tNode, lView);
-	ngDevMode && assertElementNodes(nativeElement, "animate.enter");
-	const renderer = lView[11];
-	const activeClasses = getClassListFromValue(value);
-	const cleanupFns = [];
-	let hasCompleted = false;
-	const handleEnterAnimationStart = (event) => {
-		if (getEventTarget(event) !== nativeElement) return;
-		const eventName = event instanceof AnimationEvent ? "animationend" : "transitionend";
-		ngZone.runOutsideAngular(() => {
-			renderer.listen(nativeElement, eventName, handleEnterAnimationEnd);
-		});
-	};
-	const handleEnterAnimationEnd = (event) => {
-		if (getEventTarget(event) !== nativeElement) return;
-		if (isLongestAnimation(event, nativeElement)) hasCompleted = true;
-		enterAnimationEnd(event, nativeElement, renderer);
-	};
-	if (activeClasses && activeClasses.length > 0) {
-		ngZone.runOutsideAngular(() => {
-			cleanupFns.push(renderer.listen(nativeElement, "animationstart", handleEnterAnimationStart));
-			cleanupFns.push(renderer.listen(nativeElement, "transitionstart", handleEnterAnimationStart));
-		});
-		trackEnterClasses(nativeElement, activeClasses, cleanupFns);
-		addClasses(renderer, nativeElement, activeClasses);
-		ngZone.runOutsideAngular(() => {
-			requestAnimationFrame(() => {
-				if (hasCompleted) return;
-				determineLongestAnimation(nativeElement, longestAnimations, areAnimationSupported);
-				if (!longestAnimations.has(nativeElement)) {
-					removeClasses(renderer, nativeElement, activeClasses);
-					cleanupEnterClassData(nativeElement);
-				}
-			});
-		});
-	}
-}
-function enterAnimationEnd(event, nativeElement, renderer) {
-	const elementData = enterClassMap.get(nativeElement);
-	if (getEventTarget(event) !== nativeElement || !elementData) return;
-	if (isLongestAnimation(event, nativeElement)) {
-		event.stopPropagation();
-		removeClasses(renderer, nativeElement, elementData.classList);
-		cleanupEnterClassData(nativeElement);
-	}
 }
 function ɵɵanimateEnterListener(value) {
 	performanceMarkFeature("NgAnimateEnter");
-	if (!areAnimationSupported) return ɵɵanimateEnterListener;
-	ngDevMode && assertAnimationTypes(value, "animate.enter");
-	const lView = getLView();
-	if (areAnimationsDisabled(lView)) return ɵɵanimateEnterListener;
-	const tNode = getCurrentTNode();
-	if (isHydratingNode(lView, tNode)) return ɵɵanimateEnterListener;
-	enableAnimationRuntimeSupport();
-	addAnimationToLView(getLViewEnterAnimations(lView), tNode, () => runEnterAnimationFunction(lView, tNode, value));
-	initializeAnimationQueueScheduler(lView[9]);
-	queueEnterAnimations(lView[9], getLViewEnterAnimations(lView));
 	return ɵɵanimateEnterListener;
-}
-function runEnterAnimationFunction(lView, tNode, value) {
-	const nativeElement = getNativeByTNode(tNode, lView);
-	ngDevMode && assertElementNodes(nativeElement, "animate.enter");
-	value.call(lView[8], {
-		target: nativeElement,
-		animationComplete: noOpAnimationComplete
-	});
 }
 function ɵɵanimateLeave(value) {
 	performanceMarkFeature("NgAnimateLeave");
-	if (!areAnimationSupported) return ɵɵanimateLeave;
-	ngDevMode && assertAnimationTypes(value, "animate.leave");
-	const lView = getLView();
-	if (areAnimationsDisabled(lView)) return ɵɵanimateLeave;
-	const tNode = getCurrentTNode();
-	const ngZone = lView[9].get(NgZone);
-	enableAnimationRuntimeSupport();
-	enableViewDetachAnimationsSupport();
-	addAnimationToLView(getLViewLeaveAnimations(lView), tNode, () => runLeaveAnimations(lView, tNode, value, ngZone));
-	initializeAnimationQueueScheduler(lView[9]);
 	return ɵɵanimateLeave;
-}
-function runLeaveAnimations(lView, tNode, value, ngZone) {
-	const { promise, resolve } = promiseWithResolvers();
-	const nativeElement = getNativeByTNode(tNode, lView);
-	ngDevMode && assertElementNodes(nativeElement, "animate.leave");
-	const activeClasses = getClassListFromValue(value);
-	if (activeClasses && activeClasses.length > 0) {
-		const renderer = lView[11];
-		allLeavingAnimations.add(lView[19]);
-		(getLViewLeaveAnimations(lView).get(tNode.index).resolvers ??= []).push(resolve);
-		animateLeaveClassRunner(nativeElement, tNode, lView, activeClasses, renderer, ngZone);
-	} else resolve();
-	return {
-		promise,
-		resolve
-	};
-}
-function animateLeaveClassRunner(el, tNode, lView, classList, renderer, ngZone) {
-	cancelAnimationsIfRunning(el, renderer);
-	const cleanupFns = [];
-	const componentResolvers = getLViewLeaveAnimations(lView).get(tNode.index)?.resolvers;
-	let fallbackTimeoutId;
-	let hasCompleted = false;
-	const handleOutAnimationEnd = (event) => {
-		if (getEventTarget(event) !== el && event.type !== "animation-fallback") return;
-		if (event.type === "animation-fallback" || event.detail?.cancel || isLongestAnimation(event, el)) {
-			hasCompleted = true;
-			if (fallbackTimeoutId) clearTimeout(fallbackTimeoutId);
-			if (event.type !== "animation-fallback") event.stopPropagation();
-			longestAnimations.delete(el);
-			clearLeavingNodes(tNode, el);
-			removeClasses(renderer, el, classList);
-			cleanupAfterLeaveAnimations(componentResolvers, cleanupFns);
-			clearLViewNodeAnimationResolvers(lView, tNode);
-		}
-	};
-	ngZone.runOutsideAngular(() => {
-		cleanupFns.push(renderer.listen(el, "animationend", handleOutAnimationEnd));
-		cleanupFns.push(renderer.listen(el, "transitionend", handleOutAnimationEnd));
-	});
-	trackLeavingNodes$1(tNode, el);
-	addClasses(renderer, el, classList);
-	ngZone.runOutsideAngular(() => {
-		requestAnimationFrame(() => {
-			if (hasCompleted) return;
-			determineLongestAnimation(el, longestAnimations, areAnimationSupported);
-			const longest = longestAnimations.get(el);
-			if (!longest) {
-				clearLeavingNodes(tNode, el);
-				removeClasses(renderer, el, classList);
-				cleanupAfterLeaveAnimations(componentResolvers, cleanupFns);
-				clearLViewNodeAnimationResolvers(lView, tNode);
-			} else {
-				fallbackTimeoutId = setTimeout(() => {
-					handleOutAnimationEnd(new CustomEvent("animation-fallback"));
-				}, longest.duration + 50);
-				cleanupFns.push(() => clearTimeout(fallbackTimeoutId));
-			}
-		});
-	});
 }
 function ɵɵanimateLeaveListener(value) {
 	performanceMarkFeature("NgAnimateLeave");
-	if (!areAnimationSupported) return ɵɵanimateLeaveListener;
-	ngDevMode && assertAnimationTypes(value, "animate.leave");
-	const lView = getLView();
-	const tNode = getCurrentTNode();
-	const ngZone = lView[9].get(NgZone);
-	const maxAnimationTimeout = lView[9].get(MAX_ANIMATION_TIMEOUT);
-	enableAnimationRuntimeSupport();
-	enableViewDetachAnimationsSupport();
-	addAnimationToLView(getLViewLeaveAnimations(lView), tNode, () => runLeaveAnimationFunction(lView, tNode, value, ngZone, maxAnimationTimeout));
-	initializeAnimationQueueScheduler(lView[9]);
 	return ɵɵanimateLeaveListener;
-}
-function runLeaveAnimationFunction(lView, tNode, value, ngZone, maxAnimationTimeout) {
-	const { promise, resolve } = promiseWithResolvers();
-	const nativeElement = getNativeByTNode(tNode, lView);
-	ngDevMode && assertElementNodes(nativeElement, "animate.leave");
-	const cleanupFns = [];
-	const renderer = lView[11];
-	const animationsDisabled = areAnimationsDisabled(lView);
-	allLeavingAnimations.add(lView[19]);
-	(getLViewLeaveAnimations(lView).get(tNode.index).resolvers ??= []).push(resolve);
-	const resolvers = getLViewLeaveAnimations(lView).get(tNode.index)?.resolvers;
-	if (animationsDisabled) leaveAnimationFunctionCleanup(lView, tNode, nativeElement, resolvers, cleanupFns);
-	else {
-		const timeoutId = setTimeout(() => leaveAnimationFunctionCleanup(lView, tNode, nativeElement, resolvers, cleanupFns), maxAnimationTimeout);
-		const event = {
-			target: nativeElement,
-			animationComplete: () => {
-				leaveAnimationFunctionCleanup(lView, tNode, nativeElement, resolvers, cleanupFns);
-				clearTimeout(timeoutId);
-			}
-		};
-		trackLeavingNodes$1(tNode, nativeElement);
-		ngZone.runOutsideAngular(() => {
-			cleanupFns.push(renderer.listen(nativeElement, "animationend", () => {
-				leaveAnimationFunctionCleanup(lView, tNode, nativeElement, resolvers, cleanupFns);
-				clearTimeout(timeoutId);
-			}, { once: true }));
-		});
-		value.call(lView[8], event);
-	}
-	return {
-		promise,
-		resolve
-	};
 }
 function ɵɵcomponentInstance() {
 	const instance = getLView()[15][8];
@@ -16188,13 +14943,11 @@ function getLContainer(lView, index) {
 }
 function clearDetachAnimationList(lContainer, index) {
 	if (lContainer.length <= 10) return;
-	const viewToDetach = lContainer[10 + index];
-	if (viewToDetach) clearViewDetachAnimations(viewToDetach);
+	if (lContainer[10 + index]);
 }
 function maybeInitDetachAnimationList(lContainer, index) {
 	if (lContainer.length <= 10) return;
-	const viewToDetach = lContainer[10 + index];
-	if (viewToDetach) initViewDetachAnimations(viewToDetach);
+	if (lContainer[10 + index]);
 }
 function detachExistingView(lContainer, index) {
 	const existingLView = detachView(lContainer, index);
@@ -16401,38 +15154,6 @@ var _locateOrCreateElementNode = (tView, lView, tNode, name, index) => {
 	lastNodeWasCreated(true);
 	return createElementNode(lView[11], name, getNamespace());
 };
-function locateOrCreateElementNodeImpl(tView, lView, tNode, name, index) {
-	const isNodeCreationMode = !canHydrateNode(lView, tNode);
-	lastNodeWasCreated(isNodeCreationMode);
-	if (isNodeCreationMode) return createElementNode(lView[11], name, getNamespace());
-	const hydrationInfo = lView[6];
-	const native = locateNextRNode(hydrationInfo, tView, lView, tNode);
-	ngDevMode && validateMatchingNode(native, Node.ELEMENT_NODE, name, lView, tNode);
-	ngDevMode && markRNodeAsClaimedByHydration(native);
-	if (getSerializedContainerViews(hydrationInfo, index)) {
-		const segmentHead = getNextSibling(native);
-		ngDevMode && validateNodeExists(segmentHead, lView, tNode);
-		setSegmentHead(hydrationInfo, index, segmentHead);
-	}
-	if (hydrationInfo) {
-		if (native == null) throw new RuntimeError(-502, ngDevMode && (() => {
-			const host = lView[0] ?? lView[15]?.[0];
-			return host ? `During hydration Angular expected a "<${name}>" element inside <${host.tagName.toLowerCase()}>, but no matching DOM node was found. This usually means the client-rendered DOM no longer matches the server-rendered HTML.` : `During hydration Angular expected a "<${name}>" element at this location, but no matching DOM node was found. This usually means the client-rendered DOM no longer matches the server-rendered HTML.`;
-		})());
-		if (native.nodeType !== Node.ELEMENT_NODE) throw new RuntimeError(-500, ngDevMode && `During hydration Angular expected an element at this location, but found a ${describeDomNode(native)} node instead.`);
-		if (hasSkipHydrationAttrOnTNode(tNode) || hasSkipHydrationAttrOnRElement(native)) {
-			if (isComponentHost(tNode)) {
-				enterSkipHydrationBlock(tNode);
-				clearElementContents(native);
-				ngDevMode && markRNodeAsSkippedByHydration(native);
-			} else if (ngDevMode) throw invalidSkipHydrationHost(native);
-		}
-	}
-	return native;
-}
-function enableLocateOrCreateElementNodeImpl() {
-	_locateOrCreateElementNode = locateOrCreateElementNodeImpl;
-}
 function ɵɵelementContainerStart(index, attrsIndex, localRefsIndex) {
 	const lView = getLView();
 	ngDevMode && assertTNodeCreationIndex(lView, index);
@@ -16488,28 +15209,6 @@ var _locateOrCreateElementContainerNode = (tView, lView, tNode, commentText, ind
 	lastNodeWasCreated(true);
 	return createCommentNode(lView[11], ngDevMode ? commentText : "");
 };
-function locateOrCreateElementContainerNode(tView, lView, tNode, commentText, index) {
-	let comment;
-	const isNodeCreationMode = !canHydrateNode(lView, tNode);
-	lastNodeWasCreated(isNodeCreationMode);
-	if (isNodeCreationMode) return createCommentNode(lView[11], ngDevMode ? commentText : "");
-	const hydrationInfo = lView[6];
-	const currentRNode = locateNextRNode(hydrationInfo, tView, lView, tNode);
-	ngDevMode && validateNodeExists(currentRNode, lView, tNode);
-	const ngContainerSize = getNgContainerSize(hydrationInfo, index);
-	ngDevMode && assertNumber(ngContainerSize, "Unexpected state: hydrating an <ng-container>, but no hydration info is available.");
-	setSegmentHead(hydrationInfo, index, currentRNode);
-	comment = siblingAfter(ngContainerSize, currentRNode);
-	if (ngDevMode) {
-		validateMatchingNode(comment, Node.COMMENT_NODE, null, lView, tNode);
-		markRNodeAsClaimedByHydration(comment);
-	}
-	if (comment == null) throw new RuntimeError(-502, ngDevMode && "During hydration Angular expected a comment node at this location, but no matching DOM node was found. This usually means the client-rendered DOM no longer matches the server-rendered HTML.");
-	return comment;
-}
-function enableLocateOrCreateElementContainerNodeImpl() {
-	_locateOrCreateElementContainerNode = locateOrCreateElementContainerNode;
-}
 var FOREIGN_CONTEXT = new InjectionToken("FOREIGN_CONTEXT");
 var ForeignViewRef = class extends ViewRef$1 {
 	get head() {
@@ -18184,20 +16883,6 @@ var _locateOrCreateTextNode = (tView, lView, tNode, value) => {
 	lastNodeWasCreated(true);
 	return createTextNode(lView[11], value);
 };
-function locateOrCreateTextNodeImpl(tView, lView, tNode, value) {
-	const isNodeCreationMode = !canHydrateNode(lView, tNode);
-	lastNodeWasCreated(isNodeCreationMode);
-	if (isNodeCreationMode) return createTextNode(lView[11], value);
-	const hydrationInfo = lView[6];
-	const textNative = locateNextRNode(hydrationInfo, tView, lView, tNode);
-	ngDevMode && validateMatchingNode(textNative, Node.TEXT_NODE, null, lView, tNode);
-	ngDevMode && markRNodeAsClaimedByHydration(textNative);
-	if (textNative == null) throw new RuntimeError(-512, ngDevMode && "During hydration Angular expected a text node at this location, but no matching DOM node was found. This usually means the client-rendered DOM no longer matches the server-rendered HTML.");
-	return textNative;
-}
-function enableLocateOrCreateTextNodeImpl() {
-	_locateOrCreateTextNode = locateOrCreateTextNodeImpl;
-}
 function interpolationV(lView, values) {
 	ngDevMode && assertLessThan(2, values.length, "should have at least 3 values");
 	let isBindingUpdated = false;
@@ -18580,38 +17265,21 @@ function maybeUnwrapModuleWithProviders(value) {
 	return isModuleWithProviders(value) ? value.ngModule : value;
 }
 var _dehydratedBlockRegistryFactory = () => null;
-var _runIncrementalHydrationBootstrap = () => {};
 var isIncrementalHydrationRuntimeActive = false;
-var INCREMENTAL_HYDRATION_BOOTSTRAP = new InjectionToken(typeof ngDevMode === "undefined" || ngDevMode ? "INCREMENTAL_HYDRATION_BOOTSTRAP" : "");
+new InjectionToken(typeof ngDevMode === "undefined" || ngDevMode ? "INCREMENTAL_HYDRATION_BOOTSTRAP" : "");
 function createDehydratedBlockRegistry() {
 	return _dehydratedBlockRegistryFactory();
-}
-function runIncrementalHydrationBootstrap(state) {
-	if (state.requested && state.activated) _runIncrementalHydrationBootstrap(state.injector, state.document);
 }
 function ɵɵenableIncrementalHydrationRuntime() {
 	if (!isIncrementalHydrationRuntimeActive) {
 		isIncrementalHydrationRuntimeActive = true;
-		enableRetrieveDeferBlockDataImpl();
 		performanceMarkFeature("NgIncrementalHydration");
 		_dehydratedBlockRegistryFactory = () => new DehydratedBlockRegistry();
-		_runIncrementalHydrationBootstrap = (injector, doc) => {
-			processAndInitTriggers(injector, processBlockData(injector), gatherDeferBlocksCommentNodes(doc, doc.body));
-			appendDeferBlocksToJSActionMap(doc, injector);
-		};
-	}
-	{
-		const state = getLView()[9].get(INCREMENTAL_HYDRATION_BOOTSTRAP, null, { optional: true });
-		if (state !== null && !state.activated) {
-			state.activated = true;
-			runIncrementalHydrationBootstrap(state);
-		}
 	}
 }
 function resetIncrementalHydrationRuntimeForTests() {
 	isIncrementalHydrationRuntimeActive = false;
 	_dehydratedBlockRegistryFactory = () => null;
-	_runIncrementalHydrationBootstrap = () => {};
 }
 function ɵɵpureFunction0(slotOffset, pureFn) {
 	const bindingIndex = getBindingRoot() + slotOffset;
@@ -19739,7 +18407,7 @@ var ChangeDetectionSchedulerImpl = class ChangeDetectionSchedulerImpl {
 	tracing = inject(TracingService, { optional: true });
 	zoneIsDefined = typeof Zone !== "undefined" && !!Zone.root.run;
 	schedulerTickApplyArgs = [{ data: { "__scheduler_tick__": true } }];
-	subscriptions = new Subscription();
+	subscriptions = new import_cjs.Subscription();
 	innerNgZone = this.zoneIsDefined ? this.ngZone._inner ?? null : null;
 	scheduleInRootZone = !this.zonelessEnabled && this.zoneIsDefined && (inject(SCHEDULE_IN_ROOT_ZONE, { optional: true }) ?? false);
 	cancelScheduledCallback = null;
@@ -20398,7 +19066,7 @@ var ResourceImpl = class extends BaseWritableResource {
 		this.isStreaming = isStreaming;
 		this.equal = wrappedEqual;
 		const cacheState = injector.get(CACHE_ACTIVE, void 0, { optional: true }) ?? { isActive: false };
-		this.transferState = cacheState.getTransferState?.(injector);
+		this.transferState = injector.get(TransferState, void 0, { optional: true }) ?? void 0;
 		const paramsSignal = isSignal(request) ? request : computed(() => {
 			try {
 				setInParamsFunction(true);
@@ -20543,7 +19211,7 @@ var ResourceImpl = class extends BaseWritableResource {
 					previousStatus: "resolved",
 					stream
 				});
-				untracked(stream);
+				saveToTransferState(untracked(stream), this.transferCacheKey, this.transferState);
 			} else {
 				const resolvedStream = await stream;
 				if (shouldDiscard()) return;
@@ -20553,7 +19221,7 @@ var ResourceImpl = class extends BaseWritableResource {
 					previousStatus: "resolved",
 					stream: resolvedStream
 				});
-				resolvedStream && untracked(resolvedStream);
+				saveToTransferState(resolvedStream ? untracked(resolvedStream) : void 0, this.transferCacheKey, this.transferState);
 			}
 		} catch (err) {
 			rethrowFatalErrors(err);
@@ -20580,6 +19248,9 @@ var ResourceImpl = class extends BaseWritableResource {
 var abortReason;
 function getAbortReason() {
 	return abortReason ??= new DOMException("The operation was aborted.", "AbortError");
+}
+function saveToTransferState(result, transferCacheKey, transferState) {
+	if (transferCacheKey && transferState && result && isResolved(result)) transferState.set(transferCacheKey, result.value);
 }
 function createLoader$1(options) {
 	return async (params) => {
@@ -20649,23 +19320,6 @@ function rethrowFatalErrors(error) {
 * (c) 2010-2026 Google LLC. https://angular.dev/
 * License: MIT
 */
-var Property = {
-	JSACTION: "__jsaction",
-	OWNER: "__owner"
-};
-var parseCache = /* @__PURE__ */ Object.create(null);
-function get(element) {
-	return element[Property.JSACTION];
-}
-function set(element, actionMap) {
-	element[Property.JSACTION] = actionMap;
-}
-function getParsed(text) {
-	return parseCache[text];
-}
-function setParsed(text, parsed) {
-	parseCache[text] = parsed;
-}
 var EventType = {
 	CLICK: "click",
 	CLICKMOD: "clickmod",
@@ -20693,12 +19347,7 @@ var EventType = {
 	TOUCHMOVE: "touchmove",
 	TOGGLE: "toggle"
 };
-var MOUSE_SPECIAL_EVENT_TYPES = [
-	EventType.MOUSEENTER,
-	EventType.MOUSELEAVE,
-	"pointerenter",
-	"pointerleave"
-];
+EventType.MOUSEENTER, EventType.MOUSELEAVE;
 var BUBBLE_EVENT_TYPES = [
 	EventType.CLICK,
 	EventType.DBLCLICK,
@@ -20760,547 +19409,12 @@ var CAPTURE_EVENT_TYPES = [
 var isCaptureEventType = (eventType) => CAPTURE_EVENT_TYPES.indexOf(eventType) >= 0;
 var EARLY_EVENT_TYPES = BUBBLE_EVENT_TYPES.concat(CAPTURE_EVENT_TYPES);
 var isEarlyEventType = (eventType) => EARLY_EVENT_TYPES.indexOf(eventType) >= 0;
-function getBrowserEventType(eventType) {
-	if (eventType === EventType.MOUSEENTER) return EventType.MOUSEOVER;
-	else if (eventType === EventType.MOUSELEAVE) return EventType.MOUSEOUT;
-	else if (eventType === EventType.POINTERENTER) return EventType.POINTEROVER;
-	else if (eventType === EventType.POINTERLEAVE) return EventType.POINTEROUT;
-	return eventType;
-}
-function addEventListener(element, eventType, handler, passive) {
-	let capture = false;
-	if (isCaptureEventType(eventType)) capture = true;
-	const options = typeof passive === "boolean" ? {
-		capture,
-		passive
-	} : capture;
-	element.addEventListener(eventType, handler, options);
-	return {
-		eventType,
-		handler,
-		capture,
-		passive
-	};
-}
-function removeEventListener(element, info) {
-	if (element.removeEventListener) {
-		const options = typeof info.passive === "boolean" ? { capture: info.capture } : info.capture;
-		element.removeEventListener(info.eventType, info.handler, options);
-	} else if (element.detachEvent) element.detachEvent(`on${info.eventType}`, info.handler);
-}
-function preventDefault(e) {
-	e.preventDefault ? e.preventDefault() : e.returnValue = false;
-}
-var isMac = typeof navigator !== "undefined" && /Macintosh/.test(navigator.userAgent);
-function isMiddleClick(e) {
-	return e.which === 2 || e.which == null && e.button === 4;
-}
-function isModifiedClickEvent(e) {
-	return isMac && e.metaKey || !isMac && e.ctrlKey || isMiddleClick(e) || e.shiftKey;
-}
-function isMouseSpecialEvent(e, type, element) {
-	const related = e.relatedTarget;
-	return (e.type === EventType.MOUSEOVER && type === EventType.MOUSEENTER || e.type === EventType.MOUSEOUT && type === EventType.MOUSELEAVE || e.type === EventType.POINTEROVER && type === EventType.POINTERENTER || e.type === EventType.POINTEROUT && type === EventType.POINTERLEAVE) && (!related || related !== element && !element.contains(related));
-}
-function createMouseSpecialEvent(e, target) {
-	const copy = {};
-	for (const property in e) {
-		if (property === "srcElement" || property === "target") continue;
-		const key = property;
-		const value = e[key];
-		if (typeof value === "function") continue;
-		copy[key] = value;
-	}
-	if (e.type === EventType.MOUSEOVER) copy["type"] = EventType.MOUSEENTER;
-	else if (e.type === EventType.MOUSEOUT) copy["type"] = EventType.MOUSELEAVE;
-	else if (e.type === EventType.POINTEROVER) copy["type"] = EventType.POINTERENTER;
-	else copy["type"] = EventType.POINTERLEAVE;
-	copy["target"] = copy["srcElement"] = target;
-	copy["bubbles"] = false;
-	copy["_originalEvent"] = e;
-	return copy;
-}
-var EventContractContainer = class {
-	element;
-	handlerInfos = [];
-	constructor(element) {
-		this.element = element;
-	}
-	addEventListener(eventType, getHandler, passive) {
-		this.handlerInfos.push(addEventListener(this.element, eventType, getHandler(this.element), passive));
-	}
-	cleanUp() {
-		for (let i = 0; i < this.handlerInfos.length; i++) removeEventListener(this.element, this.handlerInfos[i]);
-		this.handlerInfos = [];
-	}
-};
-var Char = { EVENT_ACTION_SEPARATOR: ":" };
-function getEventType(eventInfo) {
-	return eventInfo.eventType;
-}
-function setEventType(eventInfo, eventType) {
-	eventInfo.eventType = eventType;
-}
-function getEvent(eventInfo) {
-	return eventInfo.event;
-}
-function setEvent(eventInfo, event) {
-	eventInfo.event = event;
-}
-function getTargetElement(eventInfo) {
-	return eventInfo.targetElement;
-}
-function setTargetElement(eventInfo, targetElement) {
-	eventInfo.targetElement = targetElement;
-}
-function getContainer(eventInfo) {
-	return eventInfo.eic;
-}
-function setContainer(eventInfo, container) {
-	eventInfo.eic = container;
-}
-function getTimestamp(eventInfo) {
-	return eventInfo.timeStamp;
-}
-function setTimestamp(eventInfo, timestamp) {
-	eventInfo.timeStamp = timestamp;
-}
-function getAction(eventInfo) {
-	return eventInfo.eia;
-}
-function setAction(eventInfo, actionName, actionElement) {
-	eventInfo.eia = [actionName, actionElement];
-}
-function unsetAction(eventInfo) {
-	eventInfo.eia = void 0;
-}
-function getActionElement(actionInfo) {
-	return actionInfo[1];
-}
-function getIsReplay(eventInfo) {
-	return eventInfo.eirp;
-}
-function setIsReplay(eventInfo, replay) {
-	eventInfo.eirp = replay;
-}
-function getResolved(eventInfo) {
-	return eventInfo.eir;
-}
-function setResolved(eventInfo, resolved) {
-	eventInfo.eir = resolved;
-}
-function cloneEventInfo(eventInfo) {
-	return {
-		eventType: eventInfo.eventType,
-		event: eventInfo.event,
-		targetElement: eventInfo.targetElement,
-		eic: eventInfo.eic,
-		eia: eventInfo.eia,
-		timeStamp: eventInfo.timeStamp,
-		eirp: eventInfo.eirp,
-		eiack: eventInfo.eiack,
-		eir: eventInfo.eir
-	};
-}
-function createEventInfoFromParameters(eventType, event, targetElement, container, timestamp, action, isReplay, a11yClickKey) {
-	return {
-		eventType,
-		event,
-		targetElement,
-		eic: container,
-		timeStamp: timestamp,
-		eia: action,
-		eirp: isReplay,
-		eiack: a11yClickKey
-	};
-}
-var EventInfoWrapper = class EventInfoWrapper {
-	eventInfo;
-	constructor(eventInfo) {
-		this.eventInfo = eventInfo;
-	}
-	getEventType() {
-		return getEventType(this.eventInfo);
-	}
-	setEventType(eventType) {
-		setEventType(this.eventInfo, eventType);
-	}
-	getEvent() {
-		return getEvent(this.eventInfo);
-	}
-	setEvent(event) {
-		setEvent(this.eventInfo, event);
-	}
-	getTargetElement() {
-		return getTargetElement(this.eventInfo);
-	}
-	setTargetElement(targetElement) {
-		setTargetElement(this.eventInfo, targetElement);
-	}
-	getContainer() {
-		return getContainer(this.eventInfo);
-	}
-	setContainer(container) {
-		setContainer(this.eventInfo, container);
-	}
-	getTimestamp() {
-		return getTimestamp(this.eventInfo);
-	}
-	setTimestamp(timestamp) {
-		setTimestamp(this.eventInfo, timestamp);
-	}
-	getAction() {
-		const action = getAction(this.eventInfo);
-		if (!action) return void 0;
-		return {
-			name: action[0],
-			element: action[1]
-		};
-	}
-	setAction(action) {
-		if (!action) {
-			unsetAction(this.eventInfo);
-			return;
-		}
-		setAction(this.eventInfo, action.name, action.element);
-	}
-	getIsReplay() {
-		return getIsReplay(this.eventInfo);
-	}
-	setIsReplay(replay) {
-		setIsReplay(this.eventInfo, replay);
-	}
-	getResolved() {
-		return getResolved(this.eventInfo);
-	}
-	setResolved(resolved) {
-		setResolved(this.eventInfo, resolved);
-	}
-	clone() {
-		return new EventInfoWrapper(cloneEventInfo(this.eventInfo));
-	}
-};
-var EMPTY_ACTION_MAP = /* @__PURE__ */ Object.create(null);
-var REGEXP_SEMICOLON = /\s*;\s*/;
-var DEFAULT_EVENT_TYPE = EventType.CLICK;
-var ActionResolver = class {
-	a11yClickSupport = false;
-	clickModSupport = true;
-	syntheticMouseEventSupport;
-	updateEventInfoForA11yClick = void 0;
-	preventDefaultForA11yClick = void 0;
-	populateClickOnlyAction = void 0;
-	constructor({ syntheticMouseEventSupport = false, clickModSupport = true } = {}) {
-		this.syntheticMouseEventSupport = syntheticMouseEventSupport;
-		this.clickModSupport = clickModSupport;
-	}
-	resolveEventType(eventInfo) {
-		if (this.clickModSupport && getEventType(eventInfo) === EventType.CLICK && isModifiedClickEvent(getEvent(eventInfo))) setEventType(eventInfo, EventType.CLICKMOD);
-		else if (this.a11yClickSupport) this.updateEventInfoForA11yClick(eventInfo);
-	}
-	resolveAction(eventInfo) {
-		if (getResolved(eventInfo)) return;
-		this.populateAction(eventInfo, getTargetElement(eventInfo));
-		setResolved(eventInfo, true);
-	}
-	resolveParentAction(eventInfo) {
-		const action = getAction(eventInfo);
-		const actionElement = action && getActionElement(action);
-		unsetAction(eventInfo);
-		const parentNode = actionElement && this.getParentNode(actionElement);
-		if (!parentNode) return;
-		this.populateAction(eventInfo, parentNode);
-	}
-	populateAction(eventInfo, currentTarget) {
-		let actionElement = currentTarget;
-		while (actionElement && actionElement !== getContainer(eventInfo)) {
-			if (actionElement.nodeType === Node.ELEMENT_NODE) this.populateActionOnElement(actionElement, eventInfo);
-			if (getAction(eventInfo)) break;
-			actionElement = this.getParentNode(actionElement);
-		}
-		const action = getAction(eventInfo);
-		if (!action) return;
-		if (this.a11yClickSupport) this.preventDefaultForA11yClick(eventInfo);
-		if (this.syntheticMouseEventSupport) {
-			if (getEventType(eventInfo) === EventType.MOUSEENTER || getEventType(eventInfo) === EventType.MOUSELEAVE || getEventType(eventInfo) === EventType.POINTERENTER || getEventType(eventInfo) === EventType.POINTERLEAVE) {
-				if (isMouseSpecialEvent(getEvent(eventInfo), getEventType(eventInfo), getActionElement(action))) {
-					setEvent(eventInfo, createMouseSpecialEvent(getEvent(eventInfo), getActionElement(action)));
-					setTargetElement(eventInfo, getActionElement(action));
-				} else unsetAction(eventInfo);
-			}
-		}
-	}
-	getParentNode(element) {
-		const owner = element[Property.OWNER];
-		if (owner) return owner;
-		const parentNode = element.parentNode;
-		if (parentNode?.nodeName === "#document-fragment") return parentNode?.host ?? null;
-		return parentNode;
-	}
-	populateActionOnElement(actionElement, eventInfo) {
-		const actionMap = this.parseActions(actionElement);
-		const actionName = actionMap[getEventType(eventInfo)];
-		if (actionName !== void 0) setAction(eventInfo, actionName, actionElement);
-		if (this.a11yClickSupport) this.populateClickOnlyAction(actionElement, eventInfo, actionMap);
-	}
-	parseActions(actionElement) {
-		let actionMap = get(actionElement);
-		if (!actionMap) {
-			const jsactionAttribute = actionElement.getAttribute(Attribute$1.JSACTION);
-			if (!jsactionAttribute) {
-				actionMap = EMPTY_ACTION_MAP;
-				set(actionElement, actionMap);
-			} else {
-				actionMap = getParsed(jsactionAttribute);
-				if (!actionMap) {
-					actionMap = Object.create(null);
-					const values = jsactionAttribute.split(REGEXP_SEMICOLON);
-					for (let idx = 0; idx < values.length; idx++) {
-						const value = values[idx];
-						if (!value) continue;
-						const colon = value.indexOf(Char.EVENT_ACTION_SEPARATOR);
-						const hasColon = colon !== -1;
-						const type = hasColon ? value.substr(0, colon).trim() : DEFAULT_EVENT_TYPE;
-						const action = hasColon ? value.substr(colon + 1).trim() : value;
-						actionMap[type] = action;
-					}
-					setParsed(jsactionAttribute, actionMap);
-				}
-				set(actionElement, actionMap);
-			}
-		}
-		return actionMap;
-	}
-	addA11yClickSupport(updateEventInfoForA11yClick, preventDefaultForA11yClick, populateClickOnlyAction) {
-		this.a11yClickSupport = true;
-		this.updateEventInfoForA11yClick = updateEventInfoForA11yClick;
-		this.preventDefaultForA11yClick = preventDefaultForA11yClick;
-		this.populateClickOnlyAction = populateClickOnlyAction;
-	}
-};
+typeof navigator !== "undefined" && /Macintosh/.test(navigator.userAgent);
+EventType.CLICK;
 var Restriction;
 (function(Restriction) {
 	Restriction[Restriction["I_AM_THE_JSACTION_FRAMEWORK"] = 0] = "I_AM_THE_JSACTION_FRAMEWORK";
 })(Restriction || (Restriction = {}));
-var Dispatcher = class {
-	dispatchDelegate;
-	actionResolver;
-	eventReplayer;
-	eventReplayScheduled = false;
-	replayEventInfoWrappers = [];
-	constructor(dispatchDelegate, { actionResolver, eventReplayer } = {}) {
-		this.dispatchDelegate = dispatchDelegate;
-		this.actionResolver = actionResolver;
-		this.eventReplayer = eventReplayer;
-	}
-	dispatch(eventInfo) {
-		const eventInfoWrapper = new EventInfoWrapper(eventInfo);
-		this.actionResolver?.resolveEventType(eventInfo);
-		this.actionResolver?.resolveAction(eventInfo);
-		const action = eventInfoWrapper.getAction();
-		if (action && shouldPreventDefaultBeforeDispatching(action.element, eventInfoWrapper)) preventDefault(eventInfoWrapper.getEvent());
-		if (this.eventReplayer && eventInfoWrapper.getIsReplay()) {
-			this.scheduleEventInfoWrapperReplay(eventInfoWrapper);
-			return;
-		}
-		this.dispatchDelegate(eventInfoWrapper);
-	}
-	scheduleEventInfoWrapperReplay(eventInfoWrapper) {
-		this.replayEventInfoWrappers.push(eventInfoWrapper);
-		if (this.eventReplayScheduled) return;
-		this.eventReplayScheduled = true;
-		Promise.resolve().then(() => {
-			this.eventReplayScheduled = false;
-			this.eventReplayer(this.replayEventInfoWrappers);
-		});
-	}
-};
-function shouldPreventDefaultBeforeDispatching(actionElement, eventInfoWrapper) {
-	return actionElement.tagName === "A" && (eventInfoWrapper.getEventType() === EventType.CLICK || eventInfoWrapper.getEventType() === EventType.CLICKMOD);
-}
-var PROPAGATION_STOPPED_SYMBOL = /* @__PURE__ */ Symbol.for("propagationStopped");
-var EventPhase = { REPLAY: 101 };
-var PREVENT_DEFAULT_ERROR_MESSAGE_DETAILS = " Because event replay occurs after browser dispatch, `preventDefault` would have no effect. You can check whether an event is being replayed by accessing the event phase: `event.eventPhase === EventPhase.REPLAY`.";
-var PREVENT_DEFAULT_ERROR_MESSAGE = `\`preventDefault\` called during event replay.`;
-var COMPOSED_PATH_ERROR_MESSAGE_DETAILS = " Because event replay occurs after browser dispatch, `composedPath()` will be empty. Iterate parent nodes from `event.target` or `event.currentTarget` if you need to check elements in the event path.";
-var COMPOSED_PATH_ERROR_MESSAGE = `\`composedPath\` called during event replay.`;
-var EventDispatcher = class {
-	dispatchDelegate;
-	clickModSupport;
-	actionResolver;
-	dispatcher;
-	constructor(dispatchDelegate, clickModSupport = true) {
-		this.dispatchDelegate = dispatchDelegate;
-		this.clickModSupport = clickModSupport;
-		this.actionResolver = new ActionResolver({ clickModSupport });
-		this.dispatcher = new Dispatcher((eventInfoWrapper) => {
-			this.dispatchToDelegate(eventInfoWrapper);
-		}, { actionResolver: this.actionResolver });
-	}
-	dispatch(eventInfo) {
-		this.dispatcher.dispatch(eventInfo);
-	}
-	dispatchToDelegate(eventInfoWrapper) {
-		if (eventInfoWrapper.getIsReplay()) prepareEventForReplay(eventInfoWrapper);
-		prepareEventForBubbling(eventInfoWrapper);
-		while (eventInfoWrapper.getAction()) {
-			prepareEventForDispatch(eventInfoWrapper);
-			if (isCaptureEventType(eventInfoWrapper.getEventType()) && eventInfoWrapper.getAction().element !== eventInfoWrapper.getTargetElement()) return;
-			this.dispatchDelegate(eventInfoWrapper.getEvent(), eventInfoWrapper.getAction().name);
-			if (propagationStopped(eventInfoWrapper)) return;
-			this.actionResolver.resolveParentAction(eventInfoWrapper.eventInfo);
-		}
-	}
-};
-function prepareEventForBubbling(eventInfoWrapper) {
-	const event = eventInfoWrapper.getEvent();
-	const originalStopPropagation = eventInfoWrapper.getEvent().stopPropagation.bind(event);
-	const stopPropagation = () => {
-		event[PROPAGATION_STOPPED_SYMBOL] = true;
-		originalStopPropagation();
-	};
-	patchEventInstance(event, "stopPropagation", stopPropagation);
-	patchEventInstance(event, "stopImmediatePropagation", stopPropagation);
-}
-function propagationStopped(eventInfoWrapper) {
-	return !!eventInfoWrapper.getEvent()[PROPAGATION_STOPPED_SYMBOL];
-}
-function prepareEventForReplay(eventInfoWrapper) {
-	const event = eventInfoWrapper.getEvent();
-	const target = eventInfoWrapper.getTargetElement();
-	const originalPreventDefault = event.preventDefault.bind(event);
-	patchEventInstance(event, "target", target);
-	patchEventInstance(event, "eventPhase", EventPhase.REPLAY);
-	patchEventInstance(event, "preventDefault", () => {
-		originalPreventDefault();
-		throw new Error(PREVENT_DEFAULT_ERROR_MESSAGE + (ngDevMode ? PREVENT_DEFAULT_ERROR_MESSAGE_DETAILS : ""));
-	});
-	patchEventInstance(event, "composedPath", () => {
-		throw new Error(COMPOSED_PATH_ERROR_MESSAGE + (ngDevMode ? COMPOSED_PATH_ERROR_MESSAGE_DETAILS : ""));
-	});
-}
-function prepareEventForDispatch(eventInfoWrapper) {
-	const event = eventInfoWrapper.getEvent();
-	const currentTarget = eventInfoWrapper.getAction()?.element;
-	if (currentTarget) patchEventInstance(event, "currentTarget", currentTarget, { configurable: true });
-}
-function patchEventInstance(event, property, value, { configurable = false } = {}) {
-	Object.defineProperty(event, property, {
-		value,
-		configurable
-	});
-}
-function registerDispatcher$1(eventContract, dispatcher) {
-	eventContract.ecrd((eventInfo) => {
-		dispatcher.dispatch(eventInfo);
-	}, Restriction.I_AM_THE_JSACTION_FRAMEWORK);
-}
-function getQueuedEventInfos(earlyJsactionData) {
-	return earlyJsactionData?.q ?? [];
-}
-function removeAllEventListeners(earlyJsactionData) {
-	if (!earlyJsactionData) return;
-	removeEventListeners(earlyJsactionData.c, earlyJsactionData.et, earlyJsactionData.h);
-	removeEventListeners(earlyJsactionData.c, earlyJsactionData.etc, earlyJsactionData.h, true);
-}
-function removeEventListeners(container, eventTypes, earlyEventHandler, capture) {
-	for (let i = 0; i < eventTypes.length; i++) container.removeEventListener(eventTypes[i], earlyEventHandler, capture);
-}
-var MOUSE_SPECIAL_SUPPORT = false;
-var EventContract = class EventContract {
-	static MOUSE_SPECIAL_SUPPORT = MOUSE_SPECIAL_SUPPORT;
-	containerManager;
-	eventHandlers = {};
-	browserEventTypeToExtraEventTypes = {};
-	dispatcher = null;
-	queuedEventInfos = [];
-	constructor(containerManager) {
-		this.containerManager = containerManager;
-	}
-	handleEvent(eventType, event, container) {
-		const eventInfo = createEventInfoFromParameters(eventType, event, event.target, container, Date.now());
-		this.handleEventInfo(eventInfo);
-	}
-	handleEventInfo(eventInfo) {
-		if (!this.dispatcher) {
-			setIsReplay(eventInfo, true);
-			this.queuedEventInfos?.push(eventInfo);
-			return;
-		}
-		this.dispatcher(eventInfo);
-	}
-	addEvent(eventType, prefixedEventType, passive) {
-		if (eventType in this.eventHandlers || !this.containerManager) return;
-		if (!EventContract.MOUSE_SPECIAL_SUPPORT && MOUSE_SPECIAL_EVENT_TYPES.indexOf(eventType) >= 0) return;
-		const eventHandler = (eventType, event, container) => {
-			this.handleEvent(eventType, event, container);
-		};
-		this.eventHandlers[eventType] = eventHandler;
-		const browserEventType = getBrowserEventType(prefixedEventType || eventType);
-		if (browserEventType !== eventType) {
-			const eventTypes = this.browserEventTypeToExtraEventTypes[browserEventType] || [];
-			eventTypes.push(eventType);
-			this.browserEventTypeToExtraEventTypes[browserEventType] = eventTypes;
-		}
-		this.containerManager.addEventListener(browserEventType, (element) => {
-			return (event) => {
-				eventHandler(eventType, event, element);
-			};
-		}, passive);
-	}
-	replayEarlyEvents(earlyJsactionData = window._ejsa) {
-		if (!earlyJsactionData) return;
-		this.replayEarlyEventInfos(earlyJsactionData.q);
-		removeAllEventListeners(earlyJsactionData);
-		delete window._ejsa;
-	}
-	replayEarlyEventInfos(earlyEventInfos) {
-		for (let i = 0; i < earlyEventInfos.length; i++) {
-			const earlyEventInfo = earlyEventInfos[i];
-			const eventTypes = this.getEventTypesForBrowserEventType(earlyEventInfo.eventType);
-			for (let j = 0; j < eventTypes.length; j++) {
-				const eventInfo = cloneEventInfo(earlyEventInfo);
-				setEventType(eventInfo, eventTypes[j]);
-				this.handleEventInfo(eventInfo);
-			}
-		}
-	}
-	getEventTypesForBrowserEventType(browserEventType) {
-		const eventTypes = [];
-		if (this.eventHandlers[browserEventType]) eventTypes.push(browserEventType);
-		if (this.browserEventTypeToExtraEventTypes[browserEventType]) eventTypes.push(...this.browserEventTypeToExtraEventTypes[browserEventType]);
-		return eventTypes;
-	}
-	handler(eventType) {
-		return this.eventHandlers[eventType];
-	}
-	cleanUp() {
-		this.containerManager?.cleanUp();
-		this.containerManager = null;
-		this.eventHandlers = {};
-		this.browserEventTypeToExtraEventTypes = {};
-		this.dispatcher = null;
-		this.queuedEventInfos = [];
-	}
-	registerDispatcher(dispatcher, restriction) {
-		this.ecrd(dispatcher, restriction);
-	}
-	ecrd(dispatcher, restriction) {
-		this.dispatcher = dispatcher;
-		if (this.queuedEventInfos?.length) {
-			for (let i = 0; i < this.queuedEventInfos.length; i++) this.handleEventInfo(this.queuedEventInfos[i]);
-			this.queuedEventInfos = null;
-		}
-	}
-};
-function getAppScopedQueuedEventInfos(appId, dataContainer = window) {
-	return getQueuedEventInfos(dataContainer._ejsas?.[appId]);
-}
-function clearAppScopedEarlyEventContract(appId, dataContainer = window) {
-	if (!dataContainer._ejsas) return;
-	removeAllEventListeners(dataContainer._ejsas[appId]);
-	dataContainer._ejsas[appId] = void 0;
-}
 // node_modules/@angular/core/fesm2022/core.mjs
 /**
 * @license Angular v22.3.4
@@ -21564,91 +19678,16 @@ var REQUEST_CONTEXT = new InjectionToken(typeof ngDevMode === "undefined" || ngD
 	providedIn: "platform",
 	factory: () => null
 });
-var appsWithEventReplay = /* @__PURE__ */ new WeakSet();
-var EAGER_CONTENT_LISTENERS_KEY = "";
-function shouldEnableEventReplay(injector) {
-	return injector.get(IS_EVENT_REPLAY_ENABLED, false);
-}
 function withEventReplay() {
-	const providers = [{
+	return [{
 		provide: IS_EVENT_REPLAY_ENABLED,
 		useFactory: () => {
 			let isEnabled = true;
-			{
-				const appId = inject(APP_ID);
-				isEnabled = !!window._ejsas?.[appId];
-			}
-			if (isEnabled) performanceMarkFeature("NgEventReplay");
+			performanceMarkFeature("NgEventReplay");
 			return isEnabled;
 		}
 	}];
-	providers.push({
-		provide: ENVIRONMENT_INITIALIZER,
-		useValue: () => {
-			const appRef = inject(ApplicationRef);
-			const { injector } = appRef;
-			if (!appsWithEventReplay.has(appRef)) {
-				const jsActionMap = inject(JSACTION_BLOCK_ELEMENT_MAP);
-				if (shouldEnableEventReplay(injector)) {
-					enableStashEventListenerImpl();
-					const clearStashFn = setStashFn(injector.get(APP_ID), (rEl, eventName, listenerFn) => {
-						if (rEl.nodeType !== Node.ELEMENT_NODE || !rEl.hasAttribute(Attribute$1.JSACTION)) return;
-						sharedStashFunction(rEl, eventName, listenerFn);
-						sharedMapFunction(rEl, jsActionMap);
-					});
-					appRef.onDestroy(clearStashFn);
-				}
-			}
-		},
-		multi: true
-	}, {
-		provide: APP_BOOTSTRAP_LISTENER,
-		useFactory: () => {
-			const appRef = inject(ApplicationRef);
-			const { injector } = appRef;
-			return () => {
-				if (!shouldEnableEventReplay(injector) || appsWithEventReplay.has(appRef)) return;
-				appsWithEventReplay.add(appRef);
-				const appId = injector.get(APP_ID);
-				appRef.onDestroy(() => {
-					appsWithEventReplay.delete(appRef);
-					clearAppScopedEarlyEventContract(appId);
-				});
-				appRef.whenStable().then(() => {
-					if (appRef.destroyed) return;
-					const eventContractDetails = injector.get(JSACTION_EVENT_CONTRACT);
-					if (!initEventReplay(eventContractDetails, injector)) return;
-					const jsActionMap = injector.get(JSACTION_BLOCK_ELEMENT_MAP);
-					jsActionMap.get(EAGER_CONTENT_LISTENERS_KEY)?.forEach(removeListeners);
-					jsActionMap.delete(EAGER_CONTENT_LISTENERS_KEY);
-					const eventContract = eventContractDetails.instance;
-					if (isIncrementalHydrationEnabled(injector)) appRef.onDestroy(() => eventContract.cleanUp());
-					else eventContract.cleanUp();
-				});
-			};
-		},
-		multi: true
-	});
-	return providers;
 }
-var initEventReplay = (eventDelegation, injector) => {
-	const appId = injector.get(APP_ID);
-	const earlyJsactionData = window._ejsas?.[appId];
-	if (!earlyJsactionData) {
-		console.warn(formatRuntimeError(511, ngDevMode && `Event replay was skipped for APP_ID "${appId}". Another application on this page already consumed the early event contract for this APP_ID. APP_ID must be unique per application when multiple Angular applications share a page.`));
-		return false;
-	}
-	const eventContract = eventDelegation.instance = new EventContract(new EventContractContainer(earlyJsactionData.c));
-	for (const et of earlyJsactionData.et) eventContract.addEvent(et);
-	for (const et of earlyJsactionData.etc) eventContract.addEvent(et);
-	const eventInfos = getAppScopedQueuedEventInfos(appId);
-	eventContract.replayEarlyEventInfos(eventInfos);
-	clearAppScopedEarlyEventContract(appId);
-	registerDispatcher$1(eventContract, new EventDispatcher((event) => {
-		invokeRegisteredReplayListeners(injector, event, event.currentTarget);
-	}));
-	return true;
-};
 function collectDomEventsInfo(tView, lView, eventTypesToReplay) {
 	const domEventsInfo = /* @__PURE__ */ new Map();
 	const lCleanup = lView[7];
@@ -21671,51 +19710,7 @@ function collectDomEventsInfo(tView, lView, eventTypesToReplay) {
 	}
 	return domEventsInfo;
 }
-function invokeRegisteredReplayListeners(injector, event, currentTarget) {
-	const blockName = (currentTarget && currentTarget.getAttribute("ngb")) ?? "";
-	if (/d\d+/.test(blockName)) hydrateAndInvokeBlockListeners(blockName, injector, event, currentTarget);
-	else if (event.eventPhase === EventPhase.REPLAY) invokeListeners(event, currentTarget);
-}
-function hydrateAndInvokeBlockListeners(blockName, injector, event, currentTarget) {
-	const queue = injector.get(EVENT_REPLAY_QUEUE);
-	queue.push({
-		event,
-		currentTarget
-	});
-	triggerHydrationFromBlockName(injector, blockName, createReplayQueuedBlockEventsFn(queue));
-}
-function createReplayQueuedBlockEventsFn(queue) {
-	return (hydratedBlocks) => {
-		const hydrated = new Set(hydratedBlocks);
-		const newQueue = [];
-		for (let { event, currentTarget } of queue) {
-			const blockName = currentTarget.getAttribute("ngb");
-			if (hydrated.has(blockName)) invokeListeners(event, currentTarget);
-			else newQueue.push({
-				event,
-				currentTarget
-			});
-		}
-		queue.length = 0;
-		queue.push(...newQueue);
-	};
-}
-var isHydrationSupportEnabled = false;
 var isI18nHydrationRuntimeSupportEnabled = false;
-var APPLICATION_IS_STABLE_TIMEOUT = 1e4;
-function enableHydrationRuntimeSupport() {
-	if (!isHydrationSupportEnabled) {
-		isHydrationSupportEnabled = true;
-		enableRetrieveHydrationInfoImpl();
-		enableLocateOrCreateElementNodeImpl();
-		enableLocateOrCreateTextNodeImpl();
-		enableLocateOrCreateElementContainerNodeImpl();
-		enableLocateOrCreateContainerAnchorImpl();
-		enableLocateOrCreateContainerRefImpl();
-		enableFindMatchingDehydratedViewImpl();
-		enableApplyRootElementTransformImpl();
-	}
-}
 function enableI18nHydrationRuntimeSupport() {
 	if (!isI18nHydrationRuntimeSupportEnabled) {
 		isI18nHydrationRuntimeSupportEnabled = true;
@@ -21724,80 +19719,22 @@ function enableI18nHydrationRuntimeSupport() {
 		enableClaimDehydratedIcuCaseImpl();
 	}
 }
-function printHydrationStats(injector) {
-	const console = injector.get(Console);
-	const message = `Angular hydrated ${ngDevMode.hydratedComponents} component(s) and ${ngDevMode.hydratedNodes} node(s), ${ngDevMode.componentsSkippedHydration} component(s) were skipped. ` + (isIncrementalHydrationEnabled(injector) ? `${ngDevMode.deferBlocksWithIncrementalHydration} defer block(s) were configured to use incremental hydration. ` : "") + `Learn more at ${DOC_PAGE_BASE_URL}/guide/hydration.`;
-	console.log(message);
-}
-function whenStableWithTimeout(appRef) {
-	const whenStablePromise = appRef.whenStable();
-	if (typeof ngDevMode !== "undefined" && ngDevMode) {
-		const timeoutTime = APPLICATION_IS_STABLE_TIMEOUT;
-		const console = appRef.injector.get(Console);
-		const timeoutId = appRef.injector.get(NgZone).runOutsideAngular(() => {
-			return setTimeout(() => logWarningOnStableTimedout(timeoutTime, console), timeoutTime);
-		});
-		whenStablePromise.finally(() => clearTimeout(timeoutId));
-	}
-	return whenStablePromise;
-}
 var CLIENT_RENDER_MODE_FLAG = "ngcm";
-function isClientRenderModeEnabled(doc) {
-	return doc.body.hasAttribute(CLIENT_RENDER_MODE_FLAG);
-}
 function withDomHydration() {
-	const providers = [{
+	return makeEnvironmentProviders([{
 		provide: IS_HYDRATION_DOM_REUSE_ENABLED,
 		useFactory: () => {
 			let isEnabled = true;
-			isEnabled = !!inject(TransferState, { optional: true })?.get(NGH_DATA_KEY, null);
-			if (isEnabled) performanceMarkFeature("NgHydration");
+			performanceMarkFeature("NgHydration");
 			return isEnabled;
 		}
 	}, {
 		provide: ENVIRONMENT_INITIALIZER,
 		useValue: () => {
 			setIsI18nHydrationSupportEnabled(false);
-			const doc = inject(DOCUMENT$1);
-			if (inject(IS_HYDRATION_DOM_REUSE_ENABLED)) {
-				verifySsrContentsIntegrity(doc);
-				enableHydrationRuntimeSupport();
-			} else if (typeof ngDevMode !== "undefined" && ngDevMode && !inject(IS_TESTING) && !isClientRenderModeEnabled(doc)) {
-				const console = inject(Console);
-				const message = formatRuntimeError(-505, "Angular hydration was requested on the client, but there was no serialized information present in the server response, thus hydration was not enabled. Make sure the `provideClientHydration()` is included into the list of providers in the server part of the application configuration.");
-				console.warn(message);
-			}
 		},
 		multi: true
-	}];
-	providers.push({
-		provide: PRESERVE_HOST_CONTENT,
-		useFactory: () => {
-			return inject(IS_HYDRATION_DOM_REUSE_ENABLED);
-		}
-	}, {
-		provide: APP_BOOTSTRAP_LISTENER,
-		useFactory: () => {
-			const scheduler = inject(ChangeDetectionScheduler);
-			if (inject(IS_HYDRATION_DOM_REUSE_ENABLED)) {
-				const appRef = inject(ApplicationRef);
-				return () => {
-					whenStableWithTimeout(appRef).then(() => {
-						if (appRef.destroyed) return;
-						cleanupDehydratedViews(appRef);
-						if (typeof ngDevMode !== "undefined" && ngDevMode) {
-							countBlocksSkippedByHydration(appRef.injector);
-							printHydrationStats(appRef.injector);
-						}
-						scheduler.notify(7);
-					});
-				};
-			}
-			return () => {};
-		},
-		multi: true
-	});
-	return makeEnvironmentProviders(providers);
+	}]);
 }
 function withI18nSupport() {
 	return [{
@@ -21816,7 +19753,7 @@ function withI18nSupport() {
 	}];
 }
 function withIncrementalHydration() {
-	const providers = [
+	return [
 		withEventReplay(),
 		{
 			provide: IS_INCREMENTAL_HYDRATION_ENABLED,
@@ -21827,32 +19764,6 @@ function withIncrementalHydration() {
 			useFactory: createDehydratedBlockRegistry
 		}
 	];
-	providers.push({
-		provide: INCREMENTAL_HYDRATION_BOOTSTRAP,
-		useFactory: () => ({
-			requested: false,
-			activated: false,
-			injector: inject(Injector),
-			document: inject(DOCUMENT$1)
-		})
-	}, {
-		provide: APP_BOOTSTRAP_LISTENER,
-		useFactory: () => {
-			const state = inject(INCREMENTAL_HYDRATION_BOOTSTRAP);
-			return () => {
-				if (!state.requested) {
-					state.requested = true;
-					runIncrementalHydrationBootstrap(state);
-				}
-			};
-		},
-		multi: true
-	});
-	return providers;
-}
-function logWarningOnStableTimedout(time, console) {
-	const message = `Angular hydration expected the ApplicationRef.isStable() to emit \`true\`, but it didn't happen within ${time}ms. Angular hydration logic depends on the application becoming stable as a signal to complete hydration process.`;
-	console.warn(formatRuntimeError(-506, message));
 }
 var STABILITY_WARNING_THRESHOLD = 9e3;
 var DebugTaskTrackerImpl = class {
@@ -22644,7 +20555,7 @@ function getNgZoneOptions(options) {
 	};
 }
 var ZoneStablePendingTask = class ZoneStablePendingTask {
-	subscription = new Subscription();
+	subscription = new import_cjs.Subscription();
 	initialized = false;
 	zone = inject(NgZone);
 	pendingTasks = inject(PendingTasksInternal);
@@ -22688,31 +20599,13 @@ function compileNgModuleFactory(injector, options, moduleType) {
 	const moduleFactory = new NgModuleFactory(moduleType);
 	return Promise.resolve(moduleFactory);
 }
-var SCAN_DELAY = 200;
 var OVERSIZED_IMAGE_TOLERANCE = 1200;
 var ImagePerformanceWarning = class ImagePerformanceWarning {
 	window = null;
 	observer = null;
 	options = inject(IMAGE_CONFIG);
 	lcpImageUrl;
-	start() {
-		if (typeof PerformanceObserver === "undefined" || this.options?.disableImageSizeWarning && this.options?.disableImageLazyLoadWarning) return;
-		this.observer = this.initPerformanceObserver();
-		const doc = getDocument();
-		const win = doc.defaultView;
-		if (win) {
-			this.window = win;
-			const waitToScan = () => {
-				setTimeout(this.scanImages.bind(this), SCAN_DELAY);
-			};
-			const setup = () => {
-				if (doc.readyState === "complete") waitToScan();
-				else this.window?.addEventListener("load", waitToScan, { once: true });
-			};
-			if (typeof Zone !== "undefined") Zone.root.run(() => setup());
-			else setup();
-		}
-	}
+	start() {}
 	ngOnDestroy() {
 		this.observer?.disconnect();
 	}
@@ -22897,7 +20790,7 @@ var PlatformRef = class PlatformRef {
 			provideZonelessChangeDetectionInternal(),
 			...options?.applicationProviders ?? [],
 			errorHandlerEnvironmentInitializer,
-			...typeof ngDevMode === "undefined" || ngDevMode || false ? [validAppIdInitializer] : []
+			...[validAppIdInitializer]
 		];
 		const moduleRef = createNgModuleRefWithProviders(moduleFactory.moduleType, this.injector, allAppProviders);
 		setModuleBootstrapImpl();
@@ -23183,7 +21076,7 @@ function createPlatform(injector) {
 	publishDefaultGlobalUtils();
 	publishSignalConfiguration();
 	if (typeof ngDevMode !== "undefined" && ngDevMode) _unregisterAiTools = registerAiTools();
-	_platformInjector = injector;
+	_platformInjector = null;
 	const platform = injector.get(PlatformRef);
 	runPlatformInitializers(injector);
 	return platform;
@@ -23204,7 +21097,7 @@ function createPlatformFactory(parentPlatformFactory, name, providers = []) {
 			];
 			platform = parentPlatformFactory?.(platformProviders) ?? createPlatform(createPlatformInjector(platformProviders, desc));
 		}
-		return assertPlatform(marker);
+		return platform;
 	};
 }
 function createPlatformInjector(providers = [], name) {
@@ -23230,7 +21123,7 @@ function assertPlatform(requiredToken) {
 	return platform;
 }
 function getPlatform() {
-	return _platformInjector?.get(PlatformRef) ?? null;
+	return null;
 }
 function destroyPlatform() {
 	if (typeof ngDevMode !== "undefined" && ngDevMode) {
@@ -23244,7 +21137,6 @@ function createOrReusePlatformInjector(providers = []) {
 	publishDefaultGlobalUtils();
 	if (typeof ngDevMode !== "undefined" && ngDevMode) _unregisterAiTools = registerAiTools();
 	const injector = createPlatformInjector(providers);
-	_platformInjector = injector;
 	publishSignalConfiguration();
 	runPlatformInitializers(injector);
 	return injector;
@@ -23265,6 +21157,7 @@ function runPlatformInitializers(injector) {
 function internalCreateApplication(config) {
 	const { rootComponent, appProviders, platformProviders, platformRef } = config;
 	profiler(ProfilerEvent.BootstrapApplicationStart);
+	if (!platformRef) throw new RuntimeError(-401, ngDevMode && "Missing Platform: This may be due to using `bootstrapApplication` on the server without passing a `BootstrapContext`. Please make sure that `bootstrapApplication` is called with a `context` argument.");
 	try {
 		const platformInjector = platformRef?.injector ?? createOrReusePlatformInjector(platformProviders);
 		if ((typeof ngDevMode === "undefined" || ngDevMode) && rootComponent !== void 0) assertStandaloneComponentType(rootComponent);
@@ -23272,7 +21165,7 @@ function internalCreateApplication(config) {
 			providers: [
 				provideZonelessChangeDetectionInternal(),
 				errorHandlerEnvironmentInitializer,
-				...typeof ngDevMode === "undefined" || ngDevMode || false ? [validAppIdInitializer] : [],
+				...[validAppIdInitializer],
 				...appProviders || []
 			],
 			parent: platformInjector,
@@ -23662,139 +21555,10 @@ function getCurrentClosestComponentInstance(predicate) {
 	}
 	return null;
 }
-var NOT_SET = /* @__PURE__ */ Symbol("NOT_SET");
-var EMPTY_CLEANUP_SET = /* @__PURE__ */ new Set();
-var AFTER_RENDER_PHASE_EFFECT_NODE = /* @__PURE__ */ (() => ({
-	...SIGNAL_NODE,
-	kind: "afterRenderEffectPhase",
-	consumerIsAlwaysLive: true,
-	consumerAllowSignalWrites: true,
-	value: NOT_SET,
-	cleanup: null,
-	consumerMarkedDirty() {
-		if (this.sequence.impl.executing) {
-			if (this.sequence.lastPhase === null || this.sequence.lastPhase < this.phase) return;
-			this.sequence.erroredOrDestroyed = true;
-		}
-		this.sequence.scheduler.notify(7);
-	},
-	phaseFn(previousValue) {
-		this.sequence.lastPhase = this.phase;
-		if (!this.dirty) return this.signal;
-		this.dirty = false;
-		if (this.value !== NOT_SET && !consumerPollProducersForChange(this)) return this.signal;
-		try {
-			for (const cleanupFn of this.cleanup ?? EMPTY_CLEANUP_SET) cleanupFn();
-		} finally {
-			this.cleanup?.clear();
-		}
-		const args = [];
-		if (previousValue !== void 0) args.push(previousValue);
-		args.push(this.registerCleanupFn);
-		const prevConsumer = consumerBeforeComputation(this);
-		let newValue;
-		try {
-			newValue = this.userFn.apply(null, args);
-		} finally {
-			consumerAfterComputation(this, prevConsumer);
-		}
-		if (this.value === NOT_SET || !this.equal(this.value, newValue)) {
-			this.value = newValue;
-			this.version++;
-		}
-		return this.signal;
-	}
-}))();
-var AfterRenderEffectSequence = class extends AfterRenderSequence {
-	scheduler;
-	lastPhase = null;
-	nodes = [
-		void 0,
-		void 0,
-		void 0,
-		void 0
-	];
-	onDestroyFns = null;
-	constructor(impl, effectHooks, view, scheduler, injector, snapshot = null, debugName) {
-		super(impl, [
-			void 0,
-			void 0,
-			void 0,
-			void 0
-		], view, false, injector.get(DestroyRef), snapshot);
-		this.scheduler = scheduler;
-		for (const phase of AFTER_RENDER_PHASES) {
-			const effectHook = effectHooks[phase];
-			if (effectHook === void 0) continue;
-			const node = Object.create(AFTER_RENDER_PHASE_EFFECT_NODE);
-			node.sequence = this;
-			node.phase = phase;
-			node.userFn = effectHook;
-			node.dirty = true;
-			node.signal = () => {
-				producerAccessed(node);
-				return node.value;
-			};
-			node.signal[SIGNAL] = node;
-			node.registerCleanupFn = (fn) => (node.cleanup ??= /* @__PURE__ */ new Set()).add(fn);
-			this.nodes[phase] = node;
-			this.hooks[phase] = (value) => node.phaseFn(value);
-			if (ngDevMode) setupDebugInfo(node, injector, debugName);
-		}
-	}
-	afterRun() {
-		super.afterRun();
-		this.lastPhase = null;
-	}
-	destroy() {
-		if (this.onDestroyFns !== null) for (const fn of this.onDestroyFns) fn();
-		super.destroy();
-		for (const node of this.nodes) if (node) try {
-			for (const fn of node.cleanup ?? EMPTY_CLEANUP_SET) fn();
-		} finally {
-			consumerDestroy(node);
-		}
-	}
-};
 function afterRenderEffect(callbackOrSpec, options) {
 	ngDevMode && assertNotInReactiveContext(afterRenderEffect, "Call `afterRenderEffect` outside of a reactive context. For example, create the render effect inside the component constructor`.");
 	if (ngDevMode && !options?.injector) assertInInjectionContext(afterRenderEffect);
-	const injector = options?.injector ?? inject(Injector);
-	const scheduler = injector.get(ChangeDetectionScheduler);
-	const manager = injector.get(AfterRenderManager);
-	const tracing = injector.get(TracingService, null, { optional: true });
-	manager.impl ??= injector.get(AfterRenderImpl);
-	let spec = callbackOrSpec;
-	if (typeof spec === "function") spec = { mixedReadWrite: callbackOrSpec };
-	const viewContext = injector.get(ViewContext, null, { optional: true });
-	const sequence = new AfterRenderEffectSequence(manager.impl, [
-		spec.earlyRead,
-		spec.write,
-		spec.mixedReadWrite,
-		spec.read
-	], viewContext?.view, scheduler, injector, tracing?.snapshot(null), ngDevMode ? options?.debugName : void 0);
-	manager.impl.register(sequence);
-	return sequence;
-}
-function setupDebugInfo(node, injector, debugName) {
-	node.debugName = `${debugName || "afterRenderEffect"} - ${phaseDebugName(node.phase)} phase`;
-	const prevInjectorProfilerContext = setInjectorProfilerContext({
-		injector,
-		token: null
-	});
-	try {
-		emitAfterRenderEffectPhaseCreatedEvent(node);
-	} finally {
-		setInjectorProfilerContext(prevInjectorProfilerContext);
-	}
-}
-function phaseDebugName(phase) {
-	switch (phase) {
-		case 0: return "EarlyRead";
-		case 1: return "Write";
-		case 2: return "MixedReadWrite";
-		case 3: return "Read";
-	}
+	return NOOP_AFTER_RENDER_REF;
 }
 function ɵɵngDeclareDirective(decl) {
 	return getCompilerFacade({
@@ -24053,36 +21817,10 @@ function isDevMode() {
 function enableProdMode() {
 	if (typeof ngDevMode === "undefined" || ngDevMode) _global["ngDevMode"] = false;
 }
-async function declareExperimentalWebMcpTool(tool, injector) {
-	const modelContext = globalThis.document.modelContext ?? globalThis.navigator.modelContext;
-	if (!modelContext || typeof modelContext.registerTool !== "function") return;
-	if (typeof ngDevMode !== "undefined" && ngDevMode) {
-		if (!injector) assertInInjectionContext(declareExperimentalWebMcpTool);
-	}
-	const currentInjector = injector ?? inject(Injector);
-	const destroyRef = currentInjector.get(DestroyRef);
-	const abortCtrl = new AbortController();
-	const wrappedTool = {
-		...tool,
-		execute: (args, client) => {
-			const signal = client?.signal ? AbortSignal.any([abortCtrl.signal, client.signal]) : abortCtrl.signal;
-			return runInInjectionContext(currentInjector, () => tool.execute(args, {
-				...client,
-				signal
-			}));
-		}
-	};
-	destroyRef.onDestroy(() => void abortCtrl.abort());
-	try {
-		await modelContext.registerTool(wrappedTool, { signal: abortCtrl.signal });
-	} catch (error) {
-		if (error instanceof DOMException && error.name === "AbortError") return;
-		throw error;
-	}
-}
+async function declareExperimentalWebMcpTool(tool, injector) {}
 function provideExperimentalWebMcpTools(tools) {
 	return makeEnvironmentProviders([provideEnvironmentInitializer(() => {
 		for (const tool of tools) declareExperimentalWebMcpTool(tool);
 	})]);
 }
-export { isDevMode as $, ɵɵdeferPrefetchOnInteraction as $a, Version as $c, unregisterAllLocaleData as $i, noop$1 as $l, Output as $n, ɵɵinvalidFactory as $o, findLocaleData as $r, ɵɵtextInterpolate3 as $s, AfterRenderManager as $t, contentChild as A, ɵɵcontentQuerySignal as Aa, INTERNAL_APPLICATION_ERROR_HANDLER as Ac, provideNgReflectAttributes as Ai, stringify as Al, HydrationStatus as An, ɵɵgetComponentDepsFactory as Ao, _sanitizeUrl as Ar, ɵɵreplaceMetadata as As, ɵɵngDeclareInjector as At, destroyPlatform as B, ɵɵdeferHydrateOnInteraction as Ba, NG_PROV_DEF as Bc, resetIncrementalHydrationRuntimeForTests as Bi, ɵɵnamespaceMathML as Bl, LOCALE_ID as Bn, ɵɵi18nStart as Bo, bypassSanitizationTrustUrl as Br, ɵɵsetComponentScope as Bs, computed as Bt, ViewChildren as C, ɵɵclassMap as Ca, EnvironmentInjector as Cc, markForRefresh as Ci, provideBrowserGlobalErrorListeners as Cl, DeferBlockState as Cn, ɵɵelementEnd as Co, TracingService as Cr, ɵɵqueryRefresh as Cs, ɵassertType as Ct, assertPlatform as D, ɵɵconditionalBranchCreate as Da, IMAGE_CONFIG_DEFAULTS as Dc, performanceMarkFeature as Di, setInjectorProfilerContext as Dl, Host as Dn, ɵɵforeignContent as Do, ViewEncapsulation$1 as Dr, ɵɵrepeaterCreate as Ds, ɵɵngDeclareDirective as Dt, annotateForHydration as E, ɵɵconditional as Ea, IMAGE_CONFIG as Ec, patchComponentDefWithScope as Ei, runInInjectionContext as El, ElementRef as En, ɵɵforeignComponent as Eo, ViewContainerRef as Er, ɵɵrepeater as Es, ɵɵngDeclareComponent as Et, createPlatformFactory as F, ɵɵdeferEnableTimerScheduling as Fa, NG_DIR_DEF as Fc, registerLocaleData as Fi, ɵɵdisableBindings as Fl, Injectable as Fn, ɵɵi18nApply as Fo, asNativeElements as Fr, ɵɵsanitizeResourceUrl as Fs, OutputEmitterRef as Ft, getModuleFactory as G, ɵɵdeferOnIdle as Ga, PROVIDED_ZONELESS as Gc, setClassMetadata as Gi, BehaviorSubject as Gl, NO_CHANGE as Gn, ɵɵinterpolate3 as Go, compileNgModuleDefs as Gr, ɵɵsyntheticHostListener as Gs, resource as Gt, enableProdMode as H, ɵɵdeferHydrateOnViewport as Ha, NoopNgZone as Hc, resolveComponentResources as Hi, ɵɵresetView as Hl, MAX_ANIMATION_TIMEOUT as Hn, ɵɵinterpolate as Ho, compileComponent as Hr, ɵɵstoreLet as Hs, getOutputDestroyRef as Ht, debounced as I, ɵɵdeferHydrateNever as Ia, NG_ELEMENT_ID as Ic, registerNgModuleType as Ii, ɵɵenableBindings as Il, Input as In, ɵɵi18nAttributes as Io, bypassSanitizationTrustHtml as Ir, ɵɵsanitizeScript as Is, ResourceDependencyError as It, injectAsync as J, ɵɵdeferOnTimer as Ja, R3Injector as Jc, setTestabilityGetter as Ji, operate as Jl, NgModuleFactory as Jn, ɵɵinterpolate6 as Jo, createNgModule as Jr, ɵɵtemplateRefExtractor as Js, ANIMATIONS_DISABLED as Jt, getNgModuleById as K, ɵɵdeferOnImmediate as Ka, PendingTasks as Kc, setClassMetadataAsync as Ki, Subject as Kl, NO_ERRORS_SCHEMA as Kn, ɵɵinterpolate4 as Ko, compilePipe as Kr, ɵɵsyntheticHostProperty as Ks, setInParamsFunction as Kt, declareExperimentalWebMcpTool as L, ɵɵdeferHydrateOnHover as La, NG_INJ_DEF as Lc, renderDeferBlockState as Li, ɵɵinject as Ll, JSACTION_BLOCK_ELEMENT_MAP as Ln, ɵɵi18nEnd as Lo, bypassSanitizationTrustResourceUrl as Lr, ɵɵsanitizeStyle as Ls, ResourceImpl as Lt, createComponent as M, ɵɵcontrolCreate as Ma, InjectionToken as Mc, provideZonelessChangeDetectionInternal as Mi, ɵunwrapWritableSignal as Ml, IS_HYDRATION_DOM_REUSE_ENABLED as Mn, ɵɵgetInheritedFactory as Mo, afterNextRender as Mr, ɵɵresolveDocument as Ms, ɵɵngDeclarePipe as Mt, createOrReusePlatformInjector as N, ɵɵdeclareLet as Na, Injector as Nc, publishNonCoreGlobalUtil as Ni, ɵɵdefineInjectable as Nl, IS_INCREMENTAL_HYDRATION_ENABLED as Nn, ɵɵgetReplaceMetadataURL as No, allLeavingAnimations as Nr, ɵɵresolveWindow as Ns, ɵɵngDeclareService as Nt, booleanAttribute as O, ɵɵconditionalCreate as Oa, INJECTOR$1 as Oc, provideAppInitializer as Oi, signal as Ol, HostBinding as On, ɵɵforeignContentFn as Oo, ViewRef$1 as Or, ɵɵrepeaterTrackByIdentity as Os, ɵɵngDeclareFactory as Ot, createPlatform as P, ɵɵdefer as Pa, NG_COMP_DEF as Pc, readHydrationInfo as Pi, ɵɵdefineInjector as Pl, Inject as Pn, ɵɵi18n as Po, allowSanitizationBypassAndThrow as Pr, ɵɵsanitizeHtml as Ps, CACHE_ACTIVE as Pt, internalProvideZoneChangeDetection as Q, ɵɵdeferPrefetchOnImmediate as Qa, VERSION as Qc, twoWayBinding as Qi, observable as Ql, Optional as Qn, ɵɵinvalid as Qo, enableProfiling$1 as Qr, ɵɵtextInterpolate2 as Qs, AcxViewEncapsulation as Qt, defaultIterableDiffers as R, ɵɵdeferHydrateOnIdle as Ra, NG_MOD_DEF as Rc, resetCompiledComponents as Ri, ɵɵinvalidFactoryDep as Rl, JSACTION_EVENT_CONTRACT as Rn, ɵɵi18nExp as Ro, bypassSanitizationTrustScript as Rr, ɵɵsanitizeUrl as Rs, ResourceParamsStatus as Rt, ViewChild as S, ɵɵboundaryUpdate as Sa, EffectScheduler as Sc, isViewDirty as Si, promiseWithResolvers as Sl, DeferBlockBehavior as Sn, ɵɵelementContainerStart as So, TracingAction as Sr, ɵɵqueryAdvance as Ss, ɵINPUT_SIGNAL_BRAND_WRITE_TYPE as St, afterRenderEffect as T, ɵɵcomponentInstance as Ta, EventEmitter as Tc, outputBinding as Ti, resolveForwardRef as Tl, EVENT_REPLAY_QUEUE as Tn, ɵɵenableIncrementalHydrationRuntime as To, USE_PENDING_TASKS as Tr, ɵɵreference as Ts, ɵɵngDeclareClassMetadataAsync as Tt, enableProfiling as U, ɵɵdeferHydrateWhen as Ua, PLATFORM_ID as Uc, restoreComponentResolutionQueue as Ui, ɵɵrestoreView as Ul, MissingTranslationStrategy as Un, ɵɵinterpolate1 as Uo, compileDirective as Ur, ɵɵstyleMap as Us, isInParamsFunction as Ut, disableProfiling as V, ɵɵdeferHydrateOnTimer as Va, NgZone as Vc, resetJitOptions as Vi, ɵɵnamespaceSVG as Vl, LocaleDataIndex as Vn, ɵɵinjectAttribute as Vo, clearResolutionOfComponentResourcesQueue as Vr, ɵɵsetNgModuleScope as Vs, encapsulateResourceError as Vt, getCurrentClosestComponentInstance as W, ɵɵdeferOnHover as Wa, PLATFORM_INITIALIZER as Wc, setAllowDuplicateNgModuleIdsForTest as Wi, map as Wl, NOT_FOUND_CHECK_ONLY_ELEMENT_INJECTOR as Wn, ɵɵinterpolate2 as Wo, compileNgModule as Wr, ɵɵstyleProp as Ws, linkedSignal as Wt, input as X, ɵɵdeferPrefetchOnHover as Xa, SecurityContext as Xc, transitiveScopesFor as Xi, pipe as Xl, NgModuleRef as Xn, ɵɵinterpolate8 as Xo, describeDomNode as Xr, ɵɵtextInterpolate as Xs, APP_INITIALIZER as Xt, injectChangeDetectorRef as Y, ɵɵdeferOnViewport as Ya, RuntimeError as Yc, stringifyCSSSelectorList as Yi, Observable as Yl, NgModuleFactory$1 as Yn, ɵɵinterpolate7 as Yo, depsTracker as Yr, ɵɵtext as Ys, APP_BOOTSTRAP_LISTENER as Yt, internalCreateApplication as Z, ɵɵdeferPrefetchOnIdle as Za, TransferState as Zc, triggerResourceLoading as Zi, identity as Zl, NgModuleRef$1 as Zn, ɵɵinterpolateV as Zo, devModeEqual as Zr, ɵɵtextInterpolate1 as Zs, AcxChangeDetectionStrategy as Zt, PlatformRef as _, ɵɵariaProperty as _a, CSP_NONCE as _c, inputBinding as _i, isSignal as _l, DEFER_BLOCK_DEPENDENCY_INTERCEPTOR as _n, ɵɵdomProperty as _o, TRANSLATIONS_FORMAT as _r, ɵɵpureFunction5 as _s, viewChildren as _t, ContentChildren as a, ɵsetUnknownPropertyStrictMode as aa, ɵɵtextInterpolateV as ac, getDebugNode as ai, convertToBitFlags as al, ChangeDetectionStrategy as an, ɵɵdefineDirective as ao, RendererFactory2 as ar, ɵɵpipeBind2 as as, output as at, setCurrentInjector as au, REQUEST_CONTEXT as b, ɵɵattribute as ba, DestroyRef as bc, isPromise as bi, makeEnvironmentProviders as bl, DebugEventListener as bn, ɵɵelementContainer as bo, TestabilityRegistry as br, ɵɵpureFunction8 as bs, withI18nSupport as bt, EmbeddedViewRef as c, ɵɵHostDirectivesFeature as ca, ɵɵtwoWayBindingSet as cc, getDocument as ci, formatRuntimeError as cl, Component as cn, ɵɵdefineService as co, SSR_CONTENT_INTEGRITY_MARKER as cr, ɵɵpipeBindV as cs, provideExperimentalWebMcpTools as ct, HOST_TAG_NAME as d, ɵɵProvidersFeature as da, ɵɵvalidateAttribute as dc, getLocaleCurrencyCode as di, getDirectiveDef as dl, ComponentRef$1 as dn, ɵɵdomElementContainer as do, Service as dr, ɵɵproperty as ds, provideZoneChangeDetection as dt, unwrapSafeValue as ea, ɵɵtextInterpolate4 as ec, flushModuleScopingQueueAsMuchAsPossible as ei, XSS_SECURITY_URL as el, ApplicationInitStatus as en, ɵɵdeferPrefetchOnTimer as eo, Pipe as er, ɵɵlistener as es, maybeUnwrapDefaultExport as et, reportUnhandledError as eu, HostAttributeToken as f, ɵɵadvance as fa, ɵɵviewQuery as fc, getLocalePluralCase as fi, getInjectableDef as fl, Console as fn, ɵɵdomElementContainerEnd as fo, SimpleChange as fr, ɵɵpureFunction0 as fs, reflectComponentType as ft, PROVIDED_NG_ZONE as g, ɵɵanimateLeaveListener as ga, CONTAINER_HEADER_OFFSET as gc, inferTagNameFromDefinition as gi, isInjectable as gl, DEFER_BLOCK_CONFIG as gn, ɵɵdomListener as go, TRANSLATIONS as gr, ɵɵpureFunction4 as gs, viewChild as gt, PERFORMANCE_MARK_PREFIX as h, ɵɵanimateLeave as ha, APP_ID as hc, handleViewContainerError as hi, isEnvironmentProviders as hl, DEFAULT_LOCALE_ID as hn, ɵɵdomElementStart as ho, TESTABILITY_GETTER as hr, ɵɵpureFunction3 as hs, stopMeasuring as ht, ContentChild as i, ɵsetUnknownElementStrictMode as ia, ɵɵtextInterpolate8 as ic, getComponentInstanceDeepLinkId as ii, assertNotInReactiveContext as il, CUSTOM_ELEMENTS_SCHEMA as in, ɵɵdefineComponent as io, Renderer2 as ir, ɵɵpipeBind1 as is, onIdle as it, setAlternateWeakRefImpl as iu, contentChildren as j, ɵɵcontrol as ja, IS_TESTING as jc, provideZonelessChangeDetection as ji, truncateMiddle as jl, IS_ENABLED_BLOCKING_INITIAL_NAVIGATION as jn, ɵɵgetCurrentView as jo, afterEveryRender as jr, ɵɵresolveBody as js, ɵɵngDeclareNgModule as jt, compileNgModuleFactory as k, ɵɵcontentQuery as ka, INJECTOR_SCOPE as kc, provideIdleServiceWith as ki, store as kl, HostListener as kn, ɵɵgetBoundary as ko, _sanitizeHtml as kr, ɵɵrepeaterTrackByIndex as ks, ɵɵngDeclareInjectable as kt, FactoryTarget as l, ɵɵInheritDefinitionFeature as la, ɵɵtwoWayListener as lc, getHostElement as li, forwardRef as ll, ComponentFactory as ln, ɵɵdirectiveInject as lo, Sanitizer as lr, ɵɵprojection as ls, providePlatformInitializer as lt, KeyValueDiffers as m, ɵɵanimateEnterListener as ma, ANIMATION_MODULE_TYPE as mc, getTransferState as mi, inject as ml, DEFAULT_CURRENCY_CODE as mn, ɵɵdomElementEnd as mo, TESTABILITY as mr, ɵɵpureFunction2 as ms, startMeasuring as mt, CLIENT_RENDER_MODE_FLAG as n, ɵgetUnknownPropertyStrictMode as na, ɵɵtextInterpolate6 as nc, getAsyncClassMetadataFn as ni, _global as nl, Attribute as nn, ɵɵdeferPrefetchWhen as no, QueryList as nr, ɵɵnextContext as ns, model as nt, createErrorClass as nu, DefaultIterableDiffer as o, ɵɵControlFeature as oa, ɵɵtrustConstantHtml as oc, getDeferBlocks as oi, createInjector as ol, Compiler as on, ɵɵdefineNgModule as oo, RendererStyleFlags2 as or, ɵɵpipeBind3 as os, platformCore as ot, SIGNAL as ou, IterableDiffers as p, ɵɵanimateEnter as pa, ɵɵviewQuerySignal as pc, getSanitizationBypassType as pi, importProvidersFrom as pl, ControlFlowBlockType as pn, ɵɵdomElementContainerStart as po, SkipSelf as pr, ɵɵpureFunction1 as ps, resourceFromSnapshots as pt, getPlatform as q, ɵɵdeferOnInteraction as qa, PendingTasksInternal as qc, setDocument as qi, createOperatorSubscriber as ql, NgModule as qn, ɵɵinterpolate5 as qo, createEnvironmentInjector as qr, ɵɵtemplate as qs, untracked as qt, ChangeDetectorRef as r, ɵsetClassDebugInfo as ra, ɵɵtextInterpolate7 as rc, getClosestComponentName as ri, assertInInjectionContext as rl, COMPILER_OPTIONS as rn, ɵɵdeferWhen as ro, ReflectionCapabilities as rr, ɵɵpipe as rs, numberAttribute as rt, isFunction as ru, ENABLE_ROOT_COMPONENT_BOOTSTRAP as s, ɵɵExternalStylesFeature as sa, ɵɵtrustConstantResourceUrl as sc, getDirectives as si, effect as sl, CompilerFactory as sn, ɵɵdefinePipe as so, SHARED_STYLES_HOST as sr, ɵɵpipeBind4 as ss, provideCheckNoChangesConfig as st, ApplicationModule as t, ɵgetUnknownElementStrictMode as ta, ɵɵtextInterpolate5 as tc, generateStandaloneInDeclarationsError as ti, ZONELESS_ENABLED as tl, ApplicationRef as tn, ɵɵdeferPrefetchOnViewport as to, ProfilerEvent as tr, ɵɵloadQuery as ts, mergeApplicationConfig as tt, Subscription as tu, Framework as u, ɵɵNgOnChangesFeature as ua, ɵɵtwoWayProperty as uc, getLContext as ui, getComponentDef as ul, ComponentRef as un, ɵɵdomElement as uo, Self as ur, ɵɵprojectionDef as us, provideStabilityDebugging as ut, Query as v, ɵɵarrowFunction as va, ChangeDetectionScheduler as vc, isComponentDefPendingResolution as vi, isStandalone as vl, DEHYDRATED_BLOCK_REGISTRY as vn, ɵɵdomTemplate as vo, TemplateRef as vr, ɵɵpureFunction6 as vs, withDomHydration as vt, ViewRef as w, ɵɵclassProp as wa, ErrorHandler as wc, noSideEffects as wi, provideEnvironmentInitializer as wl, Directive as wn, ɵɵelementStart as wo, Type as wr, ɵɵreadContextLet as ws, ɵɵngDeclareClassMetadata as wt, RESPONSE_INIT as x, ɵɵboundaryCreate as xa, ENVIRONMENT_INITIALIZER as xc, isSubscribable as xi, makeStateKey as xl, DebugNode as xn, ɵɵelementContainerEnd as xo, TimerScheduler as xr, ɵɵpureFunctionV as xs, withIncrementalHydration as xt, REQUEST as y, ɵɵattachSourceLocations as ya, DOCUMENT$1 as yc, isNgModule as yi, isWritableSignal as yl, DebugElement as yn, ɵɵelement as yo, Testability as yr, ɵɵpureFunction7 as ys, withEventReplay as yt, defaultKeyValueDiffers as z, ɵɵdeferHydrateOnImmediate as za, NG_PIPE_DEF as zc, resetIncrementalHydrationEnabledWarnedForTests as zi, ɵɵnamespaceHTML as zl, LContext as zn, ɵɵi18nPostprocess as zo, bypassSanitizationTrustStyle as zr, ɵɵsanitizeUrlOrResourceUrl as zs, chain as zt };
+export { isDevMode as $, ɵɵdeferPrefetchOnInteraction as $a, VERSION as $c, unregisterAllLocaleData as $i, Output as $n, ɵɵinvalidFactory as $o, findLocaleData as $r, ɵɵtextInterpolate3 as $s, AfterRenderManager as $t, contentChild as A, ɵɵcontentQuerySignal as Aa, INJECTOR_SCOPE as Ac, provideNgReflectAttributes as Ai, store as Al, HydrationStatus as An, ɵɵgetComponentDepsFactory as Ao, _sanitizeUrl as Ar, ɵɵreplaceMetadata as As, ɵɵngDeclareInjector as At, destroyPlatform as B, ɵɵdeferHydrateOnInteraction as Ba, NG_PIPE_DEF as Bc, resetIncrementalHydrationRuntimeForTests as Bi, ɵɵnamespaceHTML as Bl, LOCALE_ID as Bn, ɵɵi18nStart as Bo, bypassSanitizationTrustUrl as Br, ɵɵsetComponentScope as Bs, computed as Bt, ViewChildren as C, ɵɵclassMap as Ca, EffectScheduler as Cc, markForRefresh as Ci, promiseWithResolvers as Cl, DeferBlockState as Cn, ɵɵelementEnd as Co, TracingService as Cr, ɵɵqueryRefresh as Cs, ɵassertType as Ct, assertPlatform as D, ɵɵconditionalBranchCreate as Da, IMAGE_CONFIG as Dc, performanceMarkFeature as Di, runInInjectionContext as Dl, Host as Dn, ɵɵforeignContent as Do, ViewEncapsulation$1 as Dr, ɵɵrepeaterCreate as Ds, ɵɵngDeclareDirective as Dt, annotateForHydration as E, ɵɵconditional as Ea, EventEmitter as Ec, patchComponentDefWithScope as Ei, resolveForwardRef as El, ElementRef as En, ɵɵforeignComponent as Eo, ViewContainerRef as Er, ɵɵrepeater as Es, ɵɵngDeclareComponent as Et, createPlatformFactory as F, ɵɵdeferEnableTimerScheduling as Fa, NG_COMP_DEF as Fc, registerLocaleData as Fi, ɵɵdefineInjector as Fl, Injectable as Fn, ɵɵi18nApply as Fo, asNativeElements as Fr, ɵɵsanitizeResourceUrl as Fs, OutputEmitterRef as Ft, getModuleFactory as G, ɵɵdeferOnIdle as Ga, PLATFORM_INITIALIZER as Gc, setClassMetadata as Gi, setAlternateWeakRefImpl as Gl, NO_CHANGE as Gn, ɵɵinterpolate3 as Go, compileNgModuleDefs as Gr, ɵɵsyntheticHostListener as Gs, resource as Gt, enableProdMode as H, ɵɵdeferHydrateOnViewport as Ha, NgZone as Hc, resolveComponentResources as Hi, ɵɵnamespaceSVG as Hl, MAX_ANIMATION_TIMEOUT as Hn, ɵɵinterpolate as Ho, compileComponent as Hr, ɵɵstoreLet as Hs, getOutputDestroyRef as Ht, debounced as I, ɵɵdeferHydrateNever as Ia, NG_DIR_DEF as Ic, registerNgModuleType as Ii, ɵɵdisableBindings as Il, Input as In, ɵɵi18nAttributes as Io, bypassSanitizationTrustHtml as Ir, ɵɵsanitizeScript as Is, ResourceDependencyError as It, injectAsync as J, ɵɵdeferOnTimer as Ja, PendingTasksInternal as Jc, setTestabilityGetter as Ji, NgModuleFactory as Jn, ɵɵinterpolate6 as Jo, createNgModule as Jr, ɵɵtemplateRefExtractor as Js, ANIMATIONS_DISABLED as Jt, getNgModuleById as K, ɵɵdeferOnImmediate as Ka, PROVIDED_ZONELESS as Kc, setClassMetadataAsync as Ki, setCurrentInjector as Kl, NO_ERRORS_SCHEMA as Kn, ɵɵinterpolate4 as Ko, compilePipe as Kr, ɵɵsyntheticHostProperty as Ks, setInParamsFunction as Kt, declareExperimentalWebMcpTool as L, ɵɵdeferHydrateOnHover as La, NG_ELEMENT_ID as Lc, renderDeferBlockState as Li, ɵɵenableBindings as Ll, JSACTION_BLOCK_ELEMENT_MAP as Ln, ɵɵi18nEnd as Lo, bypassSanitizationTrustResourceUrl as Lr, ɵɵsanitizeStyle as Ls, ResourceImpl as Lt, createComponent as M, ɵɵcontrolCreate as Ma, IS_TESTING as Mc, provideZonelessChangeDetectionInternal as Mi, truncateMiddle as Ml, IS_HYDRATION_DOM_REUSE_ENABLED as Mn, ɵɵgetInheritedFactory as Mo, afterNextRender as Mr, ɵɵresolveDocument as Ms, ɵɵngDeclarePipe as Mt, createOrReusePlatformInjector as N, ɵɵdeclareLet as Na, InjectionToken as Nc, publishNonCoreGlobalUtil as Ni, ɵunwrapWritableSignal as Nl, IS_INCREMENTAL_HYDRATION_ENABLED as Nn, ɵɵgetReplaceMetadataURL as No, allLeavingAnimations as Nr, ɵɵresolveWindow as Ns, ɵɵngDeclareService as Nt, booleanAttribute as O, ɵɵconditionalCreate as Oa, IMAGE_CONFIG_DEFAULTS as Oc, provideAppInitializer as Oi, setInjectorProfilerContext as Ol, HostBinding as On, ɵɵforeignContentFn as Oo, ViewRef$1 as Or, ɵɵrepeaterTrackByIdentity as Os, ɵɵngDeclareFactory as Ot, createPlatform as P, ɵɵdefer as Pa, Injector as Pc, readHydrationInfo as Pi, ɵɵdefineInjectable as Pl, Inject as Pn, ɵɵi18n as Po, allowSanitizationBypassAndThrow as Pr, ɵɵsanitizeHtml as Ps, CACHE_ACTIVE as Pt, internalProvideZoneChangeDetection as Q, ɵɵdeferPrefetchOnImmediate as Qa, TransferState as Qc, twoWayBinding as Qi, Optional as Qn, ɵɵinvalid as Qo, enableProfiling$1 as Qr, ɵɵtextInterpolate2 as Qs, AcxViewEncapsulation as Qt, defaultIterableDiffers as R, ɵɵdeferHydrateOnIdle as Ra, NG_INJ_DEF as Rc, resetCompiledComponents as Ri, ɵɵinject as Rl, JSACTION_EVENT_CONTRACT as Rn, ɵɵi18nExp as Ro, bypassSanitizationTrustScript as Rr, ɵɵsanitizeUrl as Rs, ResourceParamsStatus as Rt, ViewChild as S, ɵɵboundaryUpdate as Sa, ENVIRONMENT_INITIALIZER as Sc, isViewDirty as Si, makeStateKey as Sl, DeferBlockBehavior as Sn, ɵɵelementContainerStart as So, TracingAction as Sr, ɵɵqueryAdvance as Ss, ɵINPUT_SIGNAL_BRAND_WRITE_TYPE as St, afterRenderEffect as T, ɵɵcomponentInstance as Ta, ErrorHandler as Tc, outputBinding as Ti, provideEnvironmentInitializer as Tl, EVENT_REPLAY_QUEUE as Tn, ɵɵenableIncrementalHydrationRuntime as To, USE_PENDING_TASKS as Tr, ɵɵreference as Ts, ɵɵngDeclareClassMetadataAsync as Tt, enableProfiling as U, ɵɵdeferHydrateWhen as Ua, NoopNgZone as Uc, restoreComponentResolutionQueue as Ui, ɵɵresetView as Ul, MissingTranslationStrategy as Un, ɵɵinterpolate1 as Uo, compileDirective as Ur, ɵɵstyleMap as Us, isInParamsFunction as Ut, disableProfiling as V, ɵɵdeferHydrateOnTimer as Va, NG_PROV_DEF as Vc, resetJitOptions as Vi, ɵɵnamespaceMathML as Vl, LocaleDataIndex as Vn, ɵɵinjectAttribute as Vo, clearResolutionOfComponentResourcesQueue as Vr, ɵɵsetNgModuleScope as Vs, encapsulateResourceError as Vt, getCurrentClosestComponentInstance as W, ɵɵdeferOnHover as Wa, PLATFORM_ID as Wc, setAllowDuplicateNgModuleIdsForTest as Wi, ɵɵrestoreView as Wl, NOT_FOUND_CHECK_ONLY_ELEMENT_INJECTOR as Wn, ɵɵinterpolate2 as Wo, compileNgModule as Wr, ɵɵstyleProp as Ws, linkedSignal as Wt, input as X, ɵɵdeferPrefetchOnHover as Xa, RuntimeError as Xc, transitiveScopesFor as Xi, NgModuleRef as Xn, ɵɵinterpolate8 as Xo, describeDomNode as Xr, ɵɵtextInterpolate as Xs, APP_INITIALIZER as Xt, injectChangeDetectorRef as Y, ɵɵdeferOnViewport as Ya, R3Injector as Yc, stringifyCSSSelectorList as Yi, NgModuleFactory$1 as Yn, ɵɵinterpolate7 as Yo, depsTracker as Yr, ɵɵtext as Ys, APP_BOOTSTRAP_LISTENER as Yt, internalCreateApplication as Z, ɵɵdeferPrefetchOnIdle as Za, SecurityContext as Zc, triggerResourceLoading as Zi, NgModuleRef$1 as Zn, ɵɵinterpolateV as Zo, devModeEqual as Zr, ɵɵtextInterpolate1 as Zs, AcxChangeDetectionStrategy as Zt, PlatformRef as _, ɵɵariaProperty as _a, CONTAINER_HEADER_OFFSET as _c, inputBinding as _i, isInjectable as _l, DEFER_BLOCK_DEPENDENCY_INTERCEPTOR as _n, ɵɵdomProperty as _o, TRANSLATIONS_FORMAT as _r, ɵɵpureFunction5 as _s, viewChildren as _t, ContentChildren as a, ɵsetUnknownPropertyStrictMode as aa, ɵɵtextInterpolateV as ac, getDebugNode as ai, assertNotInReactiveContext as al, ChangeDetectionStrategy as an, ɵɵdefineDirective as ao, RendererFactory2 as ar, ɵɵpipeBind2 as as, output as at, REQUEST_CONTEXT as b, ɵɵattribute as ba, DOCUMENT$1 as bc, isPromise as bi, isWritableSignal as bl, DebugEventListener as bn, ɵɵelementContainer as bo, TestabilityRegistry as br, ɵɵpureFunction8 as bs, withI18nSupport as bt, EmbeddedViewRef as c, ɵɵHostDirectivesFeature as ca, ɵɵtwoWayBindingSet as cc, getDocument as ci, effect as cl, Component as cn, ɵɵdefineService as co, SSR_CONTENT_INTEGRITY_MARKER as cr, ɵɵpipeBindV as cs, provideExperimentalWebMcpTools as ct, HOST_TAG_NAME as d, ɵɵProvidersFeature as da, ɵɵvalidateAttribute as dc, getLocaleCurrencyCode as di, getComponentDef as dl, ComponentRef$1 as dn, ɵɵdomElementContainer as do, Service as dr, ɵɵproperty as ds, provideZoneChangeDetection as dt, unwrapSafeValue as ea, ɵɵtextInterpolate4 as ec, flushModuleScopingQueueAsMuchAsPossible as ei, Version as el, ApplicationInitStatus as en, ɵɵdeferPrefetchOnTimer as eo, Pipe as er, ɵɵlistener as es, maybeUnwrapDefaultExport as et, HostAttributeToken as f, ɵɵadvance as fa, ɵɵviewQuery as fc, getLocalePluralCase as fi, getDirectiveDef as fl, Console as fn, ɵɵdomElementContainerEnd as fo, SimpleChange as fr, ɵɵpureFunction0 as fs, reflectComponentType as ft, PROVIDED_NG_ZONE as g, ɵɵanimateLeaveListener as ga, APP_ID as gc, inferTagNameFromDefinition as gi, isEnvironmentProviders as gl, DEFER_BLOCK_CONFIG as gn, ɵɵdomListener as go, TRANSLATIONS as gr, ɵɵpureFunction4 as gs, viewChild as gt, PERFORMANCE_MARK_PREFIX as h, ɵɵanimateLeave as ha, ANIMATION_MODULE_TYPE as hc, handleViewContainerError as hi, inject as hl, DEFAULT_LOCALE_ID as hn, ɵɵdomElementStart as ho, TESTABILITY_GETTER as hr, ɵɵpureFunction3 as hs, stopMeasuring as ht, ContentChild as i, ɵsetUnknownElementStrictMode as ia, ɵɵtextInterpolate8 as ic, getComponentInstanceDeepLinkId as ii, assertInInjectionContext as il, CUSTOM_ELEMENTS_SCHEMA as in, ɵɵdefineComponent as io, Renderer2 as ir, ɵɵpipeBind1 as is, onIdle as it, contentChildren as j, ɵɵcontrol as ja, INTERNAL_APPLICATION_ERROR_HANDLER as jc, provideZonelessChangeDetection as ji, stringify as jl, IS_ENABLED_BLOCKING_INITIAL_NAVIGATION as jn, ɵɵgetCurrentView as jo, afterEveryRender as jr, ɵɵresolveBody as js, ɵɵngDeclareNgModule as jt, compileNgModuleFactory as k, ɵɵcontentQuery as ka, INJECTOR$1 as kc, provideIdleServiceWith as ki, signal as kl, HostListener as kn, ɵɵgetBoundary as ko, _sanitizeHtml as kr, ɵɵrepeaterTrackByIndex as ks, ɵɵngDeclareInjectable as kt, FactoryTarget as l, ɵɵInheritDefinitionFeature as la, ɵɵtwoWayListener as lc, getHostElement as li, formatRuntimeError as ll, ComponentFactory as ln, ɵɵdirectiveInject as lo, Sanitizer as lr, ɵɵprojection as ls, providePlatformInitializer as lt, KeyValueDiffers as m, ɵɵanimateEnterListener as ma, require_operators as mc, getTransferState as mi, importProvidersFrom as ml, DEFAULT_CURRENCY_CODE as mn, ɵɵdomElementEnd as mo, TESTABILITY as mr, ɵɵpureFunction2 as ms, startMeasuring as mt, CLIENT_RENDER_MODE_FLAG as n, ɵgetUnknownPropertyStrictMode as na, ɵɵtextInterpolate6 as nc, getAsyncClassMetadataFn as ni, ZONELESS_ENABLED as nl, Attribute as nn, ɵɵdeferPrefetchWhen as no, QueryList as nr, ɵɵnextContext as ns, model as nt, DefaultIterableDiffer as o, ɵɵControlFeature as oa, ɵɵtrustConstantHtml as oc, getDeferBlocks as oi, convertToBitFlags as ol, Compiler as on, ɵɵdefineNgModule as oo, RendererStyleFlags2 as or, ɵɵpipeBind3 as os, platformCore as ot, IterableDiffers as p, ɵɵanimateEnter as pa, ɵɵviewQuerySignal as pc, getSanitizationBypassType as pi, getInjectableDef as pl, ControlFlowBlockType as pn, ɵɵdomElementContainerStart as po, SkipSelf as pr, ɵɵpureFunction1 as ps, resourceFromSnapshots as pt, getPlatform as q, ɵɵdeferOnInteraction as qa, PendingTasks as qc, setDocument as qi, SIGNAL as ql, NgModule as qn, ɵɵinterpolate5 as qo, createEnvironmentInjector as qr, ɵɵtemplate as qs, untracked as qt, ChangeDetectorRef as r, ɵsetClassDebugInfo as ra, ɵɵtextInterpolate7 as rc, getClosestComponentName as ri, _global as rl, COMPILER_OPTIONS as rn, ɵɵdeferWhen as ro, ReflectionCapabilities as rr, ɵɵpipe as rs, numberAttribute as rt, ENABLE_ROOT_COMPONENT_BOOTSTRAP as s, ɵɵExternalStylesFeature as sa, ɵɵtrustConstantResourceUrl as sc, getDirectives as si, createInjector as sl, CompilerFactory as sn, ɵɵdefinePipe as so, SHARED_STYLES_HOST as sr, ɵɵpipeBind4 as ss, provideCheckNoChangesConfig as st, ApplicationModule as t, ɵgetUnknownElementStrictMode as ta, ɵɵtextInterpolate5 as tc, generateStandaloneInDeclarationsError as ti, XSS_SECURITY_URL as tl, ApplicationRef as tn, ɵɵdeferPrefetchOnViewport as to, ProfilerEvent as tr, ɵɵloadQuery as ts, mergeApplicationConfig as tt, Framework as u, ɵɵNgOnChangesFeature as ua, ɵɵtwoWayProperty as uc, getLContext as ui, forwardRef as ul, ComponentRef as un, ɵɵdomElement as uo, Self as ur, ɵɵprojectionDef as us, provideStabilityDebugging as ut, Query as v, ɵɵarrowFunction as va, CSP_NONCE as vc, isComponentDefPendingResolution as vi, isSignal as vl, DEHYDRATED_BLOCK_REGISTRY as vn, ɵɵdomTemplate as vo, TemplateRef as vr, ɵɵpureFunction6 as vs, withDomHydration as vt, ViewRef as w, ɵɵclassProp as wa, EnvironmentInjector as wc, noSideEffects as wi, provideBrowserGlobalErrorListeners as wl, Directive as wn, ɵɵelementStart as wo, Type as wr, ɵɵreadContextLet as ws, ɵɵngDeclareClassMetadata as wt, RESPONSE_INIT as x, ɵɵboundaryCreate as xa, DestroyRef as xc, isSubscribable as xi, makeEnvironmentProviders as xl, DebugNode as xn, ɵɵelementContainerEnd as xo, TimerScheduler as xr, ɵɵpureFunctionV as xs, withIncrementalHydration as xt, REQUEST as y, ɵɵattachSourceLocations as ya, ChangeDetectionScheduler as yc, isNgModule as yi, isStandalone as yl, DebugElement as yn, ɵɵelement as yo, Testability as yr, ɵɵpureFunction7 as ys, withEventReplay as yt, defaultKeyValueDiffers as z, ɵɵdeferHydrateOnImmediate as za, NG_MOD_DEF as zc, resetIncrementalHydrationEnabledWarnedForTests as zi, ɵɵinvalidFactoryDep as zl, LContext as zn, ɵɵi18nPostprocess as zo, bypassSanitizationTrustStyle as zr, ɵɵsanitizeUrlOrResourceUrl as zs, chain as zt };
