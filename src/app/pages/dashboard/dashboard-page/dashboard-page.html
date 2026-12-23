@@ -1,88 +1,43 @@
 <div class="page-content dashboard-page">
   <section class="welcome-row">
     <div>
-      <p class="eyebrow">YOUR STORE AT A GLANCE</p>
-      <h1>Salut, Rosy! <span aria-hidden="true">☀</span></h1>
-      <p class="welcome-subtitle">A quick look at how your store is doing today.</p>
+      <p class="eyebrow">CATALOG</p>
+      <h1>Articles</h1>
+      <p class="welcome-subtitle">Browse your articles and their details.</p>
     </div>
     <a class="primary-button" routerLink="/products/new">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-      Add product
+      Add article
     </a>
   </section>
 
-  <section class="stats-grid" aria-label="Store performance sample data">
-    <article class="stat-card">
-      <div class="stat-heading"><span>Total revenue</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m5-13a4 4 0 0 0-4-3h-2a4 4 0 0 0 0 8h2a4 4 0 0 1 0 8h-2a4 4 0 0 1-4-3"/></svg></span></div>
-      <div class="stat-value">$24,680<span class="stat-decimal">.50</span></div>
-      <div class="stat-foot"><span class="trend-up">↑ 12.8%</span><span>vs. last month</span></div>
-    </article>
-    <article class="stat-card">
-      <div class="stat-heading"><span>Total orders</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16l-1.2 12H5.2L4 7.5Z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg></span></div>
-      <div class="stat-value">1,248</div>
-      <div class="stat-foot"><span class="trend-up">↑ 8.2%</span><span>vs. last month</span></div>
-    </article>
-    <article class="stat-card">
-      <div class="stat-heading"><span>Customers</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20v-1.2A5.8 5.8 0 0 1 8.8 13h.4a5.8 5.8 0 0 1 5.8 5.8V20H3ZM16 5a3.5 3.5 0 0 1 0 6"/></svg></span></div>
-      <div class="stat-value">892</div>
-      <div class="stat-foot"><span class="trend-up">↑ 4.6%</span><span>vs. last month</span></div>
-    </article>
-    <article class="stat-card">
-      <div class="stat-heading"><span>Conversion rate</span><span class="stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9m5 10V5m5 14v-7m5 7V3"/><path d="M2.5 19.5h19"/></svg></span></div>
-      <div class="stat-value">3.6<span class="stat-decimal">%</span></div>
-      <div class="stat-foot"><span class="trend-down">↓ 0.4%</span><span>vs. last month</span></div>
-    </article>
-  </section>
-
-  <section class="dashboard-grid">
-    <article class="panel revenue-panel">
-      <div class="panel-header">
-        <div><h2>Revenue over time</h2><p>Sample trend for the last 7 days.</p></div>
-        <span class="range-label">Last 7 days</span>
-      </div>
-      <div class="revenue-summary"><strong>$8,549.20</strong><span class="trend-up">↑ 18.4%</span><span class="summary-caption">compared to previous week</span></div>
-      <div class="chart" role="img" aria-label="Sample revenue chart with an upward trend">
-        <div class="chart-y-labels"><span>$3,000</span><span>$2,000</span><span>$1,000</span><span>$0</span></div>
-        <div class="chart-plot">
-          <div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div><div class="chart-gridline"></div>
-          <svg class="chart-svg" viewBox="0 0 700 190" preserveAspectRatio="none" aria-hidden="true">
-            <defs><linearGradient id="revenue-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#1f604c" stop-opacity=".16"/><stop offset="100%" stop-color="#1f604c" stop-opacity="0"/></linearGradient></defs>
-            <path class="chart-area" d="M0 142 C38 137 44 109 88 117 S135 135 175 103 220 107 263 89 307 109 350 83 399 63 438 77 487 42 526 57 575 71 613 39 662 43 700 20V190H0Z"/>
-            <path class="chart-line" d="M0 142 C38 137 44 109 88 117 S135 135 175 103 220 107 263 89 307 109 350 83 399 63 438 77 487 42 526 57 575 71 613 39 662 43 700 20"/>
-            <circle class="chart-point" cx="613" cy="39" r="5"/>
-          </svg>
-          <div class="chart-x-labels"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
-        </div>
-      </div>
-    </article>
-
-    <article class="panel traffic-panel">
-      <div class="panel-header"><div><h2>Traffic sources</h2><p>Visitor mix · sample data</p></div></div>
-      <div class="traffic-chart-wrap"><div class="donut-chart"><div class="donut-center"><strong>8,549</strong><span>Visitors</span></div></div></div>
-      <div class="traffic-legend">
-        <div><span class="legend-dot direct"></span><span>Direct</span><strong>42%</strong></div>
-        <div><span class="legend-dot social"></span><span>Social media</span><strong>28%</strong></div>
-        <div><span class="legend-dot search"></span><span>Search engines</span><strong>18%</strong></div>
-        <div><span class="legend-dot referral"></span><span>Referral</span><strong>12%</strong></div>
-      </div>
-    </article>
-  </section>
-
-  <section class="panel orders-panel">
-    <div class="panel-header orders-header">
-      <div><h2>Recent orders</h2><p>Sample orders for your store.</p></div>
-      <a class="text-link" routerLink="/orders">View all orders <span aria-hidden="true">→</span></a>
+  <section class="panel articles-panel" aria-labelledby="articles-heading">
+    <div class="panel-header articles-header">
+      <div><h2 id="articles-heading">All articles</h2><p>Review article descriptions, images, and prices.</p></div>
     </div>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead>
+        <thead><tr><th>ARTICLE</th><th>DESCRIPTION</th><th>PRICE</th></tr></thead>
         <tbody>
-          <tr><td class="order-id">#RO-2938</td><td>Jessica Lee</td><td>Today</td><td class="amount">$248.00</td><td><span class="status status-pending"><i></i>Pending</span></td></tr>
-          <tr><td class="order-id">#RO-2937</td><td>Michael Kim</td><td>Today</td><td class="amount">$125.50</td><td><span class="status status-processing"><i></i>Processing</span></td></tr>
-          <tr><td class="order-id">#RO-2936</td><td>Sofia Rivera</td><td>Yesterday</td><td class="amount">$389.00</td><td><span class="status status-shipped"><i></i>Shipped</span></td></tr>
+          @for (article of articles; track article.id) {
+            <tr>
+              <td>
+                <div class="article-name-cell">
+                  @if (article.imageUrl) {
+                    <img class="article-image" [src]="article.imageUrl" alt="">
+                  } @else {
+                    <span class="article-image-placeholder" aria-hidden="true">R</span>
+                  }
+                  <span class="article-name">{{ article.name }}</span>
+                </div>
+              </td>
+              <td class="article-description">{{ article.description }}</td>
+              <td class="amount">{{ article.price | currency }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
   </section>
-  <p class="data-note">Dashboard figures shown are sample data until a store API is connected.</p>
+  <p class="data-note">Articles shown are sample data until a store API is connected.</p>
 </div>

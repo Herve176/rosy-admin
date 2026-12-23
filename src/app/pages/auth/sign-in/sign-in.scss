@@ -6,101 +6,9 @@
 .auth-layout {
   display: grid;
   min-height: 100vh;
-  grid-template-columns: minmax(300px, .92fr) minmax(400px, 1.08fr);
   color: #26342d;
   background: #f7f4ec;
 }
-
-.auth-story {
-  position: relative;
-  display: flex;
-  min-height: 100vh;
-  flex-direction: column;
-  padding: clamp(30px, 5vw, 68px);
-  overflow: hidden;
-  color: #f7f4ec;
-  background: #173f33;
-}
-
-.auth-story::after {
-  position: absolute;
-  right: -145px;
-  bottom: 60px;
-  width: 360px;
-  height: 360px;
-  border: 1px solid rgb(255 255 255 / 10%);
-  border-radius: 50%;
-  content: "";
-}
-
-.auth-brand {
-  display: inline-flex;
-  width: fit-content;
-  align-items: center;
-  gap: 10px;
-  color: #fffefa;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 30px;
-  font-weight: 600;
-  letter-spacing: -1px;
-}
-
-.auth-mark {
-  color: #c99b3b;
-  font-family: sans-serif;
-  font-size: 28px;
-}
-
-.brand-period { color: #fffefa; }
-
-.story-copy {
-  position: relative;
-  z-index: 1;
-  max-width: 430px;
-  margin: auto 0;
-  padding: 70px 0;
-}
-
-.story-eyebrow {
-  color: #b8cabc;
-}
-
-.auth-eyebrow {
-  color: #849087;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 1.6px;
-}
-
-.story-copy h1 {
-  margin: 18px 0;
-  color: #fffefa;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(38px, 5vw, 62px);
-  font-weight: 500;
-  letter-spacing: -1.5px;
-  line-height: 1.04;
-}
-
-.story-copy > p:last-child {
-  max-width: 330px;
-  color: #c2d0c5;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.story-foot {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: #d3ded5;
-  font-size: 11px;
-}
-
-.story-sparkle { color: #c99b3b; }
-.story-copyright { margin-top: 37px; color: #9eb3a4; font-size: 9px; }
 
 .auth-content {
   display: grid;
@@ -118,25 +26,7 @@
   box-shadow: 0 18px 55px rgb(34 55 42 / 6%);
 }
 
-.auth-eyebrow { margin-bottom: 12px; }
-
-.auth-card h2 {
-  margin: 0 0 8px;
-  color: #26362e;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 29px;
-  font-weight: 500;
-  letter-spacing: -.5px;
-}
-
-.auth-description {
-  margin: 0;
-  color: #828b82;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.auth-form { display: grid; gap: 18px; margin-top: 27px; }
+.auth-form { display: grid; gap: 18px; }
 
 .auth-field {
   display: grid;
@@ -201,23 +91,7 @@
   line-height: 1.5;
 }
 
-.auth-security {
-  margin: 22px 0 0;
-  color: #939b92;
-  font-size: 9px;
-  line-height: 1.5;
-  text-align: center;
-}
-
-.auth-security span { color: #c99b3b; }
-
 @media (max-width: 760px) {
-  .auth-layout { grid-template-columns: 1fr; }
-  .auth-story { min-height: auto; padding: 24px; }
-  .story-copy { margin: 35px 0 12px; padding: 0; }
-  .story-copy h1 { margin: 12px 0; font-size: 38px; }
-  .story-copy > p:last-child { margin-bottom: 0; font-size: 12px; }
-  .story-foot, .story-copyright { display: none; }
   .auth-content { min-height: auto; padding: 25px 16px 40px; }
   .auth-card { padding: 30px 24px; }
 }

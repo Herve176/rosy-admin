@@ -1,23 +1,7 @@
 <div class="auth-layout">
-  <aside class="auth-story">
-    <a class="auth-brand" routerLink="/" aria-label="Rosy home">
-      <span class="auth-mark" aria-hidden="true">✿</span><span>rosy<span class="brand-period">.</span></span>
-    </a>
-    <div class="story-copy">
-      <p class="story-eyebrow">YOUR STORE, IN FULL BLOOM</p>
-      <h1>Make room<br>for what’s next.</h1>
-      <p>Thoughtful tools to help your business grow, one lovely day at a time.</p>
-    </div>
-    <div class="story-foot"><span class="story-sparkle" aria-hidden="true">✦</span><span>Everything your store needs, all in one place.</span></div>
-    <small class="story-copyright">© Rosy · Store administration</small>
-  </aside>
-
   <main class="auth-content">
     <section class="auth-card">
-      <p class="auth-eyebrow">WELCOME BACK</p>
-      <h2>Sign in to your store</h2>
-      <p class="auth-description">Enter your details to continue to your dashboard.</p>
-      <form class="auth-form" (ngSubmit)="submit()">
+      <form class="auth-form" aria-label="Sign in" (ngSubmit)="submit()">
         <label class="auth-field">Email address
           <input type="email" name="login" [(ngModel)]="login" autocomplete="email" placeholder="you@yourstore.com" required>
         </label>
@@ -34,7 +18,6 @@
       @if (errorMessage) {
         <p class="auth-notice" role="alert">{{ errorMessage }}</p>
       }
-      <p class="auth-security"><span aria-hidden="true">✦</span> Your sign-in session ends when this browser session closes.</p>
     </section>
   </main>
 </div>
