@@ -110,4 +110,29 @@ describe('authInterceptor', () => {
     write.flush({}, { status: 401, statusText: 'Unauthorized' });
     expect(auth.isAuthenticated()).toBe(false);
   });
+
+  it('attaches bearer auth to uploads without setting multipart Content-Type', () => {
+    const user = {
+      id: 1,
+      name: 'Rosy',
+      email: 'admin@example.invalid',
+      is_admin: true,
+    };
+    auth.signIn(user.email, 'test').subscribe();
+    httpTesting
+      .expectOne(API_BASE_URL + '/login')
+      .flush({ user, token: 'admin' });
+    httpTesting.expectOne(API_BASE_URL + '/users/me').flush(user);
+
+    const form = new FormData();
+    form.append(
+      'image',
+      new File(['image'], 'product.webp', { type: 'image/webp' }),
+    );
+    http.post(API_BASE_URL + '/articles/12/images', form).subscribe();
+    const upload = httpTesting.expectOne(API_BASE_URL + '/articles/12/images');
+    expect(upload.request.headers.get('Authorization')).toBe('Bearer admin');
+    expect(upload.request.headers.has('Content-Type')).toBe(false);
+    upload.flush({});
+  });
 });

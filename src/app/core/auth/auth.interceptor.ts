@@ -11,7 +11,10 @@ export const authInterceptor: HttpInterceptorFn = (request, next) => {
   const path = request.url.slice(API_BASE_URL.length);
   const token = auth.getAccessToken();
   const write =
-    request.method !== 'GET' && /^\/articles(?:\/[1-9]\d*)?$/.test(path);
+    request.method !== 'GET' &&
+    /^\/articles(?:\/[1-9]\d*)?(?:\/(?:image|images)(?:\/[1-9]\d*)?(?:\/(?:primary|reorder))?)?$/.test(
+      path,
+    );
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (
     token &&

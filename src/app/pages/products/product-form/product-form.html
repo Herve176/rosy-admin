@@ -57,6 +57,7 @@
           aria-describedby="image_url-error"
           name="image"
           [(ngModel)]="image"
+          [disabled]="images().length > 0"
           placeholder="https://…"
           maxlength="255"
         />@if(fields()['image_url']){<small role="alert" id="image_url-error"
@@ -64,6 +65,11 @@
         >}</label
       >
     </div>
+    @if(images().length){
+    <p class="form-note">
+      The primary uploaded image is used instead of the legacy image URL.
+    </p>
+    }
     @if(image.startsWith('https://') && !fields()['image_url']){
     <img
       class="preview"
@@ -74,16 +80,133 @@
       (load)="$any($event.target).hidden=false"
     />
     }
+    <section class="image-manager" aria-labelledby="product-images-title">
+      <div>
+        <h2 id="product-images-title">Product images</h2>
+        <p class="form-note">
+          Select up to 8 JPEG, PNG or WebP images. Each file can be up to 5 MB.
+        </p>
+      </div>
+      <div
+        class="image-dropzone"
+        [class.is-dragging]="dragging()"
+        (dragover)="dragging.set(true); $event.preventDefault()"
+        (dragleave)="dragging.set(false)"
+        (drop)="onDrop($event)"
+      >
+        <span>Drop images here or</span>
+        <label class="secondary-button">
+          Choose images
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            multiple
+            [disabled]="saving() || uploading() || images().length + selectedFiles().length >= 8"
+            (change)="selectFiles($event)"
+          />
+        </label>
+      </div>
+      @if(uploadError()){
+      <p role="alert">{{uploadError()}}</p>
+      }
+      @if(uploading()){
+      <div class="upload-status" role="status">
+        <span>Uploading image… {{uploadProgress()}}%</span>
+        <progress max="100" [value]="uploadProgress()">{{uploadProgress()}}%</progress>
+      </div>
+      } @if(selectedFiles().length){
+      <div class="image-grid" aria-label="Selected image previews">
+        @for(file of selectedFiles(); track file.name + file.lastModified){
+        <article class="image-card">
+          <img [src]="preview(file)" [alt]="'Preview of ' + file.name" />
+          <p>{{file.name}}</p>
+          <button
+            type="button"
+            class="image-action"
+            [disabled]="uploading()"
+            (click)="removeSelectedFile(file)"
+          >
+            Remove from queue
+          </button>
+        </article>
+        }
+      </div>
+      }
+      @if(images().length){
+      <div class="image-grid" aria-label="Product image gallery">
+        @for(image of images(); track image.id; let i = $index){
+        <article class="image-card">
+          <img [src]="image.thumbnail_url" [alt]="name + ' image ' + (i + 1)" />
+          @if(image.is_primary){<span class="primary-badge">Primary</span>}
+          <div class="image-actions">
+            <button
+              type="button"
+              class="image-action"
+              [attr.aria-pressed]="image.is_primary"
+              [disabled]="image.is_primary"
+              (click)="setPrimary(image)"
+            >
+              {{image.is_primary ? 'Primary image' : 'Set primary'}}
+            </button>
+            <button
+              type="button"
+              class="image-action"
+              [disabled]="i === 0"
+              [attr.aria-label]="'Move image ' + (i + 1) + ' earlier'"
+              (click)="moveImage(i, -1)"
+            >↑</button>
+            <button
+              type="button"
+              class="image-action"
+              [disabled]="i === images().length - 1"
+              [attr.aria-label]="'Move image ' + (i + 1) + ' later'"
+              (click)="moveImage(i, 1)"
+            >↓</button>
+            <label class="image-action">
+              Replace
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                [disabled]="replacingImageId() === image.id"
+                (change)="replaceImage(image, $event)"
+              />
+            </label>
+            <button
+              type="button"
+              class="image-action danger"
+              (click)="removeImage(image)"
+            >Delete</button>
+          </div>
+          @if(replacementErrors()[image.id]){
+          <p role="alert">{{replacementErrors()[image.id]}}</p>
+          <button type="button" class="image-action" (click)="retryReplacement(image)">Retry replacement</button>
+          }
+        </article>
+        }
+      </div>
+      }
+      @if(imageActionError()){
+      <p role="alert">{{imageActionError()}}</p>
+      }
+    </section>
     <p class="form-note">Saving changes the live catalogue immediately.</p>
     @if(error()){
     <p role="alert">{{error()}}</p>
     }
     <div class="form-actions">
       <a class="secondary-button" routerLink="/products">Cancel</a
-      ><button type="submit" class="primary-button" [disabled]="saving()">
-        {{saving() ? 'Saving…' : 'Save product'}}
+      ><button type="submit" class="primary-button" [disabled]="saving() || uploading()">
+        {{saving() ? 'Saving…' : uploading() ? 'Uploading images…' : 'Save product'}}
       </button>
     </div>
+    @if(uploadError() && id){
+    <button
+      type="button"
+      class="secondary-button retry-upload"
+      [disabled]="uploading()"
+      (click)="uploadSelectedFiles()"
+    >Retry image upload</button>
+    }
   </form>
   }
 </div>
