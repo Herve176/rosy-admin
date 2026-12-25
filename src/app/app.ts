@@ -1,5 +1,10 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import {
+  Router,
+  RouterLink,
+  RouterLinkActive,
+  RouterOutlet,
+} from '@angular/router';
 import { Auth } from './core/auth/auth';
 
 @Component({
@@ -9,8 +14,11 @@ import { Auth } from './core/auth/auth';
 })
 export class App {
   private readonly router = inject(Router);
-  private readonly auth = inject(Auth);
+  readonly auth = inject(Auth);
 
+  get isPreview() {
+    return /^\/(orders|customers|reports|settings)\b/.test(this.router.url);
+  }
   get isAuthPage(): boolean {
     return this.router.url.startsWith('/auth/');
   }

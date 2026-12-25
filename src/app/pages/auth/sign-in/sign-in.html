@@ -1,22 +1,59 @@
 <div class="auth-layout">
   <main class="auth-content">
     <section class="auth-card">
-      <form class="auth-form" aria-label="Sign in" (ngSubmit)="submit()">
-        <label class="auth-field">Email address
-          <input type="email" name="login" [(ngModel)]="login" autocomplete="email" placeholder="you@yourstore.com" required>
+      <div class="wordmark">rosy<span>.</span></div>
+      <h1>Store sign-in</h1>
+      <p class="intro">Use your Rosy account to manage the catalogue.</p>
+      <form
+        #form="ngForm"
+        class="auth-form"
+        aria-label="Sign in"
+        (ngSubmit)="form.valid && submit()"
+      >
+        <label class="auth-field"
+          >Email address
+          <input
+            type="email"
+            email
+            name="login"
+            [(ngModel)]="login"
+            autocomplete="email"
+            placeholder="you@yourstore.com"
+            required
+          />
         </label>
-        <label class="auth-field">Password
-          <input type="password" name="password" [(ngModel)]="password" autocomplete="current-password" placeholder="Enter your password" required>
+        <label class="auth-field"
+          >Password
+          <input
+            [type]="visible ? 'text' : 'password'"
+            name="password"
+            [(ngModel)]="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          />
         </label>
         <div class="auth-options">
+          <button
+            type="button"
+            [attr.aria-pressed]="visible"
+            (click)="visible=!visible"
+          >
+            {{visible ? 'Hide' : 'Show'}} password
+          </button>
           <a routerLink="/auth/password-reset">Forgot password?</a>
         </div>
-        <button class="auth-submit" type="submit" [disabled]="isSubmitting">
-          {{ isSubmitting ? 'Signing in…' : 'Sign in' }} <span aria-hidden="true">→</span>
+        <button
+          class="auth-submit"
+          type="submit"
+          [disabled]="isSubmitting || !form.valid"
+        >
+          {{ isSubmitting ? 'Signing in…' : 'Sign in' }}
+          <span aria-hidden="true">→</span>
         </button>
       </form>
       @if (errorMessage) {
-        <p class="auth-notice" role="alert">{{ errorMessage }}</p>
+      <p class="auth-notice" role="alert">{{ errorMessage }}</p>
       }
     </section>
   </main>

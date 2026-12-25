@@ -1,0 +1,6 @@
+{
+  "routes": {
+    "/auth/password-reset": {},
+    "/auth/sign-in": {}
+  }
+}

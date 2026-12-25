@@ -1,38 +1,60 @@
-import { Component, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
+import { DecimalPipe } from '@angular/common';
+import {
+  Component,
+  computed,
+  DestroyRef,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { ProductCatalog } from '../../../core/product-catalog';
-import { DataTable, DataTableColumn, DataTableRow } from '../../../shared/data-table/data-table';
+import { Article, ProductCatalog } from '../../../core/product-catalog';
 
 @Component({
-  imports: [DataTable, FormsModule, RouterLink],
+  imports: [DecimalPipe, RouterLink],
   selector: 'app-product-list',
-  styleUrl: './product-list.scss',
   templateUrl: './product-list.html',
+  styleUrl: './product-list.scss',
 })
 export class ProductList {
-  readonly catalog = inject(ProductCatalog);
-  searchTerm = '';
-  readonly columns: DataTableColumn[] = [
-    { key: 'name', label: 'PRODUCT' },
-    { key: 'sku', label: 'SKU' },
-    { key: 'category', label: 'CATEGORY' },
-    { key: 'price', label: 'PRICE' },
-    { key: 'stock', label: 'STOCK' },
-    { key: 'status', label: 'STATUS' },
-  ];
+  private readonly catalog = inject(ProductCatalog);
+  private readonly destroy = inject(DestroyRef);
+  readonly overview = input(false);
+  readonly items = signal<Article[]>([]);
+  readonly loading = signal(false);
+  readonly error = signal(false);
+  readonly search = signal('');
+  readonly pictured = computed(
+    () => this.items().filter((item) => item.image_url).length,
+  );
+  readonly rows = computed(() => {
+    const normalize = (text: string) =>
+      text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+    const q = normalize(this.search().trim());
+    return this.items().filter((item) =>
+      normalize([item.id, item.name, item.description].join(' ')).includes(q),
+    );
+  });
 
-  get rows(): DataTableRow[] {
-    const query = this.searchTerm.trim().toLowerCase();
-    return this.catalog.products()
-      .filter((product) => `${product.name} ${product.sku} ${product.category}`.toLowerCase().includes(query))
-      .map((product) => ({
-        name: product.name,
-        sku: product.sku,
-        category: product.category,
-        price: `$${product.price.toFixed(2)}`,
-        stock: product.stock,
-        status: product.status,
-      }));
+  constructor() {
+    this.load();
+  }
+  load() {
+    this.loading.set(true);
+    this.error.set(false);
+    this.catalog
+      .list()
+      .pipe(takeUntilDestroyed(this.destroy))
+      .subscribe({
+        next: (items) => {
+          this.items.set(items);
+          this.loading.set(false);
+        },
+        error: () => {
+          this.error.set(true);
+          this.loading.set(false);
+        },
+      });
   }
 }

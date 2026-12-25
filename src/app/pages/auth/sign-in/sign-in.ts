@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Auth } from '../../../core/auth/auth';
@@ -11,6 +11,8 @@ import { Auth } from '../../../core/auth/auth';
   templateUrl: './sign-in.html',
 })
 export class SignIn {
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  visible = false;
   private readonly auth = inject(Auth);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -35,13 +37,16 @@ export class SignIn {
       error: (error: unknown) => {
         this.isSubmitting = false;
         this.errorMessage = this.signInError(error);
+        this.changeDetector.markForCheck();
       },
     });
   }
 
   private safeReturnUrl(): string {
     const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-    return returnUrl?.startsWith('/') && !returnUrl.startsWith('//') ? returnUrl : '/';
+    return returnUrl?.startsWith('/') && !returnUrl.startsWith('//')
+      ? returnUrl
+      : '/';
   }
 
   private signInError(error: unknown): string {
@@ -49,8 +54,13 @@ export class SignIn {
       return 'Email or password is incorrect.';
     }
 
-    if (error instanceof HttpErrorResponse && error.status === 0) {
-      return 'Unable to reach the sign-in server. Please try again.';
+    if (error instanceof HttpErrorResponse && error.status === 429)
+      return 'Too many attempts. Wait a minute before trying again.';
+    if (
+      error instanceof HttpErrorResponse &&
+      [0, 403, 200].includes(error.status)
+    ) {
+      return 'Cannot reach Rosy. Check your connection and Cloudflare Access, then try again.';
     }
 
     return 'Sign-in failed. Please try again.';

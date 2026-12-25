@@ -1,32 +1,49 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { provideRouter } from "@angular/router";
-import { DashboardPage } from "./dashboard-page";
+import { provideHttpClient } from '@angular/common/http';
+import {
+  provideHttpClientTesting,
+  HttpTestingController,
+} from '@angular/common/http/testing';
+import { API_BASE_URL, Auth } from '../../../core/auth/auth';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { DashboardPage } from './dashboard-page';
 
-describe("DashboardPage", () => {
+describe('DashboardPage', () => {
   let component: DashboardPage;
   let fixture: ComponentFixture<DashboardPage>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [DashboardPage],
-      providers: [provideRouter([])],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
     fixture = TestBed.createComponent(DashboardPage);
     component = fixture.componentInstance;
+    TestBed.inject(HttpTestingController)
+      .expectOne(API_BASE_URL + '/articles')
+      .flush([
+        {
+          id: 7,
+          name: 'Huile de prière',
+          description: 'Flacon',
+          price: '42.00',
+        },
+      ]);
     await fixture.whenStable();
   });
 
-  it("should create", () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it("should show article details from the Article model", () => {
-    const rows = fixture.nativeElement.querySelectorAll("tbody tr");
-
-    expect(rows).toHaveLength(3);
-    expect(rows[0].textContent).toContain("Botanical Glow Serum");
-    expect(rows[0].textContent).toContain("A nourishing daily serum for a radiant complexion.");
-    expect(rows[0].textContent).toContain("$42.00");
+  it('shows articles returned by the API', () => {
+    const text = fixture.nativeElement.textContent;
+    expect(text).toContain('Huile de prière');
+    expect(text).toContain('42.00');
   });
 });

@@ -1,61 +1,100 @@
 import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
 import { inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
-import { map, Observable, tap } from 'rxjs';
+import { map, tap } from 'rxjs';
 
-export const API_BASE_URL = 'http://localhost:8080';
-const LOGIN_ENDPOINT = `${API_BASE_URL}/login`;
+export const API_BASE_URL = 'https://rosy.douxtelecom.com/api';
 const TOKEN_STORAGE_KEY = 'rosy.access-token';
+interface Profile {
+  id: number;
+  name: string;
+}
+
+function profile(value: Profile) {
+  if (
+    !Number.isSafeInteger(value?.id) ||
+    value.id < 1 ||
+    typeof value.name !== 'string'
+  ) {
+    throw new Error('Invalid account response');
+  }
+  return { id: value.id, name: value.name };
+}
 
 @Injectable({ providedIn: 'root' })
 export class Auth {
   private readonly http = inject(HttpClient);
-  private readonly platformId = inject(PLATFORM_ID);
-  private readonly tokenState = signal<string | null>(this.readStoredToken());
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly tokenState = signal(this.readStoredToken());
+  readonly user = signal<Profile | null>(null);
 
-  signIn(login: string, password: string): Observable<void> {
-    return this.http.post<unknown>(LOGIN_ENDPOINT, { login, password }).pipe(
-      map(readToken),
-      tap((token) => {
-        this.storage?.setItem(TOKEN_STORAGE_KEY, token);
-        this.tokenState.set(token);
-      }),
-      map(() => undefined),
-    );
+  signIn(email: string, password: string) {
+    return this.http
+      .post<{ token: string; user: Profile }>(
+        API_BASE_URL + '/login',
+        { email, password },
+        { timeout: 12000 },
+      )
+      .pipe(
+        map((response) => {
+          if (typeof response?.token !== 'string' || !response.token.trim())
+            throw new Error('Missing token');
+          const user = profile(response.user);
+          const token = response.token.trim();
+          try {
+            sessionStorage.setItem(TOKEN_STORAGE_KEY, token);
+          } catch {
+            /* Memory-only session */
+          }
+          this.tokenState.set(token);
+          this.user.set(user);
+        }),
+      );
   }
 
-  isAuthenticated(): boolean {
-    return this.tokenState() !== null;
+  restore() {
+    return this.http
+      .get<Profile>(API_BASE_URL + '/users/me', { timeout: 10000 })
+      .pipe(
+        map(profile),
+        tap((user) => this.user.set(user)),
+      );
   }
 
-  getAccessToken(): string | null {
+  isAuthenticated() {
+    return !!this.tokenState();
+  }
+  getAccessToken() {
     return this.tokenState();
   }
 
-  signOut(): void {
-    this.storage?.removeItem(TOKEN_STORAGE_KEY);
+  clear() {
     this.tokenState.set(null);
+    this.user.set(null);
+    try {
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY);
+    } catch {
+      /* Storage unavailable */
+    }
   }
 
-  private readStoredToken(): string | null {
-    return this.storage?.getItem(TOKEN_STORAGE_KEY) ?? null;
+  signOut() {
+    if (this.isAuthenticated())
+      this.http
+        .post(API_BASE_URL + '/logout', {}, { timeout: 8000 })
+        .subscribe({
+          error: () => {
+            /* Local sign-out still applies */
+          },
+        });
+    this.clear();
   }
 
-  private get storage(): Storage | null {
-    return isPlatformBrowser(this.platformId) ? sessionStorage : null;
+  private readStoredToken() {
+    try {
+      return this.browser ? sessionStorage.getItem(TOKEN_STORAGE_KEY) : null;
+    } catch {
+      return null;
+    }
   }
-}
-
-function readToken(response: unknown): string {
-  if (
-    typeof response !== 'object' ||
-    response === null ||
-    !('token' in response) ||
-    typeof response.token !== 'string' ||
-    response.token.trim() === ''
-  ) {
-    throw new Error('Login API returned an invalid token response.');
-  }
-
-  return response.token.trim();
 }

@@ -1,5 +1,12 @@
-import { HttpClient, provideHttpClient, withInterceptors } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import {
+  HttpClient,
+  provideHttpClient,
+  withInterceptors,
+} from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { API_BASE_URL, Auth } from './auth';
 import { authInterceptor } from './auth.interceptor';
@@ -31,12 +38,15 @@ describe('authInterceptor', () => {
     auth.signIn('amara@example.com', 'password').subscribe();
     httpTesting.expectOne(`${API_BASE_URL}/login`).flush({
       token: 'jwt-token',
+      user: { id: 1, name: 'Rosy' },
     });
 
     http.get(`${API_BASE_URL}/products`).subscribe();
     const request = httpTesting.expectOne(`${API_BASE_URL}/products`);
 
-    expect(request.request.headers.get('Authorization')).toBe('Bearer jwt-token');
+    expect(request.request.headers.get('Authorization')).toBe(
+      'Bearer jwt-token',
+    );
     request.flush([]);
   });
 
@@ -44,6 +54,7 @@ describe('authInterceptor', () => {
     auth.signIn('amara@example.com', 'password').subscribe();
     httpTesting.expectOne(`${API_BASE_URL}/login`).flush({
       token: 'jwt-token',
+      user: { id: 1, name: 'Rosy' },
     });
 
     http.get('https://example.test/data').subscribe();

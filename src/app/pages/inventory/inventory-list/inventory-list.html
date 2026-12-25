@@ -1,13 +1,8 @@
 <div class="page-content">
-  <section class="page-heading"><div><p class="eyebrow">STORE OPERATIONS</p><h1>Inventory</h1><p class="welcome-subtitle">Keep stock levels healthy and spot items that need attention.</p></div></section>
-  <section class="page-stats">
-    <article class="stat-card"><span>Total products</span><strong>{{ catalog.products().length }}</strong></article>
-    <article class="stat-card"><span>Low stock</span><strong>{{ catalog.products().filter(product => product.stock > 0 && product.stock < 10).length }}</strong></article>
-    <article class="stat-card"><span>Out of stock</span><strong>{{ catalog.products().filter(product => product.stock === 0).length }}</strong></article>
-  </section>
-  <section class="panel page-panel">
-    <div class="list-toolbar"><div><h2>Stock overview</h2><p>Inventory records update when you add a product in this session.</p></div></div>
-    <app-data-table [columns]="columns" [rows]="rows" emptyTitle="No inventory to show" />
-  </section>
-  <p class="data-note">Inventory quantities are sample data and are not synced with a warehouse.</p>
+  <h1>Inventory</h1>
+  <p>
+    Stock quantities are unavailable until the store API supports inventory
+    tracking.
+  </p>
+  <a routerLink="/products" class="secondary-button">View products</a>
 </div>

@@ -1,1 +1,22 @@
-:host { display: block; }
+.form-field,
+.form-note {
+  font-size: 14px;
+}
+.form-field input,
+textarea {
+  width: 100%;
+  font-weight: 400;
+  line-height: 1.5;
+  min-width: 0;
+  font-size: 16px;
+}
+textarea {
+  font-family: inherit;
+  border: 1px solid #ccd5cd;
+  padding: 12px;
+  border-radius: 8px;
+  resize: vertical;
+}
+[role='alert'] {
+  color: #963e25;
+}

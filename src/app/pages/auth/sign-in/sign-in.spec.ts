@@ -1,10 +1,13 @@
-import { ComponentFixture, TestBed } from "@angular/core/testing";
-import { provideHttpClient } from "@angular/common/http";
-import { HttpTestingController, provideHttpClientTesting } from "@angular/common/http/testing";
-import { provideRouter } from "@angular/router";
-import { SignIn } from "./sign-in";
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import {
+  HttpTestingController,
+  provideHttpClientTesting,
+} from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
+import { SignIn } from './sign-in';
 
-describe("SignIn", () => {
+describe('SignIn', () => {
   let component: SignIn;
   let fixture: ComponentFixture<SignIn>;
   let httpTesting: HttpTestingController;
@@ -12,7 +15,11 @@ describe("SignIn", () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SignIn],
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+      ],
     }).compileComponents();
 
     httpTesting = TestBed.inject(HttpTestingController);
@@ -21,22 +28,27 @@ describe("SignIn", () => {
     await fixture.whenStable();
   });
 
-  it("should create", () => {
+  it('should create', () => {
     expect(component).toBeTruthy();
   });
 
-  it("shows a clear error when the API rejects credentials", () => {
-    component.login = "amara@example.com";
-    component.password = "incorrect";
+  it('shows a clear error when the API rejects credentials', () => {
+    component.login = 'amara@example.com';
+    component.password = 'incorrect';
     component.submit();
 
-    const request = httpTesting.expectOne("http://localhost:8080/login");
-    expect(request.request.body).toEqual({ login: "amara@example.com", password: "incorrect" });
+    const request = httpTesting.expectOne(
+      'https://rosy.douxtelecom.com/api/login',
+    );
+    expect(request.request.body).toEqual({
+      email: 'amara@example.com',
+      password: 'incorrect',
+    });
     request.flush(
-      { message: "Invalid credentials" },
-      { status: 401, statusText: "Unauthorized" },
+      { message: 'Invalid credentials' },
+      { status: 401, statusText: 'Unauthorized' },
     );
 
-    expect(component.errorMessage).toBe("Email or password is incorrect.");
+    expect(component.errorMessage).toBe('Email or password is incorrect.');
   });
 });

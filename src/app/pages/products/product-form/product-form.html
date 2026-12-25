@@ -1,17 +1,58 @@
 <div class="page-content form-page">
   <a class="back-link" routerLink="/products">← Back to products</a>
   <section class="page-heading">
-    <div><p class="eyebrow">CATALOG</p><h1>Add a product</h1><p class="welcome-subtitle">Create a new item for your store.</p></div>
-  </section>
-  <form class="panel admin-form" (ngSubmit)="save()">
-    <div class="form-grid">
-      <label class="form-field form-field-wide">Product name<input name="name" [(ngModel)]="name" required maxlength="100" placeholder="e.g. Botanical Glow Serum"></label>
-      <label class="form-field">SKU<input name="sku" [(ngModel)]="sku" required maxlength="40" placeholder="e.g. ROS-051"></label>
-      <label class="form-field">Category<select name="category" [(ngModel)]="category"><option>Skincare</option><option>Makeup</option><option>Home</option><option>Gift sets</option></select></label>
-      <label class="form-field">Price (USD)<input name="price" [(ngModel)]="price" type="number" min="0.01" step="0.01" required placeholder="0.00"></label>
-      <label class="form-field">Available stock<input name="stock" [(ngModel)]="stock" type="number" min="0" step="1" required placeholder="0"></label>
+    <div>
+      <p class="eyebrow">CATALOGUE</p>
+      <h1>Add a product</h1>
     </div>
-    <p class="form-note">This demo saves products for the current browser session only.</p>
-    <div class="form-actions"><a class="secondary-button" routerLink="/products">Cancel</a><button class="primary-button" type="submit">Save product</button></div>
+  </section>
+  <form class="panel admin-form" (ngSubmit)="save()" ngNativeValidate>
+    <div class="form-grid">
+      <label class="form-field form-field-wide"
+        >Product name<input
+          name="name"
+          [(ngModel)]="name"
+          required
+          maxlength="255"
+          placeholder="Huile de prière"
+      /></label>
+      <label class="form-field form-field-wide"
+        >Description<textarea
+          name="description"
+          rows="5"
+          [(ngModel)]="description"
+          required
+          placeholder="Describe this product for your customers"
+        ></textarea>
+      </label>
+      <label class="form-field"
+        >Price in store currency<input
+          name="price"
+          inputmode="decimal"
+          [(ngModel)]="price"
+          required
+          placeholder="0.00"
+      /></label>
+      <label class="form-field"
+        >Image URL (optional)<input
+          type="url"
+          name="image"
+          [(ngModel)]="image"
+          placeholder="https://…"
+          maxlength="255"
+      /></label>
+    </div>
+    <p class="form-note">
+      Saving adds this product directly to the store catalogue.
+    </p>
+    @if(error()){
+    <p role="alert">{{error()}}</p>
+    }
+    <div class="form-actions">
+      <a class="secondary-button" routerLink="/products">Cancel</a
+      ><button type="submit" class="primary-button" [disabled]="saving()">
+        {{saving() ? 'Saving…' : 'Save product'}}
+      </button>
+    </div>
   </form>
 </div>

@@ -1,19 +1,75 @@
 <div class="page-content">
   <section class="page-heading">
-    <div><p class="eyebrow">CATALOG</p><h1>Products</h1><p class="welcome-subtitle">Keep your catalog accurate and ready to sell.</p></div>
+    <div>
+      <p class="eyebrow">ROSY / CATALOGUE</p>
+      <h1>{{overview() ? 'Store overview' : 'Products'}}</h1>
+      <p class="welcome-subtitle">
+        Review your product descriptions, images and prices.
+      </p>
+    </div>
     <a class="primary-button" routerLink="/products/new">＋ Add product</a>
   </section>
+  @if(loading()){
+  <p role="status">Loading products…</p>
+  } @else if(error()){
+  <div class="panel feedback" role="alert">
+    Couldn’t load the catalogue. Check your connection and Cloudflare Access.
+    <button class="secondary-button" (click)="load()">Try again</button>
+  </div>
+  } @else { @if(overview()){
   <section class="page-stats">
-    <article class="stat-card"><span>Products</span><strong>{{ catalog.products().length }}</strong></article>
-    <article class="stat-card"><span>Low stock</span><strong>{{ catalog.products().filter(product => product.status === 'Low stock').length }}</strong></article>
-    <article class="stat-card"><span>Out of stock</span><strong>{{ catalog.products().filter(product => product.status === 'Out of stock').length }}</strong></article>
+    <article class="stat-card">
+      <span>Products</span><strong>{{items().length}}</strong>
+    </article>
+    <article class="stat-card">
+      <span>With image URL</span><strong>{{pictured()}}</strong>
+    </article>
+    <article class="stat-card">
+      <span>Missing image URL</span
+      ><strong>{{items().length - pictured()}}</strong>
+    </article>
   </section>
+  }
   <section class="panel page-panel">
     <div class="list-toolbar">
-      <div><h2>All products</h2><p>Search your store catalog.</p></div>
-      <label class="filter-field"><span class="sr-only">Search products</span><input type="search" [(ngModel)]="searchTerm" placeholder="Search products..."></label>
+      <h2>Catalogue ({{rows().length}})</h2>
+      <label class="filter-field"
+        ><input
+          type="search"
+          aria-label="Search products"
+          placeholder="Search ID, name or description"
+          [value]="search()"
+          (input)="search.set($any($event.target).value)"
+      /></label>
+      <button class="secondary-button" (click)="load()">Refresh</button>
     </div>
-    <app-data-table [columns]="columns" [rows]="rows" emptyTitle="No products found" emptyDescription="Add a product or adjust your search." />
+    @for(item of rows();track item.id){
+    <article class="entry">
+      <div class="thumb">
+        ✧ @if(item.image_url){<img
+          [src]="item.image_url"
+          alt=""
+          referrerpolicy="no-referrer"
+          loading="lazy"
+          (error)="$any($event.target).hidden=true"
+        />}
+      </div>
+      <div>
+        <small>#{{item.id}}</small>
+        <h3>{{item.name}}</h3>
+        <p>{{item.description}}</p>
+      </div>
+      <strong>{{item.price | number:'1.2-2'}}</strong>
+    </article>
+    } @empty {
+    <p class="feedback" role="status">
+      {{items().length ? 'No matching products. Try another search.' : 'Your
+      catalogue is empty. Add your first product to get started.'}}
+    </p>
+    }
   </section>
-  <p class="data-note">Catalog changes are held in this browser session only. Connect a store API to persist them.</p>
+  <p class="data-note">
+    Prices use the store’s currency. The API does not provide a currency code.
+  </p>
+  }
 </div>
