@@ -1,59 +1,38 @@
-# RosyAdmin
+# Rosy administrator dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Angular 22 dashboard for the Rosy catalogue. Deploy this project separately from the customer storefront and Rust backend.
 
-## Development server
+## Development
 
-To start a local development server, run:
+Use Node 22.23.5 or a compatible Node release and npm. From the repository root run
 
-```bash
-ng serve
+```sh
+npm ci
+npm start -- --port 4201
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open http://localhost:4201/products and sign in with an existing administrator account. The default development and production API is https://rosy.douxtelecom.com/api. **Manual saves and deletions affect the live store.** Use a test API for experiments. Change `apiUrl` in `src/environments/environment.development.ts` or `src/environments/environment.ts` to select the development or production API root. Use HTTPS and omit the trailing slash. Angular selects the development file through `angular.json`. Both files are public. Keep passwords, Cloudflare secrets and permanent tokens out of the application.
 
-## Code scaffolding
+## Access and catalogue
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- The dashboard checks `POST /login` and `GET /users/me` for the same account and requires a boolean `is_admin` of true. The server must enforce permissions on every write.
+- Access tokens live in memory. Refreshing a protected route requires signing in again and preserves the requested path. Sign out before leaving to revoke the token with `POST /logout`. A reload alone cannot revoke it. Persistent sessions would require a separately designed server session or refresh mechanism.
+- The overview and Products use `GET /articles`. Add a product at `/products/new`. Edit at `/products/:id/edit` using `GET` and `PATCH /articles/{id}`. Confirm deletion to send `DELETE /articles/{id}`. The server assigns ownership on `POST /articles`.
+- Prices are sent as two-decimal strings to match the backend validator. The API supplies no currency code. Images use optional HTTPS links. Uploads are unavailable.
+- Stock quantities, password reset and store-wide orders, customers, reports and settings need further API support. Preview screens do not save live data.
 
-```bash
-ng generate component component-name
+## Verification
+
+```sh
+npm test -- --watch=false
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+The test suite uses mocked HTTP responses. The project has no lint target. For a read-only smoke test, open Products, verify search and open an existing product. Cancel the form without saving. Sign out and check that a protected link prompts for sign-in.
 
-```bash
-ng generate --help
-```
+## Vercel
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Import this repository as a separate project using the repository root, Other preset, Node 22.x and npm. The supplied `vercel.json` builds with `npm run build` and serves `dist/rosyAdmin/browser`.
+2. Deploy a preview. Static sign-in pages are prerendered. The rewrite sends client routes to Angular's `index.csr.html`. This deployment needs no Express process.
+3. Test direct navigation and refresh on `/products` and an existing edit URL. Check that the requested page opens after administrator verification. Verify the API accepts the preview origin and Authorization header.
+4. Attach `admin.douxtelecom.com` after verification and follow Vercel's DNS instructions. Keep the API hostname separate. If the backend restricts origins later, include the production admin and approved preview and development origins.

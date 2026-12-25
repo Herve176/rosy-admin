@@ -4,7 +4,7 @@ import {
   HttpTestingController,
   provideHttpClientTesting,
 } from '@angular/common/http/testing';
-import { Auth } from './auth';
+import { API_BASE_URL, Auth } from './auth';
 
 describe('Auth', () => {
   let service: Auth;
@@ -28,7 +28,7 @@ describe('Auth', () => {
     expect(service).toBeTruthy();
   });
 
-  it('stores the API token for this browser session and clears it on sign-out', () => {
+  it('keeps the API token in memory and clears it on sign-out', () => {
     service.signIn('amara@example.com', 'password').subscribe();
 
     const request = httpTesting.expectOne(
@@ -39,10 +39,28 @@ describe('Auth', () => {
       email: 'amara@example.com',
       password: 'password',
     });
-    request.flush({ token: 'session-token', user: { id: 1, name: 'Rosy' } });
+    request.flush({
+      token: 'session-token',
+      user: {
+        id: 1,
+        name: 'Rosy',
+        email: 'admin@example.invalid',
+        is_admin: true,
+      },
+    });
+    const me = httpTesting.expectOne(API_BASE_URL + '/users/me');
+    expect(me.request.headers.get('Authorization')).toBe(
+      'Bearer session-token',
+    );
+    me.flush({
+      id: 1,
+      name: 'Rosy',
+      email: 'admin@example.invalid',
+      is_admin: true,
+    });
 
     expect(service.isAuthenticated()).toBe(true);
-    expect(sessionStorage.getItem('rosy.access-token')).toBe('session-token');
+    expect(sessionStorage.getItem('rosy.access-token')).toBeNull();
 
     service.signOut();
     httpTesting
@@ -65,5 +83,34 @@ describe('Auth', () => {
 
     expect(responseError).toBeInstanceOf(Error);
     expect(service.isAuthenticated()).toBe(false);
+  });
+
+  it('rejects a customer session and revokes its token', () => {
+    let refused = false;
+    service.signIn('a', 'b').subscribe({ error: () => (refused = true) });
+    httpTesting.expectOne(API_BASE_URL + '/login').flush({
+      token: 'customer',
+      user: { id: 2, name: 'A', email: 'a@example.invalid', is_admin: false },
+    });
+    expect(refused).toBe(true);
+    expect(service.isAuthenticated()).toBe(false);
+    httpTesting.expectOne(API_BASE_URL + '/logout').flush(null);
+  });
+  it('rejects a role mismatch during verification', () => {
+    const user = {
+      id: 1,
+      name: 'A',
+      email: 'a@example.invalid',
+      is_admin: true,
+    };
+    service.signIn('a', 'b').subscribe({ error: () => {} });
+    httpTesting
+      .expectOne(API_BASE_URL + '/login')
+      .flush({ user, token: 'admin' });
+    httpTesting
+      .expectOne(API_BASE_URL + '/users/me')
+      .flush({ ...user, is_admin: false });
+    expect(service.isAuthenticated()).toBe(false);
+    httpTesting.expectOne(API_BASE_URL + '/logout').flush(null);
   });
 });

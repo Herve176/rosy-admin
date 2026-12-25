@@ -15,19 +15,49 @@ import { authGuard } from './core/auth/auth.guard';
 
 export const routes: Routes = [
   { path: 'auth/sign-in', component: SignIn, title: 'Sign in | Rosy' },
-  { path: 'auth/password-reset', component: PasswordReset, title: 'Reset password | Rosy' },
+  {
+    path: 'auth/password-reset',
+    component: PasswordReset,
+    title: 'Reset password | Rosy',
+  },
   {
     path: '',
-    canActivate: [authGuard],
+    canActivateChild: [authGuard],
     children: [
-      { path: '', pathMatch: 'full', component: DashboardPage, title: 'Overview | Rosy' },
+      {
+        path: '',
+        pathMatch: 'full',
+        component: DashboardPage,
+        title: 'Overview | Rosy',
+      },
       { path: 'orders', component: OrderList, title: 'Orders | Rosy' },
-      { path: 'orders/detail', component: OrderDetail, title: 'Order details | Rosy' },
+      {
+        path: 'orders/detail',
+        component: OrderDetail,
+        title: 'Order details | Rosy',
+      },
       { path: 'products', component: ProductList, title: 'Products | Rosy' },
-      { path: 'products/new', component: ProductForm, title: 'Add product | Rosy' },
-      { path: 'inventory', component: InventoryList, title: 'Inventory | Rosy' },
+      {
+        path: 'products/new',
+        component: ProductForm,
+        title: 'Add product | Rosy',
+      },
+      {
+        path: 'products/:id/edit',
+        component: ProductForm,
+        title: 'Edit product | Rosy',
+      },
+      {
+        path: 'inventory',
+        component: InventoryList,
+        title: 'Inventory | Rosy',
+      },
       { path: 'customers', component: CustomerList, title: 'Customers | Rosy' },
-      { path: 'customers/detail', component: CustomerDetail, title: 'Customer details | Rosy' },
+      {
+        path: 'customers/detail',
+        component: CustomerDetail,
+        title: 'Customer details | Rosy',
+      },
       { path: 'reports', component: ReportsPage, title: 'Reports | Rosy' },
       { path: 'settings', component: SettingsPage, title: 'Settings | Rosy' },
     ],

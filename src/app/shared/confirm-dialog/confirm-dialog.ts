@@ -1,4 +1,11 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import {
+  ElementRef,
+  ViewChild,
+  Component,
+  EventEmitter,
+  Input,
+  Output,
+} from '@angular/core';
 
 @Component({
   selector: 'app-confirm-dialog',
@@ -6,6 +13,11 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
   templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {
+  @ViewChild('modal') set modal(
+    ref: ElementRef<HTMLDialogElement> | undefined,
+  ) {
+    ref?.nativeElement.showModal?.();
+  }
   @Input() open = false;
   @Input() title = 'Are you sure?';
   @Input() message = '';

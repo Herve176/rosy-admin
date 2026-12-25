@@ -1,11 +1,12 @@
-.dialog-backdrop {
-  position: fixed;
-  z-index: 20;
-  inset: 0;
-  display: grid;
-  padding: 20px;
-  place-items: center;
+.confirm-dialog::backdrop {
   background: rgb(20 37 29 / 45%);
+}
+.confirm-dialog {
+  overflow-wrap: anywhere;
+  margin: auto;
+}
+.confirm-dialog .primary-button {
+  background: #963e25;
 }
 
 .confirm-dialog {
@@ -25,7 +26,7 @@ h2 {
 
 p {
   margin: 0;
-  color: #788279;
+  color: #56645b;
   font-size: 13px;
   line-height: 1.5;
 }

@@ -1,4 +1,4 @@
-@if (isAuthPage) {
+@if (isAuthPage || !auth.isAuthenticated()) {
   <router-outlet />
 } @else {
 <div class="dashboard-shell">

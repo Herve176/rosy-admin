@@ -2,8 +2,10 @@
   <main class="auth-content">
     <section class="auth-card">
       <div class="wordmark">rosy<span>.</span></div>
-      <h1>Store sign-in</h1>
-      <p class="intro">Use your Rosy account to manage the catalogue.</p>
+      <h1>Admin sign-in</h1>
+      <p class="intro">
+        Use your administrator account to manage the catalogue.
+      </p>
       <form
         #form="ngForm"
         class="auth-form"
@@ -16,23 +18,31 @@
             type="email"
             email
             name="login"
+            aria-describedby="email-error"
             [(ngModel)]="login"
             autocomplete="email"
             placeholder="you@yourstore.com"
             required
           />
         </label>
+        @if(fields['email']){<small id="email-error" role="alert"
+          >{{fields['email']}}</small
+        >}
         <label class="auth-field"
           >Password
           <input
             [type]="visible ? 'text' : 'password'"
             name="password"
+            aria-describedby="password-error"
             [(ngModel)]="password"
             autocomplete="current-password"
             placeholder="Enter your password"
             required
           />
         </label>
+        @if(fields['password']){<small id="password-error" role="alert"
+          >{{fields['password']}}</small
+        >}
         <div class="auth-options">
           <button
             type="button"
@@ -52,7 +62,9 @@
           <span aria-hidden="true">→</span>
         </button>
       </form>
-      @if (errorMessage) {
+      @if(auth.notice()){
+      <p role="status" class="auth-notice">{{auth.notice()}}</p>
+      } @if (errorMessage) {
       <p class="auth-notice" role="alert">{{ errorMessage }}</p>
       }
     </section>

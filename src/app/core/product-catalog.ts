@@ -11,6 +11,10 @@ export interface ArticleInput {
 }
 export interface Article extends ArticleInput {
   id: number;
+  user_id: number;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
 }
 
 function article(value: Article): Article {
@@ -27,7 +31,8 @@ function article(value: Article): Article {
   if (typeof value.image_url === 'string' && value.image_url.trim()) {
     try {
       const url = new URL(value.image_url, API_BASE_URL);
-      if (url.protocol === 'https:') image_url = url.href;
+      if (url.protocol === 'https:' && !url.username && !url.password)
+        image_url = url.href;
     } catch {
       /* Missing thumbnail */
     }
@@ -46,13 +51,38 @@ export class ProductCatalog {
       .pipe(map((items) => items.map(article)));
   }
 
-  create(userId: number, input: ArticleInput) {
+  notification = '';
+  get(id: number) {
     return this.http
-      .post<Article>(
-        this.endpoint,
-        { ...input, user_id: userId },
-        { timeout: 15000 },
-      )
+      .get<Article>(this.endpoint + '/' + id, { timeout: 10000 })
+      .pipe(
+        map((value) => {
+          const item = article(value);
+          if (item.id !== id) throw new Error('Unexpected product');
+          return item;
+        }),
+      );
+  }
+  create(input: ArticleInput) {
+    return this.http
+      .post<Article>(this.endpoint, input, { timeout: 15000 })
       .pipe(map(article));
+  }
+  update(id: number, input: ArticleInput) {
+    return this.http
+      .patch<Article>(this.endpoint + '/' + id, input, { timeout: 15000 })
+      .pipe(map(article));
+  }
+  remove(id: number) {
+    return this.http
+      .delete<void>(this.endpoint + '/' + id, {
+        observe: 'response',
+        timeout: 15000,
+      })
+      .pipe(
+        map((response) => {
+          if (response.status !== 204) throw new Error('Unconfirmed deletion');
+        }),
+      );
   }
 }

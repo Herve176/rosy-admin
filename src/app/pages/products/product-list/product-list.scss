@@ -1,6 +1,6 @@
 .entry {
   display: grid;
-  grid-template-columns: 64px minmax(0, 1fr) auto;
+  grid-template-columns: 64px minmax(0, 1fr) auto auto;
   align-items: center;
   gap: 18px;
   padding: 20px;
@@ -52,7 +52,7 @@
   max-width: 100%;
   font-size: 14px;
 }
-@media (max-width: 540px) {
+@media (max-width: 760px) {
   .entry {
     grid-template-columns: 48px minmax(0, 1fr);
     gap: 10px;
@@ -64,5 +64,42 @@
   .filter-field {
     width: 100%;
     min-width: 0;
+  }
+}
+.actions {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+.actions a,
+.actions button {
+  color: var(--emerald);
+  border: 1px solid #d6ded7;
+  padding: 0.7rem;
+  border-radius: 0.5rem;
+  font: 600 14px system-ui;
+  cursor: pointer;
+  background: white;
+  text-decoration: none;
+}
+.actions button,
+.failure {
+  color: #963e25;
+}
+.actions :hover {
+  background: var(--cream);
+}
+.notice {
+  border-radius: 0.7rem;
+  background: #e1eee6;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.failure {
+  background: #fff1e9;
+}
+@media (max-width: 760px) {
+  .actions {
+    grid-column: 2;
   }
 }

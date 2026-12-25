@@ -3,48 +3,78 @@
   <section class="page-heading">
     <div>
       <p class="eyebrow">CATALOGUE</p>
-      <h1>Add a product</h1>
+      <h1>{{id?'Edit product':'Add a product'}}</h1>
     </div>
   </section>
+  @if(loading()){
+  <p role="status">Loading product…</p>
+  } @else if(loadError()){
+  <p role="alert">{{loadError()}}</p>
+  @if(id){<button class="secondary-button" (click)="load()">Try again</button>}}
+  @else{
   <form class="panel admin-form" (ngSubmit)="save()" ngNativeValidate>
     <div class="form-grid">
       <label class="form-field form-field-wide"
         >Product name<input
+          aria-describedby="name-error"
           name="name"
           [(ngModel)]="name"
           required
           maxlength="255"
           placeholder="Huile de prière"
-      /></label>
+        />@if(fields()['name']){<small role="alert" id="name-error"
+          >{{fields()['name']}}</small
+        >}</label
+      >
       <label class="form-field form-field-wide"
         >Description<textarea
+          aria-describedby="description-error"
           name="description"
           rows="5"
           [(ngModel)]="description"
           required
           placeholder="Describe this product for your customers"
         ></textarea>
-      </label>
+        @if(fields()['description']){<small role="alert" id="description-error"
+          >{{fields()['description']}}</small
+        >}</label
+      >
       <label class="form-field"
         >Price in store currency<input
+          aria-describedby="price-error"
           name="price"
           inputmode="decimal"
           [(ngModel)]="price"
           required
           placeholder="0.00"
-      /></label>
+        />@if(fields()['price']){<small role="alert" id="price-error"
+          >{{fields()['price']}}</small
+        >}</label
+      >
       <label class="form-field"
         >Image URL (optional)<input
           type="url"
+          aria-describedby="image_url-error"
           name="image"
           [(ngModel)]="image"
           placeholder="https://…"
           maxlength="255"
-      /></label>
+        />@if(fields()['image_url']){<small role="alert" id="image_url-error"
+          >{{fields()['image_url']}}</small
+        >}</label
+      >
     </div>
-    <p class="form-note">
-      Saving adds this product directly to the store catalogue.
-    </p>
+    @if(image.startsWith('https://') && !fields()['image_url']){
+    <img
+      class="preview"
+      alt="Product preview"
+      referrerpolicy="no-referrer"
+      [src]="image"
+      (error)="$any($event.target).hidden=true"
+      (load)="$any($event.target).hidden=false"
+    />
+    }
+    <p class="form-note">Saving changes the live catalogue immediately.</p>
     @if(error()){
     <p role="alert">{{error()}}</p>
     }
@@ -55,4 +85,5 @@
       </button>
     </div>
   </form>
+  }
 </div>

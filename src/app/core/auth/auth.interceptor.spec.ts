@@ -1,3 +1,5 @@
+import { Router } from '@angular/router';
+import { vi } from 'vitest';
 import {
   HttpClient,
   provideHttpClient,
@@ -34,15 +36,26 @@ describe('authInterceptor', () => {
     sessionStorage.removeItem('rosy.access-token');
   });
 
-  it('sends the stored token as a Bearer header to API requests', () => {
+  it('sends the in-memory token as a Bearer header to API requests', () => {
     auth.signIn('amara@example.com', 'password').subscribe();
     httpTesting.expectOne(`${API_BASE_URL}/login`).flush({
       token: 'jwt-token',
-      user: { id: 1, name: 'Rosy' },
+      user: {
+        id: 1,
+        name: 'Rosy',
+        email: 'admin@example.invalid',
+        is_admin: true,
+      },
+    });
+    httpTesting.expectOne(API_BASE_URL + '/users/me').flush({
+      id: 1,
+      name: 'Rosy',
+      email: 'admin@example.invalid',
+      is_admin: true,
     });
 
-    http.get(`${API_BASE_URL}/products`).subscribe();
-    const request = httpTesting.expectOne(`${API_BASE_URL}/products`);
+    http.get(`${API_BASE_URL}/users/me`).subscribe();
+    const request = httpTesting.expectOne(`${API_BASE_URL}/users/me`);
 
     expect(request.request.headers.get('Authorization')).toBe(
       'Bearer jwt-token',
@@ -54,7 +67,18 @@ describe('authInterceptor', () => {
     auth.signIn('amara@example.com', 'password').subscribe();
     httpTesting.expectOne(`${API_BASE_URL}/login`).flush({
       token: 'jwt-token',
-      user: { id: 1, name: 'Rosy' },
+      user: {
+        id: 1,
+        name: 'Rosy',
+        email: 'admin@example.invalid',
+        is_admin: true,
+      },
+    });
+    httpTesting.expectOne(API_BASE_URL + '/users/me').flush({
+      id: 1,
+      name: 'Rosy',
+      email: 'admin@example.invalid',
+      is_admin: true,
     });
 
     http.get('https://example.test/data').subscribe();
@@ -62,5 +86,28 @@ describe('authInterceptor', () => {
 
     expect(request.request.headers.has('Authorization')).toBe(false);
     request.flush({});
+  });
+  it('clears the active session on rejected writes', () => {
+    vi.spyOn(TestBed.inject(Router), 'navigate').mockResolvedValue(true);
+    const user = {
+      id: 1,
+      name: 'Rosy',
+      email: 'admin@example.invalid',
+      is_admin: true,
+    };
+    auth.signIn(user.email, 'test').subscribe();
+    httpTesting
+      .expectOne(API_BASE_URL + '/login')
+      .flush({ user, token: 'admin' });
+    httpTesting.expectOne(API_BASE_URL + '/users/me').flush(user);
+    http.get(API_BASE_URL + '/articles').subscribe();
+    const read = httpTesting.expectOne(API_BASE_URL + '/articles');
+    expect(read.request.headers.has('Authorization')).toBe(false);
+    read.flush([]);
+    http.delete(API_BASE_URL + '/articles/1').subscribe({ error: () => {} });
+    const write = httpTesting.expectOne(API_BASE_URL + '/articles/1');
+    expect(write.request.headers.get('Authorization')).toBe('Bearer admin');
+    write.flush({}, { status: 401, statusText: 'Unauthorized' });
+    expect(auth.isAuthenticated()).toBe(false);
   });
 });

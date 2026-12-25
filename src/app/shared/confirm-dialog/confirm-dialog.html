@@ -1,12 +1,25 @@
-@if (open) {
-  <div class="dialog-backdrop" (click)="cancelled.emit()">
-    <section class="confirm-dialog" role="alertdialog" aria-modal="true" [attr.aria-label]="title" (click)="$event.stopPropagation()">
-      <h2>{{ title }}</h2>
-      <p>{{ message }}</p>
-      <div class="dialog-actions">
-        <button class="secondary-button" type="button" (click)="cancelled.emit()">Cancel</button>
-        <button class="primary-button" type="button" (click)="confirmed.emit()">{{ confirmLabel }}</button>
-      </div>
-    </section>
+@if(open){
+<dialog
+  #modal
+  class="confirm-dialog"
+  aria-labelledby="dialog-title"
+  aria-describedby="dialog-message"
+  (cancel)="cancelled.emit()"
+>
+  <h2 id="dialog-title">{{title}}</h2>
+  <p id="dialog-message">{{message}}</p>
+  <div class="dialog-actions">
+    <button
+      class="secondary-button"
+      type="button"
+      autofocus
+      (click)="cancelled.emit()"
+    >
+      Cancel
+    </button>
+    <button class="primary-button" type="button" (click)="confirmed.emit()">
+      {{confirmLabel}}
+    </button>
   </div>
+</dialog>
 }
